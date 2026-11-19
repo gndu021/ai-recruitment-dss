@@ -54,6 +54,14 @@ This web-based decision-support assistant helps hiring managers and HR professio
 4. **Missing Data Handling:** Unmentioned qualifications MUST be labeled `"not_verified"` — never inferred as `false` or automatically penalized as zero without reviewer inspection.
 5. **No Affective / Biometric Inference:** Never infer honesty, emotion, personality, or employability from vocal tone, accent, or facial appearance.
 
+### 2.2 Implementation & Testing Rules
+1. **Audio Extraction Before Transcription:** Always extract compressed audio (`.mp3` or `.wav`, 16kHz mono) from uploaded interview video files locally using `ffmpeg` before calling the Speech-to-Text API to reduce payload size and latency.
+2. **Technical Jargon & Low-Confidence Flagging:** Supply software engineering vocabulary hints (data structures, Big-O complexity, APIs) to the STT service when supported, and automatically flag low-confidence segments or ambiguous technical terms with `uncertainty_flag: true`.
+3. **Clickable Timestamp Seeking (Frontend):** Every timestamp badge (e.g., `04:18`) in the React evidence panel and transcript viewer must be clickable and seek the HTML5 `<video>` player (`videoRef.current.currentTime`) directly to that second.
+4. **Strict Pydantic Structured Outputs & Hallucination Guard:** Use Pydantic schemas with LLM Structured Outputs so responses are guaranteed valid JSON. Extract PDF text locally via `pypdf`/`pdfplumber` first and programmatically verify that every returned `source_snippet` exists in the raw CV text.
+5. **Realistic HR Edge-Case Synthetic Dataset:** In `/sample_data/generate_synthetic.py`, generate 30–50 synthetic CVs and 10–15 mock interview transcripts explicitly modeling real-world HR edge cases: (a) keyword stuffing without project evidence, (b) vague project descriptions missing tech stacks/roles (to test `"not_verified"` flags), and (c) high-prestige university with weak projects vs. non-target university with strong projects (to verify zero prestige bias).
+6. **Live Weight Sensitivity Sliders (Frontend):** Include interactive weight sliders in the React dashboard (auto-normalized to 1.0) that recalculate candidate scores in real time to demonstrate IE sensitivity analysis.
+
 ---
 
 ## 3. Industrial Engineering Decision Model
