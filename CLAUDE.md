@@ -3,6 +3,12 @@
 Project: Explainable AI-Assisted Recruitment Decision Support System (junior software developer roles).
 Team: 4 Software Engineers (SWE) + 2 Industrial Engineers (IE). IE owns `/rubrics`; SWE owns code.
 
+## 0. Authoritative project reference
+Read [project_guide.md](project_guide.md) before any non-trivial work. It defines Phase 1 scope vs. Phase 2 deferrals, the IE decision model (weighted-sum MCDM, sensitivity and counterfactual-invariance protocol), the target database schema, the target REST contract (`/api/v1/...`, consent gating, override + audit log), team roles, and the 10-week plan.
+- If this file and the guide disagree, the guide wins; flag the conflict to the team instead of silently choosing.
+- The current baseline code is a skeleton and does not yet implement the full guide (e.g. unversioned endpoints, no auth/RBAC, no consent flag, no audit log, no override endpoint). Build toward the guide.
+- Additional exclusion from the guide: natural-language fluency is not scored unless explicitly justified as a core job requirement.
+
 ## 1. Architecture rules
 - Monorepo: `/frontend` (React+Vite+Tailwind), `/backend` (FastAPI+SQLAlchemy), `/rubrics`, `/sample_data`.
 - Backend business logic lives ONLY in `backend/app/modules/{cv_parser,scoring_engine,interview_analyzer}`. `main.py` stays thin (routing/validation).
