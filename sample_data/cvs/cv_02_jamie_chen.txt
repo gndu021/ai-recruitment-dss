@@ -1,0 +1,11 @@
+Jamie Chen
+jamie.chen@example.com
+
+EDUCATION
+B.Eng. Information Systems, Lakeview Institute, 2025
+
+SKILLS
+Java, Spring Boot, MySQL, Git, JUnit, Docker
+
+PROJECTS
+Library Management System - Capstone team project (4 people); I implemented the borrowing module in Java/Spring Boot with JUnit tests.

@@ -1,0 +1,9 @@
+# Synthetic technical interview - candidate: Alex Morgan
+[00:00:05] Interviewer: Thanks for joining. Can you explain what a REST API is?
+[00:00:18] Candidate: Sure. A REST API exposes resources over HTTP, and clients use methods like GET and POST. For example, in my Task Tracker project I used FastAPI to expose tasks as resources.
+[00:01:02] Interviewer: How would you speed up a slow database query?
+[00:01:10] Candidate: I would check the query plan and add an index on the columns used in WHERE clauses, because that avoids a full table scan. The trade-off is slower writes.
+[00:02:05] Interviewer: How do you test your code?
+[00:02:12] Candidate: I write unit tests with pytest and cover edge cases like empty input. I debug failures by reproducing them first.
+[00:03:00] Interviewer: What is a hash map?
+[00:03:08] Candidate: Um, I think it is like a dictionary... I am not totally sure about collisions.

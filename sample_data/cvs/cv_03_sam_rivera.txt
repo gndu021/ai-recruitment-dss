@@ -1,0 +1,8 @@
+Sam Rivera
+sam.rivera@example.com
+
+SKILLS
+HTML, CSS, JavaScript, Node.js, Git
+
+EXPERIENCE
+Freelance web developer (2023-2025) - Built three small business websites with Node.js and Express.

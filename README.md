@@ -1,0 +1,48 @@
+# Explainable AI-Assisted Recruitment Decision Support System
+
+Decision-support tool for screening **junior software developer** candidates. It extracts evidence from CVs and interviews, scores candidates with a transparent weighted-sum rubric, and links every claim to its source. **Humans make all hiring decisions.**
+
+## Structure
+| Path | Purpose |
+|---|---|
+| `frontend/` | React + Vite + Tailwind dashboard |
+| `backend/` | FastAPI + SQLAlchemy API |
+| `backend/app/modules/cv_parser` | CV → skills/projects/education with source snippets; missing data = "not verified" |
+| `backend/app/modules/scoring_engine` | Deterministic `S_i = Σ w_j·r_ij` |
+| `backend/app/modules/interview_analyzer` | Timestamped transcript + evidence-linked comments with uncertainty flags |
+| `rubrics/` | Editable rubric/weights (IE team) |
+| `sample_data/` | Synthetic CVs and interview transcript |
+
+## Prerequisites
+Python 3.11+, Node 18+, Git. (Optional: GitHub CLI `gh`.)
+
+## Setup
+```bash
+git clone <repo-url> && cd ai-recruitment-dss
+cp .env.example .env        # fill in keys only if you use LLM features
+
+# Backend
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest                      # should pass
+uvicorn app.main:app --reload --port 8000
+
+# Frontend (new terminal)
+cd frontend
+npm install
+npm run dev                 # http://localhost:5173
+```
+API docs: http://localhost:8000/docs
+
+## Endpoints
+`GET /health` · `GET /rubric` · `GET /candidates` · `POST /candidates` · `POST /score`
+
+## For Industrial Engineers
+Edit `rubrics/junior_developer_rubric.json` (see `rubrics/README.md`). Weights must sum to 1.0; excluded criteria (university prestige, hobbies, accent, inferred personality, emotional appearance) must never be added.
+
+## Branches
+`main` (stable) · `feat/frontend-ui` · `feat/cv-extraction` · `feat/interview-analysis` · `feat/scoring-rubric`. Open PRs into `main`. Read `CLAUDE.md` before using Claude Code.
+
+## PostgreSQL
+Set `DATABASE_URL=postgresql+psycopg://user:pass@localhost:5432/dbname` and `pip install "psycopg[binary]"`.
