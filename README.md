@@ -14,12 +14,12 @@ Decision-support tool for screening **junior software developer** candidates. It
 | `sample_data/` | Synthetic CVs and interview transcript |
 
 ## Prerequisites
-Python 3.11+, Node 18+, Git. (Optional: GitHub CLI `gh`.)
+Python 3.11+, Node 18+, Git, `ffmpeg` (interview pipeline). Optional: GitHub CLI `gh`.
 
 ## Setup
 ```bash
 git clone <repo-url> && cd ai-recruitment-dss
-cp .env.example .env        # fill in keys only if you use LLM features
+cp .env.example .env        # OpenAI key needed only for LLM/Whisper features
 
 # Backend
 cd backend
@@ -33,10 +33,28 @@ cd frontend
 npm install
 npm run dev                 # http://localhost:5173
 ```
-API docs: http://localhost:8000/docs
+API docs: http://localhost:8000/docs · Validate the rubric: `python -m app.modules.scoring_engine ../rubrics/junior_developer_rubric.json`
 
-## Endpoints
-`GET /health` · `GET /rubric` · `GET /candidates` · `POST /candidates` · `POST /score`
+## API (`/api/v1`, see `project_guide.md` section 5)
+| Method | Path | Status |
+|---|---|---|
+| GET | `/health` | ✅ includes DB check |
+| GET | `/rubrics/active` | ✅ |
+| PUT | `/rubrics/active` | 501 → feat/scoring-rubric |
+| GET / POST | `/candidates` | ✅ POST requires `consent_verified: true` |
+| GET | `/candidates/{id}` · `/candidates/{id}/evaluation` | ✅ |
+| POST | `/candidates/{id}/parse-cv` | 501 → feat/cv-extraction |
+| POST | `/candidates/{id}/analyze-interview` | 501 → feat/interview-analysis |
+| POST | `/candidates/{id}/score` | ✅ persists breakdown + audit log |
+| PATCH | `/candidates/{id}/override` | 501 → feat/scoring-rubric |
+| POST | `/scoring/simulate` | ✅ stateless what-if for weight sliders |
+
+## Database & migrations
+Schema: `backend/app/models.py`; shared Pydantic contracts: `backend/app/schemas/`. Migrations (Alembic) run automatically at startup. After changing models:
+```bash
+cd backend && alembic revision --autogenerate -m "describe change"
+```
+If your local DB predates a migration, delete `backend/recruitment_dss.db` and restart.
 
 ## For Industrial Engineers
 Edit `rubrics/junior_developer_rubric.json` (see `rubrics/README.md`). Weights must sum to 1.0; excluded criteria (university prestige, hobbies, accent, inferred personality, emotional appearance) must never be added.

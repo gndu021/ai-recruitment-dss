@@ -1,0 +1,3 @@
+Alembic migrations. Run from /backend:
+  alembic revision --autogenerate -m "describe change"   # after editing app/models.py
+  alembic upgrade head                                   # also runs automatically at app startup
