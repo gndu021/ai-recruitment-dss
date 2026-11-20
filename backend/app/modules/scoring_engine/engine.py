@@ -1,52 +1,54 @@
 """Deterministic weighted-sum scoring: S_i = sum_j(w_j * r_ij).
 
-r_ij in [0, 100]; sum(w_j) == 1. Excluded (non job-related) criteria are rejected.
+r_ij in [0, 100]; w_j >= 0; sum(w_j) == 1. Excluded (non job-related) criteria are rejected.
+Criteria without a rating are 'not_verified': they are NOT counted as zero and the
+result is flagged complete=False for human follow-up.
 """
 import json
-import sys
 from pathlib import Path
 
-TOL = 1e-6
+from pydantic import ValidationError
+
+from ...schemas.rubric import WEIGHT_TOLERANCE, RubricDefinition
 
 
 class ScoringError(ValueError):
     pass
 
 
+def validate_rubric(rubric: dict) -> dict:
+    try:
+        return RubricDefinition.model_validate(rubric).model_dump()
+    except ValidationError as e:
+        raise ScoringError(f"Invalid rubric: {e}") from e
+
+
 def load_rubric(path) -> dict:
-    rubric = json.loads(Path(path).read_text(encoding="utf-8"))
-    validate_rubric(rubric)
-    return rubric
-
-
-def validate_rubric(rubric: dict) -> None:
-    excluded = {e["id"] for e in rubric.get("excluded_criteria", [])}
-    ids = [c["id"] for c in rubric["criteria"]]
-    bad = excluded.intersection(ids)
-    if bad:
-        raise ScoringError(f"Excluded criteria present in rubric: {sorted(bad)}")
-    if len(set(ids)) != len(ids):
-        raise ScoringError("Duplicate criterion ids")
-    check_weights({c["id"]: c["weight"] for c in rubric["criteria"]})
+    return validate_rubric(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
 def check_weights(weights: dict) -> None:
     if any(w < 0 for w in weights.values()):
         raise ScoringError("Weights must be non-negative")
     total = sum(weights.values())
-    if abs(total - 1.0) > TOL:
+    if abs(total - 1.0) > WEIGHT_TOLERANCE:
         raise ScoringError(f"Weights must sum to 1.0 (got {total:.6f})")
 
 
-def score_candidate(rubric: dict, ratings: dict, weights: dict | None = None) -> dict:
-    """ratings: {criterion_id: {"rating": float|None, "evidence": [...]}} or {id: float}.
+def _unpack(entry):
+    if isinstance(entry, dict):
+        return entry.get("score"), entry.get("evidence", [])
+    return entry, []
 
-    Criteria with rating None are 'not_verified': they are NOT scored as zero; the
-    remaining weights are reported separately and the result is flagged incomplete.
+
+def score_candidate(rubric: dict, ratings: dict, weights: dict | None = None) -> dict:
+    """rubric: needs 'criteria', 'excluded_criteria', optional 'version'.
+    ratings: {criterion_id: score | None} or {criterion_id: {"score": ..., "evidence": [...]}}.
     """
     excluded = {e["id"] for e in rubric.get("excluded_criteria", [])}
-    known = {c["id"]: c for c in rubric["criteria"]}
-    weights = weights or {cid: c["weight"] for cid, c in known.items()}
+    known = [c["id"] for c in rubric["criteria"]]
+    if weights is None:
+        weights = {c["id"]: c["weight"] for c in rubric["criteria"]}
     if set(weights) != set(known):
         raise ScoringError("Weights must cover exactly the rubric criteria")
     check_weights(weights)
@@ -57,31 +59,27 @@ def score_candidate(rubric: dict, ratings: dict, weights: dict | None = None) ->
             raise ScoringError(f"Unknown criterion '{cid}'")
 
     breakdown, total, unverified = [], 0.0, []
-    for cid, w in weights.items():
-        entry = ratings.get(cid)
-        r = entry.get("rating") if isinstance(entry, dict) else entry
-        evidence = entry.get("evidence", []) if isinstance(entry, dict) else []
-        if r is None:
+    for cid in known:
+        w = weights[cid]
+        score, evidence = _unpack(ratings.get(cid))
+        if score is None:
             unverified.append(cid)
-            breakdown.append({"criterion": cid, "weight": w, "rating": None,
-                              "contribution": None, "status": "not_verified", "evidence": evidence})
+            breakdown.append({"criterion_id": cid, "weight": w, "score": None,
+                              "weighted_contribution": None, "status": "not_verified",
+                              "evidence": evidence})
             continue
-        if not 0 <= r <= 100:
-            raise ScoringError(f"Rating for '{cid}' must be within 0-100 (got {r})")
-        contribution = w * r
+        if not 0 <= score <= 100:
+            raise ScoringError(f"Score for '{cid}' must be within 0-100 (got {score})")
+        contribution = w * score
         total += contribution
-        breakdown.append({"criterion": cid, "weight": w, "rating": r,
-                          "contribution": round(contribution, 4), "status": "scored", "evidence": evidence})
+        breakdown.append({"criterion_id": cid, "weight": w, "score": score,
+                          "weighted_contribution": round(contribution, 4), "status": "scored",
+                          "evidence": evidence})
     return {
-        "score": round(total, 2),
+        "total_indicative_score": round(total, 2),
         "complete": not unverified,
         "not_verified_criteria": unverified,
         "breakdown": breakdown,
         "rubric_version": rubric.get("version"),
         "decision_support_only": True,
     }
-
-
-if __name__ == "__main__":
-    load_rubric(sys.argv[1])
-    print("Rubric OK")

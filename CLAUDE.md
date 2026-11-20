@@ -6,14 +6,23 @@ Team: 4 Software Engineers (SWE) + 2 Industrial Engineers (IE). IE owns `/rubric
 ## 0. Authoritative project reference
 Read [project_guide.md](project_guide.md) before any non-trivial work. It defines Phase 1 scope vs. Phase 2 deferrals, the IE decision model (weighted-sum MCDM, sensitivity and counterfactual-invariance protocol), the target database schema, the target REST contract (`/api/v1/...`, consent gating, override + audit log), team roles, and the 10-week plan.
 - If this file and the guide disagree, the guide wins; flag the conflict to the team instead of silently choosing.
-- The current baseline code is a skeleton and does not yet implement the full guide (e.g. unversioned endpoints, no auth/RBAC, no consent flag, no audit log, no override endpoint). Build toward the guide.
+- Phase 0 (foundation) is done: shared ORM schema, Pydantic contracts, `/api/v1` routes, consent gating, audit log helper, rubric validation. Endpoints still returning **501** are owned by feature branches: `parse-cv` (feat/cv-extraction), `analyze-interview` (feat/interview-analysis), `override` and `PUT /rubrics/active` (feat/scoring-rubric). Auth/RBAC is not implemented yet (feat/scoring-rubric).
 - Additional exclusion from the guide: natural-language fluency is not scored unless explicitly justified as a core job requirement.
+
+## 0.1 Technology decisions (approved)
+- LLM: **OpenAI** with Structured Outputs bound to the Pydantic contracts in `backend/app/schemas/`. No other LLM provider.
+- STT: **OpenAI Whisper API**; always extract 16kHz mono `.mp3` locally with `ffmpeg` first.
+- Auth: lightweight **JWT with two roles**: `hr_reviewer` and `ie_admin`. No sign-up or password-reset flows. Rubric/weight changes are `ie_admin` only; overrides need a reviewer and a reason.
 
 ## 1. Architecture rules
 - Monorepo: `/frontend` (React+Vite+Tailwind), `/backend` (FastAPI+SQLAlchemy), `/rubrics`, `/sample_data`.
-- Backend business logic lives ONLY in `backend/app/modules/{cv_parser,scoring_engine,interview_analyzer}`. `main.py` stays thin (routing/validation).
+- Backend business logic lives ONLY in `backend/app/modules/{cv_parser,scoring_engine,interview_analyzer}`. Routers in `backend/app/api/v1/` stay thin (validation, persistence, audit).
+- `backend/app/schemas/` holds the shared contracts. Every extractor/analyzer (rule-based or LLM) must return `ExtractedProfileData` / `InterviewAnalysisData`. Change a contract only in a PR that updates its producers, consumers, tests and the frontend.
 - Modules are pure and independent: no module imports another module's internals; they exchange plain dicts / Pydantic models.
 - Database: SQLite locally, PostgreSQL-compatible. Use SQLAlchemy 2.x only; no raw SQL dialect features. Configure via `DATABASE_URL`.
+- Schema changes: edit `backend/app/models.py` and add an Alembic migration (`alembic revision --autogenerate`). Never edit an applied migration. Migrations run automatically at startup.
+- The rubric file is the source of truth: bumping its `version` creates and activates a new `RubricConfig` row at startup (old rows are kept for audit).
+- Every state change (candidate created, score computed, override, rubric change) must write an `AuditLog` row via `app/audit.py`.
 - Secrets only via environment (`.env`, never committed). Never hardcode keys. Keep `.env.example` current.
 - Scoring is deterministic: `S_i = Σ w_j · r_ij`, `r_ij ∈ [0,100]`, `Σ w_j = 1`. LLMs must NEVER compute or alter the final score; they may only suggest evidence and draft ratings for human confirmation.
 - Weights and criteria come from `/rubrics/*.json`, never hardcoded in code.
@@ -24,7 +33,8 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 - Communication scoring covers clarity of technical content only.
 
 ## 3. Explainability & evidence linking
-- Every extracted fact or rating must carry evidence: CV → exact `source_snippet` + `char_start/char_end`; interview → `timestamp` + verbatim `evidence_quote`.
+- Every extracted fact or rating must carry evidence: CV → exact `source_snippet` + `char_start/char_end`; interview → `timestamp_start/timestamp_end` (seconds) + verbatim `evidence_quote`.
+- Every CV extractor's output must pass `cv_parser.verify_snippets()` against the raw CV text; ungrounded items are rejected or marked `not_verified`.
 - Never paraphrase in place of the source quote; paraphrase may be added alongside.
 - Missing data is `"not_verified"` — NEVER treated as absence or zero. Scores with unverified criteria are flagged `complete: false`.
 - Every score response includes per-criterion breakdown (weight, rating, contribution) and rubric version.
@@ -37,9 +47,10 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 - Reviewer overrides must be possible and (when implemented) audit-logged with user, time, reason.
 
 ## 5. API conventions
-- JSON, snake_case fields, REST nouns (`/candidates`, `/rubric`, `/score`); `/health` for liveness.
-- Validate with Pydantic; invalid input → HTTP 422 with a clear message; missing resource → 404.
-- Frontend calls backend via `/api` proxy (Vite) — no hardcoded hosts.
+- All routes live under `/api/v1` (contract: project_guide.md section 5). JSON, snake_case fields, REST nouns.
+- Validate with Pydantic; invalid input → 422 with a clear message; missing resource → 404; duplicate → 409; not yet built → 501.
+- Candidate records require `consent_verified: true`. Candidates are identified by `anonymized_code` (e.g. `CAND-001`); never store or show names in API models.
+- Frontend calls the backend through the Vite `/api` proxy (`frontend/src/api.js`); no hardcoded hosts.
 - Breaking API changes require updating README and frontend in the same PR.
 
 ## 6. Privacy

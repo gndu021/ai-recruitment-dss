@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getCandidates, getRubric } from "./api.js";
+import { getActiveRubric, getCandidate, getCandidates } from "./api.js";
 import CandidateCard from "./components/CandidateCard.jsx";
 import CriteriaWeightPanel from "./components/CriteriaWeightPanel.jsx";
 import CvEvidenceViewer from "./components/CvEvidenceViewer.jsx";
@@ -14,14 +14,14 @@ export default function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    Promise.all([getRubric(), getCandidates()])
-      .then(([r, c]) => {
-        setRubric(r);
-        setWeights(Object.fromEntries(r.criteria.map((x) => [x.id, x.weight])));
-        setCandidates(c);
-        setSelectedId(c[0]?.id ?? null);
-      })
-      .catch((e) => setError(e.message));
+    (async () => {
+      const [r, list] = await Promise.all([getActiveRubric(), getCandidates()]);
+      const details = await Promise.all(list.map((c) => getCandidate(c.id)));
+      setRubric(r);
+      setWeights(Object.fromEntries(r.criteria.map((x) => [x.id, x.weight])));
+      setCandidates(details);
+      setSelectedId(details[0]?.id ?? null);
+    })().catch((e) => setError(e.message));
   }, []);
 
   if (error) return <p className="p-6 text-red-700">Could not load data: {error}. Is the backend running on :8000?</p>;
@@ -34,22 +34,23 @@ export default function App() {
       <header className="bg-white border-b px-6 py-4">
         <h1 className="text-xl font-semibold">Recruitment Decision Support</h1>
         <p className="text-sm text-slate-600">
-          {rubric.role} · rubric v{rubric.version} · advisory only — a human makes every hiring decision.
+          {rubric.job_role_title} · rubric v{rubric.version} (approved by {rubric.approved_by}) · advisory only — a
+          human makes every hiring decision.
         </p>
       </header>
       <main className="grid gap-6 p-6 lg:grid-cols-3">
         <section className="space-y-4">
           <CriteriaWeightPanel rubric={rubric} weights={weights} onChange={setWeights} />
           {candidates.map((c) => (
-            <CandidateCard key={c.id} candidate={c} rubric={rubric} weights={weights}
-              selected={c.id === selectedId} onSelect={() => { setSelectedId(c.id); setHighlight(null); }} />
+            <CandidateCard key={c.id} candidate={c} weights={weights} selected={c.id === selectedId}
+              onSelect={() => { setSelectedId(c.id); setHighlight(null); }} />
           ))}
         </section>
         <section className="lg:col-span-2 space-y-6">
           {selected && (
             <>
               <CvEvidenceViewer candidate={selected} highlight={highlight} onHighlight={setHighlight} />
-              <InterviewPlayer interview={selected.interview} />
+              <InterviewPlayer analysis={selected.interview_analysis} />
             </>
           )}
         </section>

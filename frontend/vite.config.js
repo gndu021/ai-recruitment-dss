@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    proxy: { "/api": { target: "http://localhost:8000", rewrite: (p) => p.replace(/^\/api/, "") } },
+    // Backend serves /api/v1/*; forward /api unchanged.
+    proxy: { "/api": { target: "http://localhost:8000" } },
   },
 });
