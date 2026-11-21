@@ -22,7 +22,7 @@ def test_unversioned_routes_removed(client):
 
 def test_active_rubric(client):
     r = client.get(f"{API}/rubrics/active").json()
-    assert r["is_active"] and r["version"] == "1.1.0"
+    assert r["is_active"] and r["version"] == "1.2.0"
     assert len(r["criteria"]) == 5 and r["job_role_title"] == "Junior Software Developer"
 
 
