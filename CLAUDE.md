@@ -31,6 +31,7 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 - The following are PROHIBITED as inputs, features, prompts or UI filters: university prestige, hobbies, accent, inferred personality, emotional appearance (and any protected characteristic or proxy: name, gender, age, nationality, photo).
 - `scoring_engine` rejects excluded criteria; keep and extend tests for this. Do not remove safeguards.
 - Communication scoring covers clarity of technical content only.
+- Every rubric criterion uses exactly four bands: 0-20, 21-50, 51-80, 81-100 (enforced by `RubricDefinition`).
 
 ## 3. Explainability & evidence linking
 - Every extracted fact or rating must carry evidence: CV → exact `source_snippet` + `char_start/char_end`; interview → `timestamp_start/timestamp_end` (seconds) + verbatim `evidence_quote`.
@@ -62,3 +63,4 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 - Branches: `feat/frontend-ui`, `feat/cv-extraction`, `feat/interview-analysis`, `feat/scoring-rubric`; merge to `main` via PR with ≥1 review (IE review for rubric changes).
 - Run before committing: `cd backend && pytest` and `cd frontend && npm run build`.
 - Add/adjust tests for any module change.
+- Any change to a CV extractor must re-run `python -m evaluation.cv_baseline` and commit the regenerated report in `backend/evaluation/reports/`. Never lower the floors in `tests/test_ie_dataset.py`; raise them when results improve. Do not tune an extractor to a single answer key: if an answer key looks inconsistent, report it to the IE team.
