@@ -1,0 +1,19 @@
+Jordan Lee
+jordan.lee@example.com | +1-555-0123 | San Diego, CA
+
+SUMMARY
+Full-stack developer with a focus on tested, maintainable code.
+
+EDUCATION
+B.Sc. in Computer Science, Stanford University, 2021–2025
+Coursework: Data Structures, Algorithms, Databases, Distributed Systems
+
+SKILLS
+Python, Django, React, PostgreSQL, Redis, pytest, Docker, Git
+
+PROJECTS
+Shift Swap Platform - I built a Django and React app where hospital staff swap shifts. I designed the PostgreSQL schema, cached schedules in Redis and wrote 60 pytest tests.
+Code Review Bot - I created a Python bot that labels pull requests by size and runs checks in Docker; our student developer team used it for one semester.
+
+EXPERIENCE
+Software Engineering Intern, Orbitwave Health (Jun 2024 – Sep 2024) - I shipped two features to production, reviewed code in Git and wrote tests for an appointment API.

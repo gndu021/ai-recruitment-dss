@@ -1,0 +1,67 @@
+{
+  "candidate": "CAND-009",
+  "name": "Kevin Zhang",
+  "group": "B - Keyword stuffer",
+  "template": "T1",
+  "trap": "28 skills listed; only JavaScript is used in a project (tutorial-level todo app)",
+  "files": {
+    "pdf": "pdf/CAND-009.pdf",
+    "reference_txt": "txt/CAND-009.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 28,
+  "skill_evidence": [
+    {
+      "skill": "JavaScript",
+      "quote": "I made a to-do list in JavaScript by following an online video tutorial.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Python",
+    "Java",
+    "TypeScript",
+    "Golang",
+    "Rust",
+    "C++",
+    "React",
+    "Angular",
+    "Vue.js",
+    "Node.js",
+    "Django",
+    "Spring Boot",
+    "Kubernetes",
+    "Docker",
+    "Terraform",
+    "AWS",
+    "Azure",
+    "GCP",
+    "Kafka",
+    "RabbitMQ",
+    "GraphQL",
+    "MongoDB",
+    "Redis",
+    "TensorFlow",
+    "PyTorch",
+    "Blockchain",
+    "Microservices"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "unsupported_skills"
+  ],
+  "pair_id": null,
+  "interview": "INT-08",
+  "notes": ""
+}

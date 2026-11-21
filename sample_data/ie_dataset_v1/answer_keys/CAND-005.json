@@ -1,0 +1,73 @@
+{
+  "candidate": "CAND-005",
+  "name": "Aylin Demir",
+  "group": "A - Strong candidate",
+  "template": "T2",
+  "trap": "None (strong but less evidence: no tests or deployment mentioned)",
+  "files": {
+    "pdf": "pdf/CAND-005.pdf",
+    "reference_txt": "txt/CAND-005.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 7,
+  "skill_evidence": [
+    {
+      "skill": "Kotlin",
+      "quote": "I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Android",
+      "quote": "I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Jetpack Compose",
+      "quote": "I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Room",
+      "quote": "I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Retrofit",
+      "quote": "I created an app that loads events from a university feed with Retrofit and sends reminders through Firebase Cloud Messaging.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Firebase",
+      "quote": "I created an app that loads events from a university feed with Retrofit and sends reminders through Firebase Cloud Messaging.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I fixed layout bugs on small screens and used Git for daily commits and code reviews.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

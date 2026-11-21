@@ -1,0 +1,17 @@
+Isabella Rossi
+isabella.rossi@example.com | +1-555-0119 | Providence, RI
+
+PROFILE
+Computer science student looking for a first developer role.
+
+PROJECTS
+Data Project - A project for my database course.
+
+EXPERIENCE
+Tutor, Hillside Learning Center (Jan 2024 – Jun 2026) - I tutored high school students in mathematics.
+
+EDUCATION
+B.Sc. in Computer Science, Oakridge Polytechnic, 2022–2026
+
+SKILLS
+Java, SQL, Python, Git

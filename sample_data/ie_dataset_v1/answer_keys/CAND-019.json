@@ -1,0 +1,42 @@
+{
+  "candidate": "CAND-019",
+  "name": "Isabella Rossi",
+  "group": "C - Vague / missing information",
+  "template": "T3",
+  "trap": "Project has no technology, no role and no result",
+  "files": {
+    "pdf": "pdf/CAND-019.pdf",
+    "reference_txt": "txt/CAND-019.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 4,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Java",
+    "SQL",
+    "Python",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "not_verified",
+    "projects[0].summary": "not_verified"
+  },
+  "expected_bands": {
+    "relevant_projects": "0-20",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

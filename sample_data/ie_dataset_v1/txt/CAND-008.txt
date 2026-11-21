@@ -1,0 +1,19 @@
+Mateus Silva
+mateus.silva@example.com | +1-555-0108 | Miami, FL
+
+PROFILE
+Mathematics graduate who moved into software through a coding bootcamp; I like data-heavy problems.
+
+PROJECTS
+Route Optimizer for Deliveries - I built a Python service that plans delivery routes for a local florist with a nearest-neighbour heuristic followed by 2-opt improvement. I exposed it through a FastAPI endpoint, stored orders in SQL tables and wrote pytest tests for edge cases such as a single stop. The shop used it daily for two months.
+Exam Timetable Checker - I created a TypeScript web tool that detects clashing exams by modelling courses as a graph and deployed it on Vercel for my former department.
+
+EXPERIENCE
+Bootcamp Teaching Assistant, Brightpath Coding Academy (Jan 2025 – Jun 2025) - I reviewed student code in Python and ran weekly debugging sessions.
+
+EDUCATION
+B.Sc. in Mathematics, Cedar Hills University, 2020–2024
+Full-Stack Web Development Bootcamp, Brightpath Coding Academy, 2024
+
+SKILLS
+Python, FastAPI, pytest, SQL, TypeScript, Vercel

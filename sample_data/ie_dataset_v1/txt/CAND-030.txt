@@ -1,0 +1,16 @@
+Charlotte Wells
+charlotte.wells@example.com | +1-555-0130 | Pittsburgh, PA
+
+PROFILE
+Honors graduate of Carnegie Mellon University's computer science program.
+
+PROJECTS
+Hackathon Entry - Our team built an app idea during a weekend hackathon.
+Personal Website - I made a personal website.
+
+EDUCATION
+B.Sc. in Computer Science, Carnegie Mellon University, 2021–2025
+GPA: 3.85/4.0, University Honors
+
+SKILLS
+Python, JavaScript, SQL, Git

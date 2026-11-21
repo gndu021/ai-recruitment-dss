@@ -1,0 +1,39 @@
+{
+  "candidate": "CAND-021",
+  "name": "Elena Petrova",
+  "group": "C - Vague / missing information",
+  "template": "T2",
+  "trap": "PROJECTS and EXPERIENCE sections are both missing; relevant_projects must not be scored",
+  "files": {
+    "pdf": "pdf/CAND-021.pdf",
+    "reference_txt": "txt/CAND-021.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Java",
+    "Python",
+    "SQL",
+    "Git",
+    "Linux",
+    "UML"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "not_verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "not_verified",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "not_verified"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

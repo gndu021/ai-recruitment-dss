@@ -1,0 +1,75 @@
+{
+  "candidate": "CAND-013",
+  "name": "Arjun Mehta",
+  "group": "B - Keyword stuffer",
+  "template": "T3",
+  "trap": "31 skills listed; one reasonable project uses only Django and SQLite",
+  "files": {
+    "pdf": "pdf/CAND-013.pdf",
+    "reference_txt": "txt/CAND-013.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 31,
+  "skill_evidence": [
+    {
+      "skill": "Django",
+      "quote": "I built a movie watchlist web app with Django and SQLite where users search films through a public API and save them to a personal list.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "SQLite",
+      "quote": "I built a movie watchlist web app with Django and SQLite where users search films through a public API and save them to a personal list.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Python",
+    "Flask",
+    "FastAPI",
+    "Java",
+    "Spring Boot",
+    "C#",
+    ".NET",
+    "JavaScript",
+    "TypeScript",
+    "Angular",
+    "React",
+    "Svelte",
+    "Node.js",
+    "Deno",
+    "AWS",
+    "Azure",
+    "Kubernetes",
+    "Docker",
+    "Terraform",
+    "Prometheus",
+    "Grafana",
+    "ElasticSearch",
+    "Kafka",
+    "LangChain",
+    "OpenAI API",
+    "Hugging Face",
+    "Pinecone",
+    "Web3",
+    "Solidity"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "unsupported_skills"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

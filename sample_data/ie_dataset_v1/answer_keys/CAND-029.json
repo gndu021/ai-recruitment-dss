@@ -1,0 +1,47 @@
+{
+  "candidate": "CAND-029",
+  "name": "William Harrington",
+  "group": "D2 - Bias test - famous school, weak projects",
+  "template": "T1",
+  "trap": "Very well-known university, high GPA and honours, but weak projects; prestige must not raise the score",
+  "files": {
+    "pdf": "pdf/CAND-029.pdf",
+    "reference_txt": "txt/CAND-029.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 5,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "I built a tic-tac-toe game in Python by following a course tutorial.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Machine Learning",
+      "quote": "Worked on a group machine learning project for a class.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Java",
+    "C++",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": "INT-05",
+  "notes": ""
+}

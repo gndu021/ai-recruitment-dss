@@ -1,0 +1,32 @@
+{
+  "candidate": "CAND-022",
+  "name": "Can Öztürk",
+  "group": "C - Vague / missing information",
+  "template": "T3",
+  "trap": "SKILLS section is missing; technologies only appear inside project text",
+  "files": {
+    "pdf": "pdf/CAND-022.pdf",
+    "reference_txt": "txt/CAND-022.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 0,
+  "skill_evidence": [],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "not_verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [
+    "not_verified"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

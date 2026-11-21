@@ -1,0 +1,15 @@
+Can Öztürk
+can.ozturk@example.com | +1-555-0122 | Philadelphia, PA
+
+PROFILE
+Backend-minded developer who likes automation.
+
+PROJECTS
+Parking Spot Finder - I built a Python and Flask API that shows free spots in a campus parking lot using data from a sensor feed. I wrote pytest tests and deployed it on a university server.
+Discord Study Bot - I created a bot in JavaScript that reminds study groups about deadlines; three student clubs used it.
+
+EXPERIENCE
+IT Intern, Summit County Office (Jun 2024 – Aug 2024) - I automated weekly report emails with Python scripts.
+
+EDUCATION
+B.Sc. in Computer Engineering, Harborview State University, 2021–2025

@@ -1,0 +1,21 @@
+Kwame Mensah
+Developer who builds and ships practical tools for real users.
+
+CONTACT
+kwame.mensah@example.com
++1-555-0131
+Charlotte, NC
+
+SKILLS
+Python, FastAPI, React, PostgreSQL, pytest, Docker, AWS, Git
+
+EDUCATION
+B.Sc. in Computer Science, Silverton College, 2021–2025
+GPA: 2.9/4.0
+
+PROJECTS
+Food Bank Inventory - I built a FastAPI and React system that tracks donations for a food bank serving 300 families. I designed the PostgreSQL tables, wrote 45 pytest tests and deployed it with Docker on AWS.
+Bus Delay Alerts - I created a Python service that checks transit data every minute and sends SMS alerts; 90 students subscribed during the pilot.
+
+EXPERIENCE
+Software Developer Intern, Ridgeway Analytics (Jun 2024 – Sep 2024) - I optimised slow SQL queries, cutting a report's load time from 12 s to 2 s, and reviewed code in Git.

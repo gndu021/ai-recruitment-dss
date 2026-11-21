@@ -1,0 +1,19 @@
+Hannah Schmidt
+hannah.schmidt@example.com | +1-555-0136 | Madison, WI
+
+SUMMARY
+Impact-focused developer who delivers measurable results.
+
+EDUCATION
+B.Sc. in Computer Science, Maple Valley University, 2021–2025
+Coursework: Databases, Web Development, Algorithms
+
+SKILLS
+JavaScript, React, Node.js, MongoDB, Jest, Git
+
+PROJECTS
+Social Feed App - I built a social feed with React and Node.js that served 1M users. Improved app performance by 300%.
+Photo Gallery - I created a MongoDB-backed gallery where users upload and tag photos, and wrote Jest tests for the upload API.
+
+EXPERIENCE
+Web Developer Intern, Pixelcraft Media (Jun 2024 – Aug 2024) - Boosted engagement by 250% by redesigning the landing page.

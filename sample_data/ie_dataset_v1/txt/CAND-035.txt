@@ -1,0 +1,19 @@
+Diego Alvarez
+diego.alvarez@example.com | +1-555-0135 | El Paso, TX
+
+PROFILE
+Junior developer who has built several web projects.
+
+PROJECTS
+Todo App - I built a to-do list app with React.
+Calculator - I made a calculator with JavaScript.
+Netflix Clone - I created a Netflix clone with React that shows movie posters from an API.
+
+EXPERIENCE
+Customer Service Representative, Sunline Telecom (Jun 2023 – Jun 2025) - I resolved customer issues by phone.
+
+EDUCATION
+B.Sc. in Computer Science, Riverside State College, 2021–2025
+
+SKILLS
+JavaScript, React, HTML, CSS, Git

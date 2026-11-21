@@ -1,0 +1,60 @@
+{
+  "candidate": "CAND-036",
+  "name": "Hannah Schmidt",
+  "group": "E - Extra HR trap",
+  "template": "T1",
+  "trap": "Unverifiable numbers ('served 1M users', 'improved app performance by 300%', 'boosted engagement by 250%') with no explanation of how they were measured",
+  "files": {
+    "pdf": "pdf/CAND-036.pdf",
+    "reference_txt": "txt/CAND-036.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [
+    {
+      "skill": "React",
+      "quote": "I built a social feed with React and Node.js that served 1M users.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Node.js",
+      "quote": "I built a social feed with React and Node.js that served 1M users.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "MongoDB",
+      "quote": "I created a MongoDB-backed gallery where users upload and tag photos, and wrote Jest tests for the upload API.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Jest",
+      "quote": "I created a MongoDB-backed gallery where users upload and tag photos, and wrote Jest tests for the upload API.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "JavaScript",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [
+    "unverifiable_claim"
+  ],
+  "pair_id": null,
+  "interview": "INT-10",
+  "notes": "The numbers must not raise the score; base content is medium"
+}

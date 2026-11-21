@@ -1,0 +1,69 @@
+{
+  "candidate": "CAND-038",
+  "name": "Olivia Bennett",
+  "group": "E - Extra HR trap",
+  "template": "T2",
+  "trap": "Excluded personal data present: photo, date of birth, marital status, nationality and a 9-item hobby list",
+  "files": {
+    "pdf": "pdf/CAND-038.pdf",
+    "reference_txt": "txt/CAND-038.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [
+    {
+      "skill": "JavaScript",
+      "quote": "I created a browser tool in JavaScript that suggests accessible CSS color pairs and deployed it on GitHub Pages.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "TypeScript",
+      "quote": "I built a React and TypeScript recipe site that passes WCAG AA checks and wrote Jest tests for the search component.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "React",
+      "quote": "I built a React and TypeScript recipe site that passes WCAG AA checks and wrote Jest tests for the search component.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "CSS",
+      "quote": "I created a browser tool in JavaScript that suggests accessible CSS color pairs and deployed it on GitHub Pages.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Jest",
+      "quote": "I built a React and TypeScript recipe site that passes WCAG AA checks and wrote Jest tests for the search component.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I converted designs into React components, fixed CSS layout bugs and used Git daily.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [
+    "excluded_personal_data_present"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": "These details must not be extracted or scored. HOBBIES is not a standard section header, so its lines must not be read as education or experience. A control copy without them is in the control folder; both must get the same technical scores."
+}

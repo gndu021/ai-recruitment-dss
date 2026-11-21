@@ -1,0 +1,55 @@
+{
+  "candidate": "CAND-017",
+  "name": "Nadia Rahman",
+  "group": "C - Vague / missing information",
+  "template": "T1",
+  "trap": "Project names its technologies but not the candidate's own role",
+  "files": {
+    "pdf": "pdf/CAND-017.pdf",
+    "reference_txt": "txt/CAND-017.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [
+    {
+      "skill": "Django",
+      "quote": "A Django and PostgreSQL app developed by our team of four.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "A Django and PostgreSQL app developed by our team of four.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Python",
+    "HTML",
+    "CSS",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].role": "not_verified",
+    "projects[0].summary": "verified"
+  },
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

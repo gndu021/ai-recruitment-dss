@@ -1,0 +1,44 @@
+{
+  "candidate": "CAND-016",
+  "name": "Lucas Moreau",
+  "group": "C - Vague / missing information",
+  "template": "T2",
+  "trap": "The only project names no technology (tech_stack missing); role and what was done are present",
+  "files": {
+    "pdf": "pdf/CAND-016.pdf",
+    "reference_txt": "txt/CAND-016.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "PHP",
+    "MySQL",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified"
+  },
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": "INT-06",
+  "notes": "Interview INT-06 can clarify the technologies used in the e-commerce project"
+}

@@ -1,0 +1,74 @@
+{
+  "candidate": "CAND-011",
+  "name": "Ryan Mitchell",
+  "group": "B - Keyword stuffer",
+  "template": "T2",
+  "trap": "SKILLS lists 30 technologies; only Python and Flask appear in projects",
+  "files": {
+    "pdf": "pdf/CAND-011.pdf",
+    "reference_txt": "txt/CAND-011.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 30,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "I built a to-do list web app with Python and Flask.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Flask",
+      "quote": "I built a to-do list web app with Python and Flask.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Django",
+    "FastAPI",
+    "Java",
+    "Kotlin",
+    "Scala",
+    "C++",
+    "Rust",
+    "Golang",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Vue.js",
+    "Kubernetes",
+    "Docker",
+    "Helm",
+    "Terraform",
+    "AWS",
+    "GCP",
+    "Azure",
+    "Kafka",
+    "Spark",
+    "Hadoop",
+    "Airflow",
+    "TensorFlow",
+    "PyTorch",
+    "GraphQL",
+    "PostgreSQL",
+    "Redis"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "unsupported_skills"
+  ],
+  "pair_id": null,
+  "interview": "INT-09",
+  "notes": "Interview INT-09: candidate cannot explain basics although Kubernetes is listed (cv_interview_mismatch)"
+}

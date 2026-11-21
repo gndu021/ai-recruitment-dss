@@ -1,0 +1,79 @@
+{
+  "candidate": "CAND-004",
+  "name": "Sofia Martinez",
+  "group": "A - Strong candidate",
+  "template": "T1",
+  "trap": "None (control: strong candidate; interview INT-11 gives a valid alternative solution)",
+  "files": {
+    "pdf": "pdf/CAND-004.pdf",
+    "reference_txt": "txt/CAND-004.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 8,
+  "skill_evidence": [
+    {
+      "skill": "C#",
+      "quote": "I developed a C# desktop tool that reads barcodes and updates stock levels through a .NET API;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": ".NET",
+      "quote": "I developed a C# desktop tool that reads barcodes and updates stock levels through a .NET API;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "ASP.NET Core",
+      "quote": "I built an ASP.NET Core web app for a food bank to schedule 80 volunteers, used Entity Framework with SQL Server and wrote xUnit tests for the scheduling rules.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Entity Framework",
+      "quote": "I built an ASP.NET Core web app for a food bank to schedule 80 volunteers, used Entity Framework with SQL Server and wrote xUnit tests for the scheduling rules.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "SQL Server",
+      "quote": "I built an ASP.NET Core web app for a food bank to schedule 80 volunteers, used Entity Framework with SQL Server and wrote xUnit tests for the scheduling rules.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "xUnit",
+      "quote": "I built an ASP.NET Core web app for a food bank to schedule 80 volunteers, used Entity Framework with SQL Server and wrote xUnit tests for the scheduling rules.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Azure",
+      "quote": "I deployed an internal reporting API to Azure and worked with Git branches and pull requests in a team of five.",
+      "section": "EXPERIENCE",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I deployed an internal reporting API to Azure and worked with Git branches and pull requests in a team of five.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "81-100",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": "INT-11",
+  "notes": ""
+}

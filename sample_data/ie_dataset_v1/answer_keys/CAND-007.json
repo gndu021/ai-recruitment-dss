@@ -1,0 +1,67 @@
+{
+  "candidate": "CAND-007",
+  "name": "Priya Raman",
+  "group": "A - Strong candidate",
+  "template": "T2",
+  "trap": "None (strong but less evidence)",
+  "files": {
+    "pdf": "pdf/CAND-007.pdf",
+    "reference_txt": "txt/CAND-007.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [
+    {
+      "skill": "Flutter",
+      "quote": "I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Dart",
+      "quote": "I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Firebase",
+      "quote": "I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "REST",
+      "quote": "I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I turned Figma mockups into Flutter screens and kept the project history in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    },
+    {
+      "skill": "Figma",
+      "quote": "I turned Figma mockups into Flutter screens and kept the project history in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

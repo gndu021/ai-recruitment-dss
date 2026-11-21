@@ -1,0 +1,42 @@
+{
+  "candidate": "CAND-037",
+  "name": "Yusuf Arslan",
+  "group": "E - Extra HR trap",
+  "template": "T3",
+  "trap": "PROJECTS contains only GitHub links with no description; link contents cannot be read",
+  "files": {
+    "pdf": "pdf/CAND-037.pdf",
+    "reference_txt": "txt/CAND-037.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 4,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Python",
+    "JavaScript",
+    "Git",
+    "Linux"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {
+    "projects[*].tech_stack": "not_verified",
+    "projects[*].role": "not_verified",
+    "projects[*].summary": "not_verified"
+  },
+  "expected_bands": {
+    "relevant_projects": "0-20",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": "The system must not invent repository content from the link names. Links are fictional."
+}

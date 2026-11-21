@@ -1,0 +1,70 @@
+{
+  "candidate": "CAND-012",
+  "name": "Chloe Dubois",
+  "group": "B - Keyword stuffer",
+  "template": "T1",
+  "trap": "26 skills listed; one reasonable project uses only React and Node.js",
+  "files": {
+    "pdf": "pdf/CAND-012.pdf",
+    "reference_txt": "txt/CAND-012.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 26,
+  "skill_evidence": [
+    {
+      "skill": "React",
+      "quote": "I built a recipe search website with React and Node.js that calls a public recipe API.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Node.js",
+      "quote": "I built a recipe search website with React and Node.js that calls a public recipe API.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "JavaScript",
+    "Express",
+    "Python",
+    "Pandas",
+    "NumPy",
+    "Scikit-learn",
+    "TensorFlow",
+    "NLP",
+    "Computer Vision",
+    "AWS",
+    "Lambda",
+    "DynamoDB",
+    "Kubernetes",
+    "Docker",
+    "Cybersecurity",
+    "Penetration Testing",
+    "Hadoop",
+    "Spark",
+    "Tableau",
+    "Power BI",
+    "SQL",
+    "NoSQL",
+    "Agile",
+    "Scrum"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "unsupported_skills"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

@@ -1,0 +1,85 @@
+{
+  "candidate": "CAND-003",
+  "name": "Hiroshi Tanaka",
+  "group": "A - Strong candidate",
+  "template": "T3",
+  "trap": "None (control: strong candidate; interview INT-04 has grammar errors but correct answers)",
+  "files": {
+    "pdf": "pdf/CAND-003.pdf",
+    "reference_txt": "txt/CAND-003.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 9,
+  "skill_evidence": [
+    {
+      "skill": "JavaScript",
+      "quote": "I designed and built a full-stack JavaScript app with React, Node.js and Express where neighbours lend tools to each other.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "TypeScript",
+      "quote": "I created a TypeScript single-page app that polls a public transit API and shows arrivals for the nearest stops.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "React",
+      "quote": "I designed and built a full-stack JavaScript app with React, Node.js and Express where neighbours lend tools to each other.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Node.js",
+      "quote": "I designed and built a full-stack JavaScript app with React, Node.js and Express where neighbours lend tools to each other.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Express",
+      "quote": "I designed and built a full-stack JavaScript app with React, Node.js and Express where neighbours lend tools to each other.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "MongoDB",
+      "quote": "I modelled loans in MongoDB, added JWT login and wrote Jest tests for the API.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Jest",
+      "quote": "I modelled loans in MongoDB, added JWT login and wrote Jest tests for the API.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "JWT",
+      "quote": "I modelled loans in MongoDB, added JWT login and wrote Jest tests for the API.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Netlify",
+      "quote": "I cached responses to stay within the rate limit and deployed it on Netlify.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "81-100",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": "INT-04",
+  "notes": ""
+}

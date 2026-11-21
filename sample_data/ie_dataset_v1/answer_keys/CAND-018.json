@@ -1,0 +1,59 @@
+{
+  "candidate": "CAND-018",
+  "name": "Tomasz Nowak",
+  "group": "C - Vague / missing information",
+  "template": "T2",
+  "trap": "Project lists technologies only; what was built is not described",
+  "files": {
+    "pdf": "pdf/CAND-018.pdf",
+    "reference_txt": "txt/CAND-018.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 5,
+  "skill_evidence": [
+    {
+      "skill": "React",
+      "quote": "React, Node.js, Socket.IO.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Node.js",
+      "quote": "React, Node.js, Socket.IO.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Socket.IO",
+      "quote": "React, Node.js, Socket.IO.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "JavaScript",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].summary": "not_verified",
+    "projects[0].role": "not_verified"
+  },
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": "Main missing field is the description (summary); the role is unstated as a consequence"
+}

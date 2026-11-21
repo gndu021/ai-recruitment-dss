@@ -1,0 +1,14 @@
+Elena Petrova
+Recent graduate eager to start a career in software development.
+
+CONTACT
+elena.petrova@example.com
++1-555-0121
+Brooklyn, NY
+
+SKILLS
+Java, Python, SQL, Git, Linux, UML
+
+EDUCATION
+B.Sc. in Computer Science, Eastbrook University, 2022–2026
+Coursework: Data Structures, Algorithms, Databases, Operating Systems, Software Testing

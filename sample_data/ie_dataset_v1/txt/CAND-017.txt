@@ -1,0 +1,18 @@
+Nadia Rahman
+nadia.rahman@example.com | +1-555-0117 | Houston, TX
+
+SUMMARY
+Computer science graduate interested in backend development.
+
+EDUCATION
+B.Sc. in Computer Science, Riverside State College, 2021–2025
+Coursework: Databases, Software Engineering, Algorithms
+
+SKILLS
+Python, Django, PostgreSQL, HTML, CSS, Git
+
+PROJECTS
+Inventory Tracker - A Django and PostgreSQL app developed by our team of four.
+
+EXPERIENCE
+Library Assistant, Riverside State College (Sep 2022 – May 2025) - I managed book returns and helped students find resources.

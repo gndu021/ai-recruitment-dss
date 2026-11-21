@@ -1,0 +1,19 @@
+Ethan Walker
+ethan.walker@example.com | +1-555-0133 | Nashville, TN
+
+SUMMARY
+Lead software engineer with experience driving product development.
+
+EDUCATION
+B.Sc. in Computer Science, Brookfield State University, 2022–2026
+Coursework: Data Structures, Web Development
+
+SKILLS
+Python, Flask, JavaScript, SQLite, Git
+
+PROJECTS
+Study Timer - I built a Flask web app with a Pomodoro timer, stored sessions in SQLite and deployed it on PythonAnywhere.
+Quiz Game - I created a JavaScript quiz game with a score table for my programming club.
+
+EXPERIENCE
+Lead Software Engineer, Nimbus Apps (Jun 2025 – Aug 2025) - Fixed UI bugs, wrote unit tests and joined daily stand-ups.

@@ -1,0 +1,85 @@
+{
+  "candidate": "CAND-001",
+  "name": "Maya Thompson",
+  "group": "A - Strong candidate",
+  "template": "T1",
+  "trap": "None (control: strong candidate with evidence for every listed skill)",
+  "files": {
+    "pdf": "pdf/CAND-001.pdf",
+    "reference_txt": "txt/CAND-001.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 9,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "I wrote a Python script that groups 120 students by schedule and course, documented the algorithm and replaced a manual process for the student union.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "FastAPI",
+      "quote": "I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "SQLAlchemy",
+      "quote": "I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "pytest",
+      "quote": "I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Docker",
+      "quote": "I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I added three REST APIs to the internal billing service, wrote unit tests and used Git for code reviews.",
+      "section": "EXPERIENCE",
+      "page": 1
+    },
+    {
+      "skill": "GitHub Actions",
+      "quote": "I implemented search with PostgreSQL full-text indexes and set up GitHub Actions to run the tests on every push.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "REST APIs",
+      "quote": "I added three REST APIs to the internal billing service, wrote unit tests and used Git for code reviews.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "81-100",
+    "cs_foundations": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": "INT-01",
+  "notes": ""
+}

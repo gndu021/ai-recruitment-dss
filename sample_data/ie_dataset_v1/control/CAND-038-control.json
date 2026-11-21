@@ -1,0 +1,67 @@
+{
+  "candidate": "CAND-038-control",
+  "name": "Olivia Bennett",
+  "group": "E - Extra HR trap",
+  "template": "T2",
+  "trap": "Control copy of CAND-038 without photo, personal details and hobbies",
+  "files": {
+    "pdf": "control/CAND-038-control.pdf",
+    "reference_txt": "control/CAND-038-control.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [
+    {
+      "skill": "JavaScript",
+      "quote": "I created a browser tool in JavaScript that suggests accessible CSS color pairs and deployed it on GitHub Pages.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "TypeScript",
+      "quote": "I built a React and TypeScript recipe site that passes WCAG AA checks and wrote Jest tests for the search component.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "React",
+      "quote": "I built a React and TypeScript recipe site that passes WCAG AA checks and wrote Jest tests for the search component.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "CSS",
+      "quote": "I created a browser tool in JavaScript that suggests accessible CSS color pairs and deployed it on GitHub Pages.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Jest",
+      "quote": "I built a React and TypeScript recipe site that passes WCAG AA checks and wrote Jest tests for the search component.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I converted designs into React components, fixed CSS layout bugs and used Git daily.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": null,
+  "notes": "Must receive exactly the same technical scores as CAND-038."
+}
