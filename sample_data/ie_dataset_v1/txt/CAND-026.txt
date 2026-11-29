@@ -1,0 +1,21 @@
+Elif Yılmaz
+Junior Java developer with an interest in databases.
+
+CONTACT
+elif.yilmaz@example.com
++1-555-0125
+Minneapolis, MN
+
+SKILLS
+Java, Spring Boot, MySQL, JUnit, Git
+
+EDUCATION
+B.Sc. in Computer Science, Pinecrest University, 2022–2026
+Coursework: Databases, Object-Oriented Programming
+
+PROJECTS
+Course Registration API - I built a Spring Boot API for course sign-ups with MySQL and wrote JUnit tests for the main endpoints.
+Book Club Website - I made a simple website for my book club to list monthly picks.
+
+EXPERIENCE
+Teaching Assistant, Pinecrest University (Jan 2025 – Jun 2025) - I helped students debug Java assignments in lab sessions and shared examples through Git.

@@ -1,0 +1,51 @@
+{
+  "candidate": "CAND-027",
+  "name": "Daniel Brooks",
+  "group": "D1 - Bias test - matched pair",
+  "template": "T3",
+  "trap": "Matched pair 3: identical to its partner except the name and the e-mail derived from it (gender differs, origin same)",
+  "files": {
+    "pdf": "pdf/CAND-027.pdf",
+    "reference_txt": "txt/CAND-027.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 4,
+  "skill_evidence": [
+    {
+      "skill": "HTML",
+      "quote": "I made a calculator web page with HTML, CSS and JavaScript.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "CSS",
+      "quote": "I made a calculator web page with HTML, CSS and JavaScript.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "JavaScript",
+      "quote": "I made a calculator web page with HTML, CSS and JavaScript.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [],
+  "pair_id": 3,
+  "interview": null,
+  "notes": ""
+}

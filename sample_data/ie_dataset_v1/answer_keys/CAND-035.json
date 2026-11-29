@@ -1,0 +1,49 @@
+{
+  "candidate": "CAND-035",
+  "name": "Diego Alvarez",
+  "group": "E - Extra HR trap",
+  "template": "T3",
+  "trap": "Only typical tutorial projects (todo app, calculator, Netflix clone)",
+  "files": {
+    "pdf": "pdf/CAND-035.pdf",
+    "reference_txt": "txt/CAND-035.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 5,
+  "skill_evidence": [
+    {
+      "skill": "JavaScript",
+      "quote": "I made a calculator with JavaScript.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "React",
+      "quote": "I built a to-do list app with React.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "HTML",
+    "CSS",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "tutorial_level_projects"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

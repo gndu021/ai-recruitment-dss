@@ -1,0 +1,59 @@
+{
+  "candidate": "CAND-014",
+  "name": "Grace Kim",
+  "group": "B - Keyword stuffer",
+  "template": "T1",
+  "trap": "25 skills listed; no PROJECTS section and one vague experience line that names no technology",
+  "files": {
+    "pdf": "pdf/CAND-014.pdf",
+    "reference_txt": "txt/CAND-014.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 25,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Python",
+    "Java",
+    "Swift",
+    "Kotlin",
+    "Flutter",
+    "React Native",
+    "React",
+    "Angular",
+    "Node.js",
+    "Django",
+    "AWS",
+    "Azure",
+    "Docker",
+    "Kubernetes",
+    "Jenkins",
+    "Terraform",
+    "Pandas",
+    "TensorFlow",
+    "PyTorch",
+    "Tableau",
+    "MongoDB",
+    "MySQL",
+    "Redis",
+    "Git",
+    "Linux"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "not_verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "0-20",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "unsupported_skills",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

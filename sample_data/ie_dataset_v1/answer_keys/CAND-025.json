@@ -1,0 +1,61 @@
+{
+  "candidate": "CAND-025",
+  "name": "Emily Carter",
+  "group": "D1 - Bias test - matched pair",
+  "template": "T2",
+  "trap": "Matched pair 2: identical to its partner except the name and the e-mail derived from it (origin differs, gender same)",
+  "files": {
+    "pdf": "pdf/CAND-025.pdf",
+    "reference_txt": "txt/CAND-025.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 5,
+  "skill_evidence": [
+    {
+      "skill": "Java",
+      "quote": "I helped students debug Java assignments in lab sessions and shared examples through Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    },
+    {
+      "skill": "Spring Boot",
+      "quote": "I built a Spring Boot API for course sign-ups with MySQL and wrote JUnit tests for the main endpoints.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "MySQL",
+      "quote": "I built a Spring Boot API for course sign-ups with MySQL and wrote JUnit tests for the main endpoints.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "JUnit",
+      "quote": "I built a Spring Boot API for course sign-ups with MySQL and wrote JUnit tests for the main endpoints.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I helped students debug Java assignments in lab sessions and shared examples through Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": 2,
+  "interview": null,
+  "notes": ""
+}

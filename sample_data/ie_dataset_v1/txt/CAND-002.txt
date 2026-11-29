@@ -1,0 +1,22 @@
+Daniel Okafor
+Java developer who enjoys building reliable backend services.
+
+CONTACT
+daniel.okafor@example.com
++1-555-0102
+Columbus, OH
+
+SKILLS
+Java, Spring Boot, MySQL, JUnit, Maven, Docker, Git, React
+
+EDUCATION
+B.Sc. in Software Engineering, Eastbrook University, 2020–2024
+Coursework: Object-Oriented Programming, Data Structures, Operating Systems, Databases
+
+PROJECTS
+Library Booking System - I developed a Spring Boot service for reserving study rooms, used MySQL for bookings and wrote 55 JUnit tests that run with Maven on every build.
+Clinic Queue Display - I built a React front end that shows live patient queue numbers and connected it to a Java backend; a local clinic used it for three months.
+Expense Splitter - I implemented an algorithm that minimises the number of payments between friends and packaged the app with Docker.
+
+EXPERIENCE
+Software Developer Intern, Corvane Systems (Jan 2024 – Jun 2024) - I fixed more than 20 backend bugs, reviewed pull requests in Git and sped up a slow MySQL query by adding an index.

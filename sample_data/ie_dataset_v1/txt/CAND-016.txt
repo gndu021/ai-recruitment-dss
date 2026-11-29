@@ -1,0 +1,20 @@
+Lucas Moreau
+Web developer who enjoys helping small businesses get online.
+
+CONTACT
+lucas.moreau@example.com
++1-555-0116
+Montreal, QC
+
+SKILLS
+HTML, CSS, JavaScript, PHP, MySQL, Git
+
+EDUCATION
+B.Sc. in Computer Science, Brookfield State University, 2021–2025
+Coursework: Web Programming, Databases, Data Structures
+
+PROJECTS
+E-commerce Website - I built an online store for a small business.
+
+EXPERIENCE
+Part-time Sales Assistant, Maplewood Hardware (Sep 2022 – May 2024) - I helped customers in the store and updated product labels.

@@ -1,9 +1,9 @@
 {
   "rubric_id": "junior_developer_v1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "role": "Junior Software Developer",
   "owner": "Industrial Engineering team",
-  "description": "Baseline weighted-sum rubric. Score S_i = sum_j(w_j * r_ij); each r_ij is 0-100 and sum(w_j) = 1. Edit weights/bands here; the backend validates on load.",
+  "description": "Baseline weighted-sum rubric. Score S_i = sum_j(w_j * r_ij); each r_ij is 0-100 and sum(w_j) = 1. Every criterion uses the same four bands: 0-20, 21-50, 51-80, 81-100 (aligned with the IE dataset answer keys). Edit weights/descriptions here; the backend validates on load.",
   "score_range": {
     "min": 0,
     "max": 100
@@ -36,19 +36,14 @@
           "description": "Solution does not run or does not address the task."
         },
         {
-          "range": [21, 40],
-          "label": "Basic",
-          "description": "Partially correct; major gaps in logic or edge cases."
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Partially correct; gaps in logic or edge cases; limited testing or clarity."
         },
         {
-          "range": [41, 60],
-          "label": "Adequate",
-          "description": "Correct for main cases; limited testing or clarity."
-        },
-        {
-          "range": [61, 80],
+          "range": [51, 80],
           "label": "Good",
-          "description": "Correct, readable, handles common edge cases, some tests."
+          "description": "Correct for main cases, readable, handles common edge cases, some tests."
         },
         {
           "range": [81, 100],
@@ -84,17 +79,12 @@
           "description": "Answers incorrect or absent."
         },
         {
-          "range": [21, 40],
-          "label": "Basic",
-          "description": "Recalls terms without correct explanation."
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Recalls terms or explains fundamentals with gaps; few concrete examples."
         },
         {
-          "range": [41, 60],
-          "label": "Adequate",
-          "description": "Correct explanations of fundamentals, few examples."
-        },
-        {
-          "range": [61, 80],
+          "range": [51, 80],
           "label": "Good",
           "description": "Accurate, reasoned answers with concrete examples."
         },
@@ -130,24 +120,19 @@
           "description": "No verifiable relevant projects."
         },
         {
-          "range": [21, 40],
-          "label": "Basic",
-          "description": "Tutorial-level projects only."
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Tutorial-level projects, or projects without a stated personal role or tech stack."
         },
         {
-          "range": [41, 60],
-          "label": "Adequate",
-          "description": "At least one non-trivial project with stated role."
-        },
-        {
-          "range": [61, 80],
+          "range": [51, 80],
           "label": "Good",
-          "description": "Multiple projects, tests/deployment, clear personal contribution."
+          "description": "Non-trivial projects with a clear personal contribution; some tests or deployment."
         },
         {
           "range": [81, 100],
           "label": "Strong",
-          "description": "Real-world use, collaboration, measurable outcomes."
+          "description": "Real-world use, collaboration, measurable and explained outcomes."
         }
       ],
       "missing_data_policy": "If no project evidence is provided, mark 'not_verified' and request clarification; do not score as zero by assumption."
@@ -178,24 +163,19 @@
           "description": "No evidence of fundamentals."
         },
         {
-          "range": [21, 40],
-          "label": "Basic",
-          "description": "Awareness of basic concepts."
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Awareness of basic concepts; listed skills mostly unsupported by evidence."
         },
         {
-          "range": [41, 60],
-          "label": "Adequate",
-          "description": "Solid grasp of core concepts."
-        },
-        {
-          "range": [61, 80],
+          "range": [51, 80],
           "label": "Good",
-          "description": "Applies fundamentals correctly in practice."
+          "description": "Applies fundamentals correctly in practice, with evidence."
         },
         {
           "range": [81, 100],
           "label": "Strong",
-          "description": "Consistently applies and explains fundamentals."
+          "description": "Consistently applies and explains fundamentals across projects."
         }
       ]
     },
@@ -222,19 +202,14 @@
           "description": "Technical content cannot be followed."
         },
         {
-          "range": [21, 40],
-          "label": "Basic",
-          "description": "Often unclear or off-topic."
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Partly clear; structure or precision often missing."
         },
         {
-          "range": [41, 60],
-          "label": "Adequate",
-          "description": "Generally clear technical explanations."
-        },
-        {
-          "range": [61, 80],
+          "range": [51, 80],
           "label": "Good",
-          "description": "Clear, structured, asks clarifying questions."
+          "description": "Clear, structured explanations; asks clarifying questions."
         },
         {
           "range": [81, 100],

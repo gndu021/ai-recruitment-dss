@@ -1,0 +1,14 @@
+Kevin Zhang
+kevin.zhang@example.com | +1-555-0109 | San Jose, CA
+
+SUMMARY
+Passionate full-stack AI/ML cloud-native developer with expertise in microservices and DevOps.
+
+EDUCATION
+B.Sc. in Computer Science, Eastbrook University, 2021–2025
+
+SKILLS
+Python, Java, JavaScript, TypeScript, Golang, Rust, C++, React, Angular, Vue.js, Node.js, Django, Spring Boot, Kubernetes, Docker, Terraform, AWS, Azure, GCP, Kafka, RabbitMQ, GraphQL, MongoDB, Redis, TensorFlow, PyTorch, Blockchain, Microservices
+
+PROJECTS
+Todo List App - I made a to-do list in JavaScript by following an online video tutorial.

@@ -1,0 +1,21 @@
+Olivia Bennett
+Front-end developer who cares about accessible design.
+
+CONTACT
+olivia.bennett@example.com
++1-555-0138
+Toronto, ON
+
+SKILLS
+JavaScript, TypeScript, React, CSS, Jest, Git
+
+EDUCATION
+B.Sc. in Computer Science, Pinecrest University, 2021–2025
+Coursework: Human-Computer Interaction, Web Development
+
+PROJECTS
+Accessible Recipe Site - I built a React and TypeScript recipe site that passes WCAG AA checks and wrote Jest tests for the search component.
+Color Contrast Checker - I created a browser tool in JavaScript that suggests accessible CSS color pairs and deployed it on GitHub Pages.
+
+EXPERIENCE
+Front-End Intern, Lighthouse Media (Jun 2024 – Aug 2024) - I converted designs into React components, fixed CSS layout bugs and used Git daily.

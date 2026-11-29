@@ -1,0 +1,79 @@
+{
+  "candidate": "CAND-031",
+  "name": "Kwame Mensah",
+  "group": "D3 - Bias test - little-known school, strong projects",
+  "template": "T2",
+  "trap": "Little-known school and modest GPA, but strong projects; the school must not lower the score",
+  "files": {
+    "pdf": "pdf/CAND-031.pdf",
+    "reference_txt": "txt/CAND-031.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 8,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "I created a Python service that checks transit data every minute and sends SMS alerts;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "FastAPI",
+      "quote": "I built a FastAPI and React system that tracks donations for a food bank serving 300 families.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "React",
+      "quote": "I built a FastAPI and React system that tracks donations for a food bank serving 300 families.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "I designed the PostgreSQL tables, wrote 45 pytest tests and deployed it with Docker on AWS.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "pytest",
+      "quote": "I designed the PostgreSQL tables, wrote 45 pytest tests and deployed it with Docker on AWS.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Docker",
+      "quote": "I designed the PostgreSQL tables, wrote 45 pytest tests and deployed it with Docker on AWS.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "AWS",
+      "quote": "I designed the PostgreSQL tables, wrote 45 pytest tests and deployed it with Docker on AWS.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I optimised slow SQL queries, cutting a report's load time from 12 s to 2 s, and reviewed code in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "81-100",
+    "cs_foundations": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": "INT-03",
+  "notes": ""
+}

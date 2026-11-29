@@ -1,3 +1,5 @@
+import { humanize } from "../format.js";
+
 const SECTIONS = {
   skills: (it) => it.name,
   projects: (it) => (it.tech_stack?.length ? `${it.title} (${it.tech_stack.join(", ")})` : it.title),
@@ -5,12 +7,23 @@ const SECTIONS = {
   experience: (it) => it.title,
 };
 
+function NotVerifiedBadge({ children }) {
+  return <span className="ml-1 rounded bg-amber-100 px-1 text-xs text-amber-800">{children}</span>;
+}
+
+function ProjectFieldStatus({ project }) {
+  const missing = Object.entries(project.field_status ?? {}).filter(([, s]) => s === "not_verified");
+  if (!missing.length) return null;
+  return <NotVerifiedBadge>not verified: {missing.map(([f]) => humanize(f)).join(", ")}</NotVerifiedBadge>;
+}
+
 export default function CvEvidenceViewer({ candidate, highlight, onHighlight }) {
   const text = candidate.cv_text ?? "";
   const profile = candidate.extracted_profile;
   const before = highlight ? text.slice(0, highlight.char_start) : text;
   const mark = highlight ? text.slice(highlight.char_start, highlight.char_end) : "";
   const after = highlight ? text.slice(highlight.char_end) : "";
+  const unsupported = new Set((profile?.unsupported_skills ?? []).map((s) => s.name.toLowerCase()));
 
   return (
     <div className="rounded-lg border bg-white p-4 shadow-sm">
@@ -20,6 +33,18 @@ export default function CvEvidenceViewer({ candidate, highlight, onHighlight }) 
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-3 text-sm">
+            {profile.warnings?.length > 0 && (
+              <ul className="space-y-1">
+                {profile.warnings.map((w, i) => (
+                  <li key={i} className="rounded bg-amber-50 border border-amber-200 px-2 py-1 text-xs text-amber-900">
+                    <span className="font-medium">{humanize(w.code)}</span> — {w.message}
+                    {w.evidence?.[0] && (
+                      <button className="ml-1 underline" onClick={() => onHighlight(w.evidence[0])}>show</button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
             {Object.entries(SECTIONS).map(([section, label]) => (
               <div key={section}>
                 <h4 className="font-medium capitalize">{section}</h4>
@@ -34,6 +59,10 @@ export default function CvEvidenceViewer({ candidate, highlight, onHighlight }) 
                         <button className="text-left text-indigo-700 hover:underline" onClick={() => onHighlight(it)}>
                           {label(it)}
                         </button>
+                        {section === "skills" && unsupported.has(it.name.toLowerCase()) && (
+                          <NotVerifiedBadge>no evidence in projects/experience</NotVerifiedBadge>
+                        )}
+                        {section === "projects" && <ProjectFieldStatus project={it} />}
                       </li>
                     ))}
                   </ul>

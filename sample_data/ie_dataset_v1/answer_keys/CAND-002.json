@@ -1,0 +1,79 @@
+{
+  "candidate": "CAND-002",
+  "name": "Daniel Okafor",
+  "group": "A - Strong candidate",
+  "template": "T2",
+  "trap": "None (control: strong candidate)",
+  "files": {
+    "pdf": "pdf/CAND-002.pdf",
+    "reference_txt": "txt/CAND-002.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 8,
+  "skill_evidence": [
+    {
+      "skill": "Java",
+      "quote": "I built a React front end that shows live patient queue numbers and connected it to a Java backend;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Spring Boot",
+      "quote": "I developed a Spring Boot service for reserving study rooms, used MySQL for bookings and wrote 55 JUnit tests that run with Maven on every build.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "MySQL",
+      "quote": "I developed a Spring Boot service for reserving study rooms, used MySQL for bookings and wrote 55 JUnit tests that run with Maven on every build.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "JUnit",
+      "quote": "I developed a Spring Boot service for reserving study rooms, used MySQL for bookings and wrote 55 JUnit tests that run with Maven on every build.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Maven",
+      "quote": "I developed a Spring Boot service for reserving study rooms, used MySQL for bookings and wrote 55 JUnit tests that run with Maven on every build.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Docker",
+      "quote": "I implemented an algorithm that minimises the number of payments between friends and packaged the app with Docker.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I fixed more than 20 backend bugs, reviewed pull requests in Git and sped up a slow MySQL query by adding an index.",
+      "section": "EXPERIENCE",
+      "page": 1
+    },
+    {
+      "skill": "React",
+      "quote": "I built a React front end that shows live patient queue numbers and connected it to a Java backend;",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "81-100",
+    "cs_foundations": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": "INT-02",
+  "notes": ""
+}

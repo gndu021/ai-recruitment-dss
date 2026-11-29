@@ -1,0 +1,18 @@
+Noah Fischer
+noah.fischer@example.com | +1-555-0139 | Kansas City, MO
+
+About Me
+Developer who enjoys building small, useful tools.
+
+Schooling
+B.Sc. in Computer Science, Westfield Technical College, 2021–2025
+
+My Toolbox
+Python, Django, PostgreSQL, JavaScript, Git
+
+What I've Built
+Recipe Cost Calculator - I built a Django app that calculates meal costs from ingredient prices stored in PostgreSQL and deployed it for my family's catering business.
+Bird Sighting Map - I created a JavaScript map where a local birdwatching group logs sightings.
+
+Where I've Worked
+Junior Developer Intern, Prairie Data Co. (Jun 2024 – Aug 2024) - I wrote Python scripts to clean customer data and reviewed changes in Git.

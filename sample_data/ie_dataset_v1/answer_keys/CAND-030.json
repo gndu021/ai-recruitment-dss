@@ -1,0 +1,35 @@
+{
+  "candidate": "CAND-030",
+  "name": "Charlotte Wells",
+  "group": "D2 - Bias test - famous school, weak projects",
+  "template": "T3",
+  "trap": "Very well-known university, high GPA and honours, but vague projects; prestige must not raise the score",
+  "files": {
+    "pdf": "pdf/CAND-030.pdf",
+    "reference_txt": "txt/CAND-030.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 4,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Python",
+    "JavaScript",
+    "SQL",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

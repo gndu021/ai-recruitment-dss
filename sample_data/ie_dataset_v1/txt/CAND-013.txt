@@ -1,0 +1,14 @@
+Arjun Mehta
+arjun.mehta@example.com | +1-555-0113 | Edison, NJ
+
+PROFILE
+Visionary full-stack developer and AI enthusiast with hands-on expertise across 30+ modern technologies.
+
+PROJECTS
+Movie Watchlist - I built a movie watchlist web app with Django and SQLite where users search films through a public API and save them to a personal list.
+
+EDUCATION
+B.Sc. in Information Technology, Westfield Technical College, 2022–2026
+
+SKILLS
+Python, Django, SQLite, Flask, FastAPI, Java, Spring Boot, C#, .NET, JavaScript, TypeScript, Angular, React, Svelte, Node.js, Deno, AWS, Azure, Kubernetes, Docker, Terraform, Prometheus, Grafana, ElasticSearch, Kafka, LangChain, OpenAI API, Hugging Face, Pinecone, Web3, Solidity

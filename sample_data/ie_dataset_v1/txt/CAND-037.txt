@@ -1,0 +1,16 @@
+Yusuf Arslan
+yusuf.arslan@example.com | +1-555-0137 | Raleigh, NC
+
+PROFILE
+Developer who prefers to let the code speak for itself.
+
+PROJECTS
+https://github.com/cand037-demo/expense-tracker
+https://github.com/cand037-demo/weather-cli
+https://github.com/cand037-demo/portfolio
+
+EDUCATION
+B.Sc. in Computer Science, Oakridge Polytechnic, 2022–2026
+
+SKILLS
+Python, JavaScript, Git, Linux

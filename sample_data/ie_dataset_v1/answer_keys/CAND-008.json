@@ -1,0 +1,67 @@
+{
+  "candidate": "CAND-008",
+  "name": "Mateus Silva",
+  "group": "A - Strong candidate",
+  "template": "T3",
+  "trap": "None (non-CS degree + bootcamp, but strong projects; degree field must not lower the score)",
+  "files": {
+    "pdf": "pdf/CAND-008.pdf",
+    "reference_txt": "txt/CAND-008.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "I built a Python service that plans delivery routes for a local florist with a nearest-neighbour heuristic followed by 2-opt improvement.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "FastAPI",
+      "quote": "I exposed it through a FastAPI endpoint, stored orders in SQL tables and wrote pytest tests for edge cases such as a single stop.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "pytest",
+      "quote": "I exposed it through a FastAPI endpoint, stored orders in SQL tables and wrote pytest tests for edge cases such as a single stop.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "SQL",
+      "quote": "I exposed it through a FastAPI endpoint, stored orders in SQL tables and wrote pytest tests for edge cases such as a single stop.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "TypeScript",
+      "quote": "I created a TypeScript web tool that detects clashing exams by modelling courses as a graph and deployed it on Vercel for my former department.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Vercel",
+      "quote": "I created a TypeScript web tool that detects clashing exams by modelling courses as a graph and deployed it on Vercel for my former department.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "81-100",
+    "cs_foundations": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

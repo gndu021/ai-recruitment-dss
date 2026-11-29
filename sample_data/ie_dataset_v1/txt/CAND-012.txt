@@ -1,0 +1,17 @@
+Chloe Dubois
+chloe.dubois@example.com | +1-555-0112 | New Orleans, LA
+
+SUMMARY
+Innovative software engineer with deep knowledge of AI, cloud computing, cybersecurity and big data.
+
+EDUCATION
+B.Sc. in Computer Science, Silverton College, 2021–2025
+
+SKILLS
+JavaScript, React, Node.js, Express, Python, Pandas, NumPy, Scikit-learn, TensorFlow, NLP, Computer Vision, AWS, Lambda, DynamoDB, Kubernetes, Docker, Cybersecurity, Penetration Testing, Hadoop, Spark, Tableau, Power BI, SQL, NoSQL, Agile, Scrum
+
+PROJECTS
+Recipe Finder - I built a recipe search website with React and Node.js that calls a public recipe API.
+
+EXPERIENCE
+Barista, Corner Bean Café (Sep 2022 – May 2025) - I served customers and trained new staff.

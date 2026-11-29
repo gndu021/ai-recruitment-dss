@@ -11,7 +11,9 @@ Decision-support tool for screening **junior software developer** candidates. It
 | `backend/app/modules/scoring_engine` | Deterministic `S_i = Σ w_j·r_ij` |
 | `backend/app/modules/interview_analyzer` | Timestamped transcript + evidence-linked comments with uncertainty flags |
 | `rubrics/` | Editable rubric/weights (IE team) |
-| `sample_data/` | Synthetic CVs and interview transcript |
+| `sample_data/` | Synthetic CVs and interview transcript (demo seed) |
+| `sample_data/ie_dataset_v1/` | IE team's 40 synthetic CVs (PDF + TXT) with answer keys |
+| `backend/evaluation/` | Offline evaluation of extractors against the answer keys; reports in `reports/` |
 
 ## Prerequisites
 Python 3.11+, Node 18+, Git, `ffmpeg` (interview pipeline). Optional: GitHub CLI `gh`.
@@ -56,8 +58,14 @@ cd backend && alembic revision --autogenerate -m "describe change"
 ```
 If your local DB predates a migration, delete `backend/recruitment_dss.db` and restart.
 
+## Evaluation (IE dataset)
+```bash
+cd backend && python -m evaluation.cv_baseline   # writes evaluation/reports/cv_baseline_<extractor>.md|.json
+```
+Measures section/field status accuracy, skill evidence recall, unsupported skills, warning precision/recall, grounding and fairness invariance (bias pairs). `pytest` enforces minimum scores, so a regression fails CI.
+
 ## For Industrial Engineers
-Edit `rubrics/junior_developer_rubric.json` (see `rubrics/README.md`). Weights must sum to 1.0; excluded criteria (university prestige, hobbies, accent, inferred personality, emotional appearance) must never be added.
+Edit `rubrics/junior_developer_rubric.json` (see `rubrics/README.md`). Weights must sum to 1.0; every criterion uses the four bands 0-20 / 21-50 / 51-80 / 81-100; excluded criteria (university prestige, hobbies, accent, inferred personality, emotional appearance) must never be added.
 
 ## Branches
 `main` (stable) · `feat/frontend-ui` · `feat/cv-extraction` · `feat/interview-analysis` · `feat/scoring-rubric`. Open PRs into `main`. Read `CLAUDE.md` before using Claude Code.

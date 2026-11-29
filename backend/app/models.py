@@ -88,6 +88,8 @@ class ExtractedProfile(Base):
     education: Mapped[list] = mapped_column(JSONType, default=list)
     experience: Mapped[list] = mapped_column(JSONType, default=list)
     section_status: Mapped[dict] = mapped_column(JSONType, default=dict)
+    unsupported_skills: Mapped[list] = mapped_column(JSONType, default=list)
+    warnings: Mapped[list] = mapped_column(JSONType, default=list)
     extraction_confidence: Mapped[float | None] = mapped_column(Float)
     extractor: Mapped[str] = mapped_column(String(50))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

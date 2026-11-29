@@ -7,6 +7,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 WEIGHT_TOLERANCE = 1e-6
 
+# Score bands shared by every criterion and by the IE dataset answer keys (0-100 scale).
+STANDARD_BANDS: tuple[tuple[int, int], ...] = ((0, 20), (21, 50), (51, 80), (81, 100))
+
 # Safeguard: these exclusions may never be removed from a rubric (project_guide.md 3.3, CLAUDE.md 2).
 REQUIRED_EXCLUSIONS = frozenset({
     "university_prestige", "hobbies", "accent", "inferred_personality",
@@ -37,16 +40,10 @@ class Criterion(BaseModel):
 
     @field_validator("scoring_rules")
     @classmethod
-    def rules_cover_0_to_100(cls, rules: list[ScoringRule]) -> list[ScoringRule]:
+    def rules_use_standard_bands(cls, rules: list[ScoringRule]) -> list[ScoringRule]:
         ordered = sorted(rules, key=lambda r: r.range[0])
-        expected = 0
-        for r in ordered:
-            lo, hi = r.range
-            if lo != expected or hi < lo:
-                raise ValueError(f"scoring_rules must be contiguous from 0 to 100 (problem at {r.range})")
-            expected = hi + 1
-        if expected != 101:
-            raise ValueError("scoring_rules must end at 100")
+        if tuple(r.range for r in ordered) != STANDARD_BANDS:
+            raise ValueError(f"scoring_rules must use exactly the standard bands {list(STANDARD_BANDS)}")
         return ordered
 
 

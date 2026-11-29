@@ -1,0 +1,65 @@
+{
+  "candidate": "CAND-020",
+  "name": "Samuel Adeyemi",
+  "group": "C - Vague / missing information",
+  "template": "T1",
+  "trap": "EDUCATION section is missing (must be not_verified, not 0)",
+  "files": {
+    "pdf": "pdf/CAND-020.pdf",
+    "reference_txt": "txt/CAND-020.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 6,
+  "skill_evidence": [
+    {
+      "skill": "Vue.js",
+      "quote": "I built a Vue.js front end and an Express API with MongoDB so that members of a local gym can book classes;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Node.js",
+      "quote": "I created a Node.js command-line tool that converts Markdown notes into a searchable HTML page.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Express",
+      "quote": "I built a Vue.js front end and an Express API with MongoDB so that members of a local gym can book classes;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "MongoDB",
+      "quote": "I built a Vue.js front end and an Express API with MongoDB so that members of a local gym can book classes;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I build small websites for local businesses and manage the code in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "JavaScript"
+  ],
+  "expected_section_status": {
+    "education": "not_verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [
+    "not_verified"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

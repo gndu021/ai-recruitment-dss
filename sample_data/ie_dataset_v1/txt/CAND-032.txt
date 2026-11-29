@@ -1,0 +1,19 @@
+Lucía Fernández
+lucia.fernandez@example.com | +1-555-0132 | Phoenix, AZ
+
+PROFILE
+Software developer with an associate degree and a portfolio of projects in real use.
+
+PROJECTS
+Clinic Appointment Scheduler - I designed and built a Spring Boot and Angular app that a community clinic uses to book 200 appointments a week. I modelled availability in MySQL, wrote JUnit tests for double-booking rules and set up a CI pipeline with GitHub Actions.
+Open Source Contribution - I fixed two bugs and added a date-parsing test to an open-source Java library for calendar files; both pull requests were merged.
+
+EXPERIENCE
+Junior Developer (part-time), Desert Sky Web Co. (Sep 2024 – Present) - I maintain client sites, write Java services and review pull requests in Git.
+
+EDUCATION
+Associate of Applied Science in Software Development, Northgate Community College, 2022–2024
+GPA: 3.1/4.0
+
+SKILLS
+Java, Spring Boot, Angular, MySQL, JUnit, GitHub Actions, Git

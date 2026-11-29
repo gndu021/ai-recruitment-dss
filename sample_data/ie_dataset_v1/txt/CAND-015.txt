@@ -1,0 +1,14 @@
+Omar Farouk
+omar.farouk@example.com | +1-555-0115 | Dallas, TX
+
+PROFILE
+Highly motivated engineer experienced in AI, cloud architecture, cybersecurity, IoT and blockchain solutions.
+
+EXPERIENCE
+Technology Intern, Meridian Solutions (Feb 2025 – May 2025) - Helped the team with cloud and AI tasks using AWS.
+
+EDUCATION
+B.Sc. in Computer Engineering, Brookfield State University, 2021–2025
+
+SKILLS
+AWS, Azure, GCP, Docker, Kubernetes, OpenShift, Ansible, Terraform, Python, C++, Embedded C, Arduino, Raspberry Pi, IoT, MQTT, TensorFlow, Keras, Computer Vision, Cybersecurity, Wireshark, Kali Linux, Blockchain, Hyperledger, Node.js, MongoDB
