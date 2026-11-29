@@ -1,0 +1,83 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 324,
+  "prompt_tokens": 1144,
+  "total_tokens": 1468,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Flask",
+    "quote": "Flask"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "SQLite",
+    "quote": "SQLite"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Study Timer",
+    "block_quote": "Study Timer - I built a Flask web app with a Pomodoro timer, stored sessions in SQLite and deployed it on PythonAnywhere.",
+    "tech_stack": [
+     "Flask",
+     "SQLite"
+    ],
+    "role_quote": "I built a Flask web app with a Pomodoro timer, stored sessions in SQLite and deployed it on PythonAnywhere.",
+    "summary_quote": "I built a Flask web app with a Pomodoro timer, stored sessions in SQLite and deployed it on PythonAnywhere."
+   },
+   {
+    "title": "Quiz Game",
+    "block_quote": "Quiz Game - I created a JavaScript quiz game with a score table for my programming club.",
+    "tech_stack": [
+     "JavaScript"
+    ],
+    "role_quote": "I created a JavaScript quiz game with a score table for my programming club.",
+    "summary_quote": "I created a JavaScript quiz game with a score table for my programming club."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Lead Software Engineer, Nimbus Apps (Jun 2025 – Aug 2025)",
+    "block_quote": "Lead Software Engineer, Nimbus Apps (Jun 2025 – Aug 2025) - Fixed UI bugs, wrote unit tests and joined daily stand-ups.",
+    "summary_quote": "Fixed UI bugs, wrote unit tests and joined daily stand-ups."
+   }
+  ],
+  "certificates": []
+ }
+}

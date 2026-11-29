@@ -1,0 +1,172 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 449,
+  "prompt_tokens": 1167,
+  "total_tokens": 1616,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "SQLite",
+    "quote": "SQLite"
+   },
+   {
+    "name": "Flask",
+    "quote": "Flask"
+   },
+   {
+    "name": "FastAPI",
+    "quote": "FastAPI"
+   },
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Spring Boot",
+    "quote": "Spring Boot"
+   },
+   {
+    "name": "C#",
+    "quote": "C#"
+   },
+   {
+    "name": ".NET",
+    "quote": ".NET"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "Angular",
+    "quote": "Angular"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Svelte",
+    "quote": "Svelte"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Deno",
+    "quote": "Deno"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "Azure",
+    "quote": "Azure"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Terraform",
+    "quote": "Terraform"
+   },
+   {
+    "name": "Prometheus",
+    "quote": "Prometheus"
+   },
+   {
+    "name": "Grafana",
+    "quote": "Grafana"
+   },
+   {
+    "name": "ElasticSearch",
+    "quote": "ElasticSearch"
+   },
+   {
+    "name": "Kafka",
+    "quote": "Kafka"
+   },
+   {
+    "name": "LangChain",
+    "quote": "LangChain"
+   },
+   {
+    "name": "OpenAI API",
+    "quote": "OpenAI API"
+   },
+   {
+    "name": "Hugging Face",
+    "quote": "Hugging Face"
+   },
+   {
+    "name": "Pinecone",
+    "quote": "Pinecone"
+   },
+   {
+    "name": "Web3",
+    "quote": "Web3"
+   },
+   {
+    "name": "Solidity",
+    "quote": "Solidity"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Movie Watchlist",
+    "block_quote": "Movie Watchlist - I built a movie watchlist web app with Django and SQLite where users search films through a public API and save them to a personal list.",
+    "tech_stack": [
+     "Django",
+     "SQLite"
+    ],
+    "role_quote": "I built a movie watchlist web app with Django and SQLite where users search films through a public API and save them to a personal list.",
+    "summary_quote": "I built a movie watchlist web app with Django and SQLite where users search films through a public API and save them to a personal list."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Information Technology",
+    "quote": "B.Sc. in Information Technology"
+   }
+  ],
+  "experience": [],
+  "certificates": []
+ }
+}

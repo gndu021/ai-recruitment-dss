@@ -1,0 +1,111 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 544,
+  "prompt_tokens": 1350,
+  "total_tokens": 1894,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Go",
+    "quote": "Go"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "REST",
+    "quote": "REST"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Redis",
+    "quote": "Redis"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "Prometheus",
+    "quote": "Prometheus"
+   },
+   {
+    "name": "Linux",
+    "quote": "Linux"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Etkinlik Bilet API’si",
+    "block_quote": "Etkinlik Bilet API’si\nGo · PostgreSQL · k6\nBilet tahsisinde eşzamanlı istekleri transaction ile yönettim; yük testinde 200 eşzamanlı istek altında hata durumlarını analiz ettim.",
+    "tech_stack": [
+     "Go",
+     "PostgreSQL",
+     "k6"
+    ],
+    "role_quote": "Bilet tahsisinde eşzamanlı istekleri transaction ile yönettim; yük testinde 200 eşzamanlı istek altında hata durumlarını analiz ettim.",
+    "summary_quote": "Bilet tahsisinde eşzamanlı istekleri transaction ile yönettim; yük testinde 200 eşzamanlı istek altında hata durumlarını analiz ettim."
+   },
+   {
+    "title": "Dosya İşleme Kuyruğu",
+    "block_quote": "Dosya İşleme Kuyruğu\nGo · Redis · Docker\nArka plan işçisi ve yeniden deneme mantığı yazdım; başarısız görevleri ayrı kuyruğa taşıdım.",
+    "tech_stack": [
+     "Go",
+     "Redis",
+     "Docker"
+    ],
+    "role_quote": "Arka plan işçisi ve yeniden deneme mantığı yazdım; başarısız görevleri ayrı kuyruğa taşıdım.",
+    "summary_quote": "Arka plan işçisi ve yeniden deneme mantığı yazdım; başarısız görevleri ayrı kuyruğa taşıdım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Bilgisayar Mühendisliği",
+    "field": null,
+    "quote": "Bilgisayar Mühendisliği · Mezuniyet:"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Yazılım Geliştirme Destek Uzmanı — MaviÇözüm",
+    "block_quote": "Yazılım Geliştirme Destek Uzmanı — MaviÇözüm\n02.2024 – 06.2025\nİç API servisleri ve uygulama günlüklerinin izlenmesinde görev aldım.",
+    "summary_quote": "İç API servisleri ve uygulama günlüklerinin izlenmesinde görev aldım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Linux Sistem Temelleri",
+    "quote": "Linux Sistem Temelleri — eğitim tamamlama (2023)"
+   }
+  ]
+ }
+}

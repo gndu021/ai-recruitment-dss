@@ -1,0 +1,63 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 233,
+  "prompt_tokens": 1237,
+  "total_tokens": 1470,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "C",
+    "quote": "C"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Algoritmalar (ders)",
+    "quote": "Algoritmalar (ders)"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Konsol Uygulaması",
+    "block_quote": "Konsol Uygulaması\nKomut satırında çalışan bir ders projesi geliştirdim.",
+    "tech_stack": [],
+    "role_quote": "geliştirdim",
+    "summary_quote": "Komut satırında çalışan bir ders projesi geliştirdim."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Bilgisayar Mühendisliği · Mezuniyet:"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Gözlem Stajı — OrtaHat Teknoloji",
+    "block_quote": "Gözlem Stajı — OrtaHat Teknoloji\n07.2023 – 08.2023\nEkip toplantılarına ve kurum içi sunumlara katıldım.",
+    "summary_quote": "Ekip toplantılarına ve kurum içi sunumlara katıldım."
+   }
+  ],
+  "certificates": []
+ }
+}

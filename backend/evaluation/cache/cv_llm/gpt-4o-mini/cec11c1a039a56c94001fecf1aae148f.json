@@ -1,0 +1,157 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 374,
+  "prompt_tokens": 1137,
+  "total_tokens": 1511,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "HTML",
+    "quote": "HTML"
+   },
+   {
+    "name": "CSS",
+    "quote": "CSS"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Next.js",
+    "quote": "Next.js"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Express",
+    "quote": "Express"
+   },
+   {
+    "name": "PHP",
+    "quote": "PHP"
+   },
+   {
+    "name": "Laravel",
+    "quote": "Laravel"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Flask",
+    "quote": "Flask"
+   },
+   {
+    "name": "Machine Learning",
+    "quote": "Machine Learning"
+   },
+   {
+    "name": "TensorFlow",
+    "quote": "TensorFlow"
+   },
+   {
+    "name": "Keras",
+    "quote": "Keras"
+   },
+   {
+    "name": "OpenCV",
+    "quote": "OpenCV"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   },
+   {
+    "name": "Jenkins",
+    "quote": "Jenkins"
+   },
+   {
+    "name": "Ansible",
+    "quote": "Ansible"
+   },
+   {
+    "name": "MongoDB",
+    "quote": "MongoDB"
+   },
+   {
+    "name": "Firebase",
+    "quote": "Firebase"
+   },
+   {
+    "name": "Solidity",
+    "quote": "Solidity"
+   },
+   {
+    "name": "Ethereum",
+    "quote": "Ethereum"
+   },
+   {
+    "name": "Figma",
+    "quote": "Figma"
+   },
+   {
+    "name": "Jira",
+    "quote": "Jira"
+   },
+   {
+    "name": "Linux",
+    "quote": "Linux"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Weather App",
+    "block_quote": "Weather App - I built a weather page with HTML, CSS and JavaScript that shows the forecast for one city.",
+    "tech_stack": [
+     "HTML",
+     "CSS",
+     "JavaScript"
+    ],
+    "role_quote": "I built a weather page with HTML, CSS and JavaScript that shows the forecast for one city.",
+    "summary_quote": "I built a weather page with HTML, CSS and JavaScript that shows the forecast for one city."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Engineering",
+    "quote": "B.Sc. in Computer Engineering"
+   }
+  ],
+  "experience": [],
+  "certificates": []
+ }
+}

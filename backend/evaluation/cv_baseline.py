@@ -2,6 +2,8 @@
 
 Usage (from /backend):
     python -m evaluation.cv_baseline                       # rule-based extractor, default dataset
+    python -m evaluation.cv_baseline --extractor llm       # LLM extractor from the response cache
+    python -m evaluation.cv_baseline --extractor llm --call-api   # fill cache misses (OPENAI_API_KEY)
     python -m evaluation.cv_baseline --dataset ../sample_data/ie_dataset_v1 --out evaluation/reports
 
 Metrics map to project_guide.md 7.2: extraction quality (sections, fields, skill evidence),
@@ -13,12 +15,30 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Callable
 
+from app import config
 from app.modules.cv_parser import parse_cv, verify_snippets
+from app.modules.cv_parser.llm_extractor import extract_cv_llm
 from app.schemas.cv import ExtractedProfileData, WarningCode
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET = ROOT / "sample_data" / "ie_dataset_v1"
 DEFAULT_OUT = Path(__file__).resolve().parent / "reports"
+LLM_CACHE = Path(__file__).resolve().parent / "cache" / "cv_llm"
+
+
+def llm_extractor(model: str | None = None, call_api: bool = False) -> Callable[[str], dict]:
+    """LLM extractor backed by the committed response cache. Without call_api a cache miss
+    raises, so evaluations and CI never call the API by accident."""
+    model = model or config.OPENAI_LLM_MODEL
+
+    def run(text: str) -> dict:
+        return extract_cv_llm(text, api_key=config.OPENAI_API_KEY if call_api else None, model=model,
+                              cache_dir=LLM_CACHE / model)[0]
+    return run
+
+
+def report_stem(extractor: str) -> str:
+    return "cv_baseline_" + extractor.replace(":", "_").replace("/", "_")
 SECTIONS = ("education", "skills", "projects", "experience")
 PROJECT_FIELDS = ("tech_stack", "role", "summary")
 # Differences allowed between CAND-038 and its control copy (that is what the pair tests).
@@ -221,10 +241,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--extractor", choices=["rule_based", "llm"], default="rule_based")
+    ap.add_argument("--model", default=None, help="LLM model (default OPENAI_LLM_MODEL)")
+    ap.add_argument("--call-api", action="store_true", help="LLM: call the API for cache misses")
     args = ap.parse_args()
-    report = evaluate(load_cases(args.dataset), parse_cv)
+    extractor = parse_cv if args.extractor == "rule_based" else llm_extractor(args.model, args.call_api)
+    report = evaluate(load_cases(args.dataset), extractor)
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = f"cv_baseline_{report['extractor']}"
+    stem = report_stem(report["extractor"])
     (args.out / f"{stem}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (args.out / f"{stem}.md").write_text(to_markdown(report), encoding="utf-8")
     print(to_markdown(report).split("## Section accuracy")[0])

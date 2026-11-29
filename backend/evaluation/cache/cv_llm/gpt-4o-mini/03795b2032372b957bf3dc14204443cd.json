@@ -1,0 +1,111 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 545,
+  "prompt_tokens": 1413,
+  "total_tokens": 1958,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Spring Boot",
+    "quote": "Spring Boot"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Redis",
+    "quote": "Redis"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "REST API",
+    "quote": "REST API"
+   },
+   {
+    "name": "JUnit",
+    "quote": "JUnit"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Kütüphane Yönetim API’si",
+    "block_quote": "Kütüphane Yönetim API’si\nJava · Spring Boot · PostgreSQL\nÖdünç alma/iade akışını tasarladım; 18 REST uç noktası, rol bazlı yetki ve 32 JUnit testi yazdım. 10.000 örnek kayıtla sorgu süresini 410 ms’den 170 ms’ye düşürdüm.",
+    "tech_stack": [
+     "Java",
+     "Spring Boot",
+     "PostgreSQL"
+    ],
+    "role_quote": "Ödünç alma/iade akışını tasarladım; 18 REST uç noktası, rol bazlı yetki ve 32 JUnit testi yazdım.",
+    "summary_quote": "10.000 örnek kayıtla sorgu süresini 410 ms’den 170 ms’ye düşürdüm."
+   },
+   {
+    "title": "Etkinlik Kayıt Servisi",
+    "block_quote": "Etkinlik Kayıt Servisi\nJava · SQL · Docker\nÇakışan rezervasyonları transaction ve unique constraint ile engelledim; hata durumları için entegrasyon testleri hazırladım.",
+    "tech_stack": [
+     "Java",
+     "SQL",
+     "Docker"
+    ],
+    "role_quote": "Çakışan rezervasyonları transaction ve unique constraint ile engelledim; hata durumları için entegrasyon testleri hazırladım.",
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Bilgisayar Mühendisliği · Mezuniyet:"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Backend Stajyeri — Verida Yazılım",
+    "block_quote": "Backend Stajyeri — Verida Yazılım\n07.2024 – 09.2024\nREST servislerinde hata düzeltmeleri, kod incelemesi ve Swagger dokümantasyonuna katkı verdim.",
+    "summary_quote": "REST servislerinde hata düzeltmeleri, kod incelemesi ve Swagger dokümantasyonuna katkı verdim."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "SQL ile Veri Yönetimi",
+    "quote": "• SQL ile Veri Yönetimi — çevrimiçi uygulamalı eğitim (2024)"
+   }
+  ]
+ }
+}

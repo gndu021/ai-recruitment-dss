@@ -1,0 +1,94 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 394,
+  "prompt_tokens": 1198,
+  "total_tokens": 1592,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Spring Boot",
+    "quote": "Spring Boot"
+   },
+   {
+    "name": "Angular",
+    "quote": "Angular"
+   },
+   {
+    "name": "MySQL",
+    "quote": "MySQL"
+   },
+   {
+    "name": "JUnit",
+    "quote": "JUnit"
+   },
+   {
+    "name": "GitHub Actions",
+    "quote": "GitHub Actions"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Clinic Appointment Scheduler",
+    "block_quote": "Clinic Appointment Scheduler - I designed and built a Spring Boot and Angular app that a community clinic uses to book 200 appointments a week. I modelled availability in MySQL, wrote JUnit tests for double-booking rules and set up a CI pipeline with GitHub Actions.",
+    "tech_stack": [
+     "Spring Boot",
+     "Angular",
+     "MySQL",
+     "JUnit",
+     "GitHub Actions"
+    ],
+    "role_quote": "I designed and built a Spring Boot and Angular app that a community clinic uses to book 200 appointments a week.",
+    "summary_quote": "I modelled availability in MySQL, wrote JUnit tests for double-booking rules and set up a CI pipeline with GitHub Actions."
+   },
+   {
+    "title": "Open Source Contribution",
+    "block_quote": "Open Source Contribution - I fixed two bugs and added a date-parsing test to an open-source Java library for calendar files; both pull requests were merged.",
+    "tech_stack": [
+     "Java"
+    ],
+    "role_quote": "I fixed two bugs and added a date-parsing test to an open-source Java library for calendar files; both pull requests were merged.",
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "Associate of Applied Science",
+    "field": "Software Development",
+    "quote": "Associate of Applied Science in Software Development"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Junior Developer (part-time)",
+    "block_quote": "Junior Developer (part-time), Desert Sky Web Co. (Sep 2024 – Present) - I maintain client sites, write Java services and review pull requests in Git.",
+    "summary_quote": "I maintain client sites, write Java services and review pull requests in Git."
+   }
+  ],
+  "certificates": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 205,
+  "prompt_tokens": 1189,
+  "total_tokens": 1394,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Java",
+    "quote": "• Java"
+   },
+   {
+    "name": "Veritabanları",
+    "quote": "• Veritabanları"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Otomasyon Projesi",
+    "block_quote": "Otomasyon Projesi\nBir kurum içi otomasyon yazılımı geliştirdim.",
+    "tech_stack": [],
+    "role_quote": "Geliştirdim",
+    "summary_quote": "Bir kurum içi otomasyon yazılımı geliştirdim."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Mersin Üniversitesi\nBilgisayar Mühendisliği · Mezuniyet: 2021"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Staj — kurum belirtilmedi",
+    "block_quote": "Staj — kurum belirtilmedi\n2020 yazı\nStajda yazılım ekibinin günlük çalışmalarına yardımcı oldum.",
+    "summary_quote": "Stajda yazılım ekibinin günlük çalışmalarına yardımcı oldum."
+   }
+  ],
+  "certificates": []
+ }
+}

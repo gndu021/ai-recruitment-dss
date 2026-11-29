@@ -1,0 +1,93 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 377,
+  "prompt_tokens": 1165,
+  "total_tokens": 1542,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Kotlin",
+    "quote": "Kotlin"
+   },
+   {
+    "name": "Android",
+    "quote": "Android"
+   },
+   {
+    "name": "Jetpack Compose",
+    "quote": "Jetpack Compose"
+   },
+   {
+    "name": "Room",
+    "quote": "Room"
+   },
+   {
+    "name": "Retrofit",
+    "quote": "Retrofit"
+   },
+   {
+    "name": "Firebase",
+    "quote": "Firebase"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Habit Tracker",
+    "block_quote": "Habit Tracker - I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline.",
+    "tech_stack": [
+     "Kotlin",
+     "Jetpack Compose",
+     "Room"
+    ],
+    "role_quote": "I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline.",
+    "summary_quote": "I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline."
+   },
+   {
+    "title": "Campus Events",
+    "block_quote": "Campus Events - I created an app that loads events from a university feed with Retrofit and sends reminders through Firebase Cloud Messaging.",
+    "tech_stack": [
+     "Retrofit",
+     "Firebase Cloud Messaging"
+    ],
+    "role_quote": "I created an app that loads events from a university feed with Retrofit and sends reminders through Firebase Cloud Messaging.",
+    "summary_quote": "I created an app that loads events from a university feed with Retrofit and sends reminders through Firebase Cloud Messaging."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Mobile Developer Intern, Tidepool Apps (Jun 2024 – Sep 2024)",
+    "block_quote": "Mobile Developer Intern, Tidepool Apps (Jun 2024 – Sep 2024) - I fixed layout bugs on small screens and used Git for daily commits and code reviews.",
+    "summary_quote": "I fixed layout bugs on small screens and used Git for daily commits and code reviews."
+   }
+  ],
+  "certificates": []
+ }
+}

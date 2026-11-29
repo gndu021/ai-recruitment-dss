@@ -1,0 +1,168 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 371,
+  "prompt_tokens": 1132,
+  "total_tokens": 1503,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Flask",
+    "quote": "Flask"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "FastAPI",
+    "quote": "FastAPI"
+   },
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Kotlin",
+    "quote": "Kotlin"
+   },
+   {
+    "name": "Scala",
+    "quote": "Scala"
+   },
+   {
+    "name": "C++",
+    "quote": "C++"
+   },
+   {
+    "name": "Rust",
+    "quote": "Rust"
+   },
+   {
+    "name": "Golang",
+    "quote": "Golang"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Vue.js",
+    "quote": "Vue.js"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Helm",
+    "quote": "Helm"
+   },
+   {
+    "name": "Terraform",
+    "quote": "Terraform"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "GCP",
+    "quote": "GCP"
+   },
+   {
+    "name": "Azure",
+    "quote": "Azure"
+   },
+   {
+    "name": "Kafka",
+    "quote": "Kafka"
+   },
+   {
+    "name": "Spark",
+    "quote": "Spark"
+   },
+   {
+    "name": "Hadoop",
+    "quote": "Hadoop"
+   },
+   {
+    "name": "Airflow",
+    "quote": "Airflow"
+   },
+   {
+    "name": "TensorFlow",
+    "quote": "TensorFlow"
+   },
+   {
+    "name": "PyTorch",
+    "quote": "PyTorch"
+   },
+   {
+    "name": "GraphQL",
+    "quote": "GraphQL"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Redis",
+    "quote": "Redis"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Todo App",
+    "block_quote": "Todo App - I built a to-do list web app with Python and Flask.",
+    "tech_stack": [
+     "Python",
+     "Flask"
+    ],
+    "role_quote": "I built",
+    "summary_quote": "a to-do list web app with Python and Flask."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [],
+  "certificates": []
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 482,
+  "prompt_tokens": 1303,
+  "total_tokens": 1785,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Go",
+    "quote": "Go"
+   },
+   {
+    "name": "Rust",
+    "quote": "Rust"
+   },
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Bash",
+    "quote": "Bash"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Helm",
+    "quote": "Helm"
+   },
+   {
+    "name": "Terraform",
+    "quote": "Terraform"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "GCP",
+    "quote": "GCP"
+   },
+   {
+    "name": "Azure",
+    "quote": "Azure"
+   },
+   {
+    "name": "Kafka",
+    "quote": "Kafka"
+   },
+   {
+    "name": "RabbitMQ",
+    "quote": "RabbitMQ"
+   },
+   {
+    "name": "Prometheus",
+    "quote": "Prometheus"
+   },
+   {
+    "name": "Grafana",
+    "quote": "Grafana"
+   },
+   {
+    "name": "Argo CD",
+    "quote": "Argo CD"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Sunucu Kurulumu",
+    "block_quote": "Sunucu Kurulumu\nYerel bilgisayarımda bir konteyner ortamı kurdum ve örnek servis başlattım.",
+    "tech_stack": [],
+    "role_quote": "Yerel bilgisayarımda bir konteyner ortamı kurdum ve örnek servis başlattım.",
+    "summary_quote": "Yerel bilgisayarımda bir konteyner ortamı kurdum ve örnek servis başlattım."
+   },
+   {
+    "title": "Bulut Uygulaması",
+    "block_quote": "Bulut Uygulaması\nBulut üzerinde uygulama dağıtımı için araştırma yaptım.",
+    "tech_stack": [],
+    "role_quote": null,
+    "summary_quote": "Bulut üzerinde uygulama dağıtımı için araştırma yaptım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Yazılım Mühendisliği",
+    "quote": "Yazılım Mühendisliği · Mezuniyet: 2024"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Sistem Destek Stajyeri — SunuNet",
+    "block_quote": "Sistem Destek Stajyeri — SunuNet\n07.2023 – 08.2023\nBilgisayarların kurulum ve envanterinde görev aldım.",
+    "summary_quote": "Bilgisayarların kurulum ve envanterinde görev aldım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Bulut Sistemleri Tanıtımı",
+    "quote": "• Bulut Sistemleri Tanıtımı —\nkatılım (2024)"
+   }
+  ]
+ }
+}

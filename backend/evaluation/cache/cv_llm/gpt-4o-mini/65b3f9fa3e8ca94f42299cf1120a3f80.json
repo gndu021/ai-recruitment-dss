@@ -1,0 +1,89 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 348,
+  "prompt_tokens": 1170,
+  "total_tokens": 1518,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Flutter",
+    "quote": "Flutter"
+   },
+   {
+    "name": "Dart",
+    "quote": "Dart"
+   },
+   {
+    "name": "Firebase",
+    "quote": "Firebase"
+   },
+   {
+    "name": "REST",
+    "quote": "REST"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "Figma",
+    "quote": "Figma"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Pet Adoption App",
+    "block_quote": "Pet Adoption App - I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase.",
+    "tech_stack": [
+     "Flutter",
+     "Dart",
+     "Firebase",
+     "REST"
+    ],
+    "role_quote": "I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase.",
+    "summary_quote": "I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase."
+   },
+   {
+    "title": "Grocery List Sync",
+    "block_quote": "Grocery List Sync - I created a shared shopping list that syncs between phones with Firebase. I tested it with 12 friends and fixed the sync conflicts they reported.",
+    "tech_stack": [
+     "Firebase"
+    ],
+    "role_quote": "I created a shared shopping list that syncs between phones with Firebase.",
+    "summary_quote": "I created a shared shopping list that syncs between phones with Firebase."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "UI Design Volunteer",
+    "block_quote": "UI Design Volunteer, Code for Community (Feb 2025 – Jun 2025) - I turned Figma mockups into Flutter screens and kept the project history in Git.",
+    "summary_quote": "I turned Figma mockups into Flutter screens and kept the project history in Git."
+   }
+  ],
+  "certificates": []
+ }
+}

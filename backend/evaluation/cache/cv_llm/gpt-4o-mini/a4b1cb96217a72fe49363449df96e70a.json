@@ -1,0 +1,99 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 377,
+  "prompt_tokens": 1186,
+  "total_tokens": 1563,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Redis",
+    "quote": "Redis"
+   },
+   {
+    "name": "pytest",
+    "quote": "pytest"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Shift Swap Platform",
+    "block_quote": "Shift Swap Platform - I built a Django and React app where hospital staff swap shifts. I designed the PostgreSQL schema, cached schedules in Redis and wrote 60 pytest tests.",
+    "tech_stack": [
+     "Django",
+     "React",
+     "PostgreSQL",
+     "Redis",
+     "pytest"
+    ],
+    "role_quote": "I built a Django and React app where hospital staff swap shifts.",
+    "summary_quote": "I designed the PostgreSQL schema, cached schedules in Redis and wrote 60 pytest tests."
+   },
+   {
+    "title": "Code Review Bot",
+    "block_quote": "Code Review Bot - I created a Python bot that labels pull requests by size and runs checks in Docker; our student developer team used it for one semester.",
+    "tech_stack": [
+     "Python",
+     "Docker"
+    ],
+    "role_quote": "I created a Python bot that labels pull requests by size and runs checks in Docker;",
+    "summary_quote": "our student developer team used it for one semester."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Software Engineering Intern, Orbitwave Health (Jun 2024 – Sep 2024)",
+    "block_quote": "Software Engineering Intern, Orbitwave Health (Jun 2024 – Sep 2024) - I shipped two features to production, reviewed code in Git and wrote tests for an appointment API.",
+    "summary_quote": "I shipped two features to production, reviewed code in Git and wrote tests for an appointment API."
+   }
+  ],
+  "certificates": []
+ }
+}

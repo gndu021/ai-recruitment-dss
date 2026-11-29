@@ -1,0 +1,95 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 409,
+  "prompt_tokens": 1227,
+  "total_tokens": 1636,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "FastAPI",
+    "quote": "FastAPI"
+   },
+   {
+    "name": "pytest",
+    "quote": "pytest"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "Vercel",
+    "quote": "Vercel"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Route Optimizer for Deliveries",
+    "block_quote": "Route Optimizer for Deliveries - I built a Python service that plans delivery routes for a local florist with a nearest-neighbour heuristic followed by 2-opt improvement. I exposed it through a FastAPI endpoint, stored orders in SQL tables and wrote pytest tests for edge cases such as a single stop. The shop used it daily for two months.",
+    "tech_stack": [
+     "Python",
+     "FastAPI",
+     "SQL",
+     "pytest"
+    ],
+    "role_quote": "I built a Python service that plans delivery routes for a local florist with a nearest-neighbour heuristic followed by 2-opt improvement.",
+    "summary_quote": "The shop used it daily for two months."
+   },
+   {
+    "title": "Exam Timetable Checker",
+    "block_quote": "Exam Timetable Checker - I created a TypeScript web tool that detects clashing exams by modelling courses as a graph and deployed it on Vercel for my former department.",
+    "tech_stack": [
+     "TypeScript",
+     "Vercel"
+    ],
+    "role_quote": "I created a TypeScript web tool that detects clashing exams by modelling courses as a graph and deployed it on Vercel for my former department.",
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Mathematics",
+    "quote": "B.Sc. in Mathematics"
+   },
+   {
+    "degree": "Full-Stack Web Development Bootcamp",
+    "field": null,
+    "quote": "Full-Stack Web Development Bootcamp"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Bootcamp Teaching Assistant",
+    "block_quote": "Bootcamp Teaching Assistant, Brightpath Coding Academy (Jan 2025 – Jun 2025) - I reviewed student code in Python and ran weekly debugging sessions.",
+    "summary_quote": "I reviewed student code in Python and ran weekly debugging sessions."
+   }
+  ],
+  "certificates": []
+ }
+}

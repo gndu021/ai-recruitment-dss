@@ -1,0 +1,110 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 573,
+  "prompt_tokens": 1365,
+  "total_tokens": 1938,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "Bash",
+    "quote": "Bash"
+   },
+   {
+    "name": "Pandas",
+    "quote": "Pandas"
+   },
+   {
+    "name": "FastAPI",
+    "quote": "FastAPI"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Airflow",
+    "quote": "Airflow"
+   },
+   {
+    "name": "pytest",
+    "quote": "pytest"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Belediye Açık Veri İşleme",
+    "block_quote": "Belediye Açık Veri İşleme\nPython · SQL · Airflow\n4 veri kaynağından günlük alım ve doğrulama akışı kurdum; yinelenen kayıtları ayırıp 17 veri kalite kuralı tanımladım.",
+    "tech_stack": [
+     "Python",
+     "SQL",
+     "Airflow"
+    ],
+    "role_quote": "4 veri kaynağından günlük alım ve doğrulama akışı kurdum; yinelenen kayıtları ayırıp 17 veri kalite kuralı tanımladım.",
+    "summary_quote": "4 veri kaynağından günlük alım ve doğrulama akışı kurdum; yinelenen kayıtları ayırıp 17 veri kalite kuralı tanımladım."
+   },
+   {
+    "title": "Toplu Taşıma Yoğunluğu",
+    "block_quote": "Toplu Taşıma Yoğunluğu\nPandas · PostgreSQL\n15.000 sentetik seyahat kaydıyla zaman dilimi karşılaştırması yaptım; analizi yeniden üretilebilir not defterinde sundum.",
+    "tech_stack": [
+     "Pandas",
+     "PostgreSQL"
+    ],
+    "role_quote": "15.000 sentetik seyahat kaydıyla zaman dilimi karşılaştırması yaptım; analizi yeniden üretilebilir not defterinde sundum.",
+    "summary_quote": "15.000 sentetik seyahat kaydıyla zaman dilimi karşılaştırması yaptım; analizi yeniden üretilebilir not defterinde sundum."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Bilgisayar Mühendisliği · Mezuniyet: 2023"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Veri Analisti Stajyeri — TabloMetrik",
+    "block_quote": "Veri Analisti Stajyeri — TabloMetrik\n06.2022 – 08.2022\nETL kontrolleri ve raporların tutarlılık testlerine katkı verdim.",
+    "summary_quote": "ETL kontrolleri ve raporların tutarlılık testlerine katkı verdim."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Veri Mühendisliği Temelleri",
+    "quote": "• Veri Mühendisliği Temelleri — bitirme projesi (2024)"
+   }
+  ]
+ }
+}

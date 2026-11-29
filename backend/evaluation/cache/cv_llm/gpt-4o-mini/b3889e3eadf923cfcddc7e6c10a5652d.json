@@ -1,0 +1,137 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 380,
+  "prompt_tokens": 1274,
+  "total_tokens": 1654,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Scala",
+    "quote": "Scala"
+   },
+   {
+    "name": "R",
+    "quote": "R"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "C++",
+    "quote": "C++"
+   },
+   {
+    "name": "Pandas",
+    "quote": "Pandas"
+   },
+   {
+    "name": "PyTorch",
+    "quote": "PyTorch"
+   },
+   {
+    "name": "Keras",
+    "quote": "Keras"
+   },
+   {
+    "name": "Spark",
+    "quote": "Spark"
+   },
+   {
+    "name": "Airflow",
+    "quote": "Airflow"
+   },
+   {
+    "name": "dbt",
+    "quote": "dbt"
+   },
+   {
+    "name": "Snowflake",
+    "quote": "Snowflake"
+   },
+   {
+    "name": "BigQuery",
+    "quote": "BigQuery"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "GCP",
+    "quote": "GCP"
+   },
+   {
+    "name": "Azure",
+    "quote": "Azure"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Terraform",
+    "quote": "Terraform"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Veri Analizi Ödevi",
+    "block_quote": "Veri Analizi Ödevi\nBir açık veri kümesi üzerinde görselleştirme çalışması yaptım.",
+    "tech_stack": [],
+    "role_quote": "Bir açık veri kümesi üzerinde görselleştirme çalışması yaptım.",
+    "summary_quote": null
+   },
+   {
+    "title": "Tahmin Modeli",
+    "block_quote": "Tahmin Modeli\nDers projesinde tahmin algoritmalarını denedim.",
+    "tech_stack": [],
+    "role_quote": "Ders projesinde tahmin algoritmalarını denedim.",
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": null,
+    "field": "Bilgisayar Bilimleri",
+    "quote": "Bilgisayar Bilimleri"
+   }
+  ],
+  "experience": [],
+  "certificates": [
+   {
+    "name": "Veri Bilimine Giriş",
+    "quote": "• Veri Bilimine Giriş — katılım (2025)"
+   },
+   {
+    "name": "Bulut Semineri",
+    "quote": "• Bulut Semineri — katılım (2025)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 421,
+  "prompt_tokens": 1173,
+  "total_tokens": 1594,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Express",
+    "quote": "Express"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Pandas",
+    "quote": "Pandas"
+   },
+   {
+    "name": "NumPy",
+    "quote": "NumPy"
+   },
+   {
+    "name": "Scikit-learn",
+    "quote": "Scikit-learn"
+   },
+   {
+    "name": "TensorFlow",
+    "quote": "TensorFlow"
+   },
+   {
+    "name": "NLP",
+    "quote": "NLP"
+   },
+   {
+    "name": "Computer Vision",
+    "quote": "Computer Vision"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "Lambda",
+    "quote": "Lambda"
+   },
+   {
+    "name": "DynamoDB",
+    "quote": "DynamoDB"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Cybersecurity",
+    "quote": "Cybersecurity"
+   },
+   {
+    "name": "Penetration Testing",
+    "quote": "Penetration Testing"
+   },
+   {
+    "name": "Hadoop",
+    "quote": "Hadoop"
+   },
+   {
+    "name": "Spark",
+    "quote": "Spark"
+   },
+   {
+    "name": "Tableau",
+    "quote": "Tableau"
+   },
+   {
+    "name": "Power BI",
+    "quote": "Power BI"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "NoSQL",
+    "quote": "NoSQL"
+   },
+   {
+    "name": "Agile",
+    "quote": "Agile"
+   },
+   {
+    "name": "Scrum",
+    "quote": "Scrum"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Recipe Finder",
+    "block_quote": "Recipe Finder - I built a recipe search website with React and Node.js that calls a public recipe API.",
+    "tech_stack": [
+     "React",
+     "Node.js"
+    ],
+    "role_quote": "I built a recipe search website with React and Node.js that calls a public recipe API.",
+    "summary_quote": "I built a recipe search website with React and Node.js that calls a public recipe API."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Barista",
+    "block_quote": "Barista, Corner Bean Café (Sep 2022 – May 2025) - I served customers and trained new staff.",
+    "summary_quote": "I served customers and trained new staff."
+   }
+  ],
+  "certificates": []
+ }
+}

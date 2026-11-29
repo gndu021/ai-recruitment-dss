@@ -1,0 +1,143 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 313,
+  "prompt_tokens": 1134,
+  "total_tokens": 1447,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Swift",
+    "quote": "Swift"
+   },
+   {
+    "name": "Kotlin",
+    "quote": "Kotlin"
+   },
+   {
+    "name": "Flutter",
+    "quote": "Flutter"
+   },
+   {
+    "name": "React Native",
+    "quote": "React Native"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Angular",
+    "quote": "Angular"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "Azure",
+    "quote": "Azure"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   },
+   {
+    "name": "Jenkins",
+    "quote": "Jenkins"
+   },
+   {
+    "name": "Terraform",
+    "quote": "Terraform"
+   },
+   {
+    "name": "Pandas",
+    "quote": "Pandas"
+   },
+   {
+    "name": "TensorFlow",
+    "quote": "TensorFlow"
+   },
+   {
+    "name": "PyTorch",
+    "quote": "PyTorch"
+   },
+   {
+    "name": "Tableau",
+    "quote": "Tableau"
+   },
+   {
+    "name": "MongoDB",
+    "quote": "MongoDB"
+   },
+   {
+    "name": "MySQL",
+    "quote": "MySQL"
+   },
+   {
+    "name": "Redis",
+    "quote": "Redis"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "Linux",
+    "quote": "Linux"
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Intern, Vantage Digital",
+    "block_quote": "Intern, Vantage Digital (Jun 2024 – Aug 2024) - Worked on various web projects using modern technologies.",
+    "summary_quote": "Worked on various web projects using modern technologies."
+   }
+  ],
+  "certificates": []
+ }
+}

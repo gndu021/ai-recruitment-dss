@@ -1,0 +1,111 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 565,
+  "prompt_tokens": 1374,
+  "total_tokens": 1939,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "Angular",
+    "quote": "Angular"
+   },
+   {
+    "name": "RxJS",
+    "quote": "RxJS"
+   },
+   {
+    "name": "REST API",
+    "quote": "REST API"
+   },
+   {
+    "name": "Cypress",
+    "quote": "Cypress"
+   },
+   {
+    "name": "Jest",
+    "quote": "Jest"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Hasta Randevu Arayüzü",
+    "block_quote": "Hasta Randevu Arayüzü\nAngular · TypeScript · Cypress\nRandevu arama ve iptal akışlarını hazırladım; 18 e2e test senaryosu yazdım, hata mesajlarını standartlaştırdım.",
+    "tech_stack": [
+     "Angular",
+     "TypeScript",
+     "Cypress"
+    ],
+    "role_quote": "Randevu arama ve iptal akışlarını hazırladım; 18 e2e test senaryosu yazdım, hata mesajlarını standartlaştırdım.",
+    "summary_quote": "Randevu arama ve iptal akışlarını hazırladım; 18 e2e test senaryosu yazdım, hata mesajlarını standartlaştırdım."
+   },
+   {
+    "title": "Harcama Paylaşım Uygulaması",
+    "block_quote": "Harcama Paylaşım Uygulaması\nTypeScript · REST · Jest\nPara birimi ve küsurat yönetimini test ederek hesaplama hatalarını giderdim; API hata durumları için ekran tasarladım.",
+    "tech_stack": [
+     "TypeScript",
+     "REST",
+     "Jest"
+    ],
+    "role_quote": "Para birimi ve küsurat yönetimini test ederek hesaplama hatalarını giderdim; API hata durumları için ekran tasarladım.",
+    "summary_quote": "Para birimi ve küsurat yönetimini test ederek hesaplama hatalarını giderdim; API hata durumları için ekran tasarladım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Bilgisayar Mühendisliği · Mezuniyet:"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Test ve Ön Yüz Stajyeri — İzlek Yazılım",
+    "block_quote": "Test ve Ön Yüz Stajyeri — İzlek Yazılım\n06.2024 – 08.2024\nHata kayıtlarını yeniden üretip kabul testleri ve küçük bileşen düzeltmeleri yaptım.",
+    "summary_quote": "Hata kayıtlarını yeniden üretip kabul testleri ve küçük bileşen düzeltmeleri yaptım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Yazılım Testine Giriş",
+    "quote": "• Yazılım Testine Giriş — uygulamalı eğitim (2024)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 446,
+  "prompt_tokens": 1200,
+  "total_tokens": 1646,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "C#",
+    "quote": "C#"
+   },
+   {
+    "name": ".NET",
+    "quote": ".NET"
+   },
+   {
+    "name": "ASP.NET Core",
+    "quote": "ASP.NET Core"
+   },
+   {
+    "name": "Entity Framework",
+    "quote": "Entity Framework"
+   },
+   {
+    "name": "SQL Server",
+    "quote": "SQL Server"
+   },
+   {
+    "name": "xUnit",
+    "quote": "xUnit"
+   },
+   {
+    "name": "Azure",
+    "quote": "Azure"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Volunteer Shift Planner",
+    "block_quote": "Volunteer Shift Planner - I built an ASP.NET Core web app for a food bank to schedule 80 volunteers, used Entity Framework with SQL Server and wrote xUnit tests for the scheduling rules.",
+    "tech_stack": [
+     "ASP.NET Core",
+     "Entity Framework",
+     "SQL Server",
+     "xUnit"
+    ],
+    "role_quote": "I built an ASP.NET Core web app for a food bank to schedule 80 volunteers",
+    "summary_quote": "I built an ASP.NET Core web app for a food bank to schedule 80 volunteers, used Entity Framework with SQL Server and wrote xUnit tests for the scheduling rules."
+   },
+   {
+    "title": "Warehouse Barcode Scanner",
+    "block_quote": "Warehouse Barcode Scanner - I developed a C# desktop tool that reads barcodes and updates stock levels through a .NET API; it cut manual counting time during a two-week trial.",
+    "tech_stack": [
+     "C#",
+     ".NET"
+    ],
+    "role_quote": "I developed a C# desktop tool that reads barcodes and updates stock levels through a .NET API",
+    "summary_quote": "I developed a C# desktop tool that reads barcodes and updates stock levels through a .NET API; it cut manual counting time during a two-week trial."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Engineering",
+    "quote": "B.Sc. in Computer Engineering"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Software Engineering Intern, Northwind Freight (Jun 2024 – Aug 2024)",
+    "block_quote": "Software Engineering Intern, Northwind Freight (Jun 2024 – Aug 2024) - I deployed an internal reporting API to Azure and worked with Git branches and pull requests in a team of five.",
+    "summary_quote": "I deployed an internal reporting API to Azure and worked with Git branches and pull requests in a team of five."
+   }
+  ],
+  "certificates": []
+ }
+}
