@@ -16,3 +16,10 @@ Rules (enforced by the backend at load time and in CI):
 5. Criterion ids are unique across components.
 
 Validate: `cd backend && python -m app.modules.scoring_engine ../rubrics/scoring_model.json`
+
+## Changing weights from the application
+An `ie_admin` user can change component and criterion weights with `PUT /api/v1/rubrics/active` (a reason is required). Criteria, bands, exclusions and governance cannot be changed this way; they only change through these files and an IE-reviewed PR.
+- Each change creates and activates a new version `<file version>+w<n>` (e.g. `2.0.0+w1`); old versions stay in `GET /api/v1/rubrics` and every change is in the audit log.
+- Evaluations keep the version they were scored with.
+- Restarting the server keeps the latest weights. Bumping `version` in `scoring_model.json` releases a new baseline that replaces them.
+- When a weight change should become the new baseline, copy it into these files and bump `version`.

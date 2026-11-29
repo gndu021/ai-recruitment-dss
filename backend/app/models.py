@@ -27,6 +27,26 @@ class CandidateStatus(str, enum.Enum):
     reviewed = "reviewed"
 
 
+class UserRole(str, enum.Enum):
+    """CLAUDE.md 0.1: two roles only. Separation of duties: IE/Admin changes the scoring model,
+    HR reviewers handle candidates, scores and overrides."""
+    hr_reviewer = "hr_reviewer"
+    ie_admin = "ie_admin"
+
+
+class User(Base):
+    """Staff account (reviewers / IE admins). Created with `python -m app.users`; no sign-up."""
+    __tablename__ = "users"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    username: Mapped[str] = mapped_column(String(64), unique=True)
+    full_name: Mapped[str | None] = mapped_column(String(200))
+    role: Mapped[UserRole] = mapped_column(Enum(UserRole, native_enum=False, length=20))
+    password_hash: Mapped[str] = mapped_column(String(255))
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class JobRole(Base):
     __tablename__ = "job_roles"
 

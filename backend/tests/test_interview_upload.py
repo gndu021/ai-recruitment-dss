@@ -2,12 +2,10 @@
 import shutil
 
 import pytest
-from fastapi.testclient import TestClient
 
 from app import config
 from app.api.v1 import candidates as candidates_router
 from app.database import SessionLocal
-from app.main import app
 from app.models import AuditLog
 from app.modules.interview_analyzer import SttError
 
@@ -21,12 +19,6 @@ SEGMENTS = [
     {"start_sec": 20.5, "end_sec": 23.0, "speaker": "candidate", "text": "Teşekkür ederim.",
      "asr_confidence": 0.9, "speaker_source": "heuristic", "uncertainty_reasons": ["speaker_inferred_by_alternation"]},
 ]
-
-
-@pytest.fixture(scope="module")
-def client():
-    with TestClient(app) as c:
-        yield c
 
 
 @pytest.fixture

@@ -1,15 +1,7 @@
 import pytest
-from fastapi.testclient import TestClient
 
-from app.main import app
 
 API = "/api/v1"
-
-
-@pytest.fixture(scope="module")
-def client():
-    with TestClient(app) as c:
-        yield c
 
 
 def test_health(client):
@@ -109,16 +101,3 @@ def test_simulate_is_stateless(client):
 
 def test_unknown_candidate_404(client):
     assert client.get(f"{API}/candidates/00000000-0000-0000-0000-000000000000").status_code == 404
-
-
-@pytest.mark.parametrize("method,path", [("patch", "/override")])
-def test_feature_branch_stubs_return_501(client, method, path):
-    cid = client.get(f"{API}/candidates").json()[0]["id"]
-    body = {"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "test reason"}
-    r = getattr(client, method)(f"{API}/candidates/{cid}{path}", json=body)
-    assert r.status_code == 501
-
-
-def test_put_rubric_stub_501(client):
-    r = client.put(f"{API}/rubrics/active", json={"component_weights": {"cv": 0.5, "interview": 0.5}, "reason": "testing"})
-    assert r.status_code == 501

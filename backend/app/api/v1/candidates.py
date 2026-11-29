@@ -7,14 +7,16 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ... import audit, config, storage
+from ...auth import reader, reviewer
 from ...database import get_db
-from ...models import Candidate, CandidateStatus, EvaluationScore, ExtractedProfile, InterviewAnalysis, RubricConfig
+from ...models import (Candidate, CandidateStatus, EvaluationScore, ExtractedProfile, InterviewAnalysis, RubricConfig,
+                       User, utcnow)
 from ...modules.cv_parser import extract_pdf_text, parse_cv, verify_snippets
 from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
                                            transcribe)
 from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead
 from ...schemas.evaluation import EvaluationRead, OverrideRequest, ScoreRequest
-from ..deps import get_active_rubric, get_candidate, not_implemented
+from ..deps import get_active_rubric, get_candidate
 from .scoring import component_payload, run_engine
 
 router = APIRouter()
@@ -40,17 +42,21 @@ def _evaluation_read(ev: EvaluationScore) -> EvaluationRead:
         components=components, reviewer_override_reason=ev.reviewer_override_reason, updated_at=ev.updated_at)
 
 
+def _actor(user: User) -> dict:
+    return {"actor": user.username, "actor_role": user.role.value}
+
+
 def _latest_evaluation(candidate: Candidate) -> EvaluationScore | None:
     return max(candidate.evaluations, key=lambda e: e.updated_at, default=None)
 
 
 @router.get("", response_model=list[CandidateRead])
-def list_candidates(db: Session = Depends(get_db)):
+def list_candidates(db: Session = Depends(get_db), _: User | None = Depends(reader)):
     return db.scalars(select(Candidate).order_by(Candidate.anonymized_code)).all()
 
 
 @router.post("", response_model=CandidateRead, status_code=201)
-def create_candidate(body: CandidateCreate, db: Session = Depends(get_db)):
+def create_candidate(body: CandidateCreate, db: Session = Depends(get_db), user: User = Depends(reviewer)):
     code = body.anonymized_code
     if code is None:
         code = f"CAND-{(db.scalar(select(func.count(Candidate.id))) or 0) + 1:03d}"
@@ -59,7 +65,7 @@ def create_candidate(body: CandidateCreate, db: Session = Depends(get_db)):
     candidate = Candidate(anonymized_code=code, consent_verified=body.consent_verified, cv_text=body.cv_text)
     db.add(candidate)
     db.flush()
-    audit.record(db, entity_type="candidate", entity_id=candidate.id, action="candidate_created",
+    audit.record(db, entity_type="candidate", entity_id=candidate.id, action="candidate_created", **_actor(user),
                  after={"anonymized_code": code, "consent_verified": True})
     db.commit()
     db.refresh(candidate)
@@ -67,7 +73,7 @@ def create_candidate(body: CandidateCreate, db: Session = Depends(get_db)):
 
 
 @router.get("/{candidate_id}", response_model=CandidateDetail)
-def get_candidate_detail(candidate: Candidate = Depends(get_candidate)):
+def get_candidate_detail(candidate: Candidate = Depends(get_candidate), _: User | None = Depends(reader)):
     detail = CandidateDetail.model_validate(candidate)
     ev = _latest_evaluation(candidate)
     detail.evaluation = _evaluation_read(ev) if ev else None
@@ -75,7 +81,7 @@ def get_candidate_detail(candidate: Candidate = Depends(get_candidate)):
 
 
 @router.get("/{candidate_id}/evaluation", response_model=EvaluationRead)
-def get_evaluation(candidate: Candidate = Depends(get_candidate)):
+def get_evaluation(candidate: Candidate = Depends(get_candidate), _: User | None = Depends(reader)):
     ev = _latest_evaluation(candidate)
     if ev is None:
         raise HTTPException(404, "Candidate has not been scored yet")
@@ -96,7 +102,8 @@ def _cv_text_from_file(path) -> str:
 
 @router.post("/{candidate_id}/parse-cv", response_model=CandidateDetail)
 def parse_cv_endpoint(file: UploadFile | None = File(None), cv_text: str | None = Form(None),
-                      candidate: Candidate = Depends(get_candidate), db: Session = Depends(get_db)):
+                      candidate: Candidate = Depends(get_candidate), db: Session = Depends(get_db),
+                      user: User = Depends(reviewer)):
     """multipart/form-data with either `file` (PDF or UTF-8 TXT) or `cv_text`. Text is extracted
     locally (column-aware for PDFs), parsed into ExtractedProfileData and every snippet is
     verified against the raw text before anything is stored. Replaces any previous profile."""
@@ -141,7 +148,7 @@ def parse_cv_endpoint(file: UploadFile | None = File(None), cv_text: str | None 
     candidate.extracted_profile = ExtractedProfile(**profile)
     db.flush()
     audit.record(db, entity_type="extracted_profile", entity_id=candidate.extracted_profile.id, action="cv_parsed",
-                 before=before, after={
+                 before=before, **_actor(user), after={
                      "source": "file" if file is not None else "text", "file_sha256": sha256,
                      "extractor": profile["extractor"], "section_status": profile["section_status"],
                      "warnings": [w["code"] for w in profile["warnings"]], "characters": len(text)})
@@ -165,7 +172,8 @@ def _run_stt(media_path) -> tuple[list[dict], dict]:
 @router.post("/{candidate_id}/analyze-interview", response_model=CandidateDetail)
 def analyze_interview_endpoint(file: UploadFile | None = File(None), transcript_text: str | None = Form(None),
                                candidate: Candidate = Depends(get_candidate),
-                               rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db)):
+                               rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db),
+                               user: User = Depends(reviewer)):
     """multipart/form-data with either `file` (audio/video recording) or `transcript_text`
     ('[HH:MM:SS] Speaker: text' lines). Recording: stored under STORAGE_PATH, ffmpeg -> 16 kHz mono
     mp3 -> Whisper -> speaker turns -> rubric observations. Replaces any previous analysis."""
@@ -207,7 +215,7 @@ def analyze_interview_endpoint(file: UploadFile | None = File(None), transcript_
     db.flush()
     segments = analysis["transcript_segments"]
     audit.record(db, entity_type="interview_analysis", entity_id=previous.id, action="interview_analyzed",
-                 before=before, after={
+                 before=before, **_actor(user), after={
                      "source": "recording" if file is not None else "transcript", "media_sha256": media_sha256,
                      "stt_model": stt_model, "segments": len(segments),
                      "observations": len(analysis["rubric_observations"]),
@@ -219,7 +227,7 @@ def analyze_interview_endpoint(file: UploadFile | None = File(None), transcript_
 
 
 @router.get("/{candidate_id}/interview-media")
-def interview_media(candidate: Candidate = Depends(get_candidate)):
+def interview_media(candidate: Candidate = Depends(get_candidate), _: User | None = Depends(reader)):
     """Stored interview recording for playback (evidence timestamps seek into it)."""
     if not candidate.interview_media_path:
         raise HTTPException(404, "No interview recording stored for this candidate")
@@ -233,7 +241,8 @@ def interview_media(candidate: Candidate = Depends(get_candidate)):
 
 @router.post("/{candidate_id}/score", response_model=EvaluationRead)
 def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
-          rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db)):
+          rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db),
+          user: User = Depends(reviewer)):
     """Run the deterministic two-stage engine on reviewer-confirmed ratings and persist the breakdown.
     Components left out of `ratings` (e.g. no interview yet) are 'missing': no final score."""
     result = run_engine(rubric, body.ratings)
@@ -254,6 +263,7 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
     candidate.status = CandidateStatus.scored
     db.flush()
     audit.record(db, entity_type="evaluation", entity_id=ev.id, action="score_computed", before=before,
+                 **_actor(user),
                  after={"total_indicative_score": ev.total_indicative_score, "final_status": result["final_status"],
                         "component_scores": {c["component_id"]: c["score"] for c in components},
                         "model_version": rubric.version})
@@ -263,6 +273,55 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
 
 
 @router.patch("/{candidate_id}/override", response_model=EvaluationRead)
-def override(body: OverrideRequest, candidate: Candidate = Depends(get_candidate)):
-    """Reviewer edits extracted fields / overrides a criterion score with an audit reason."""
-    not_implemented("feat/scoring-rubric")
+def override(body: OverrideRequest, candidate: Candidate = Depends(get_candidate),
+             rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db),
+             user: User = Depends(reviewer)):
+    """Reviewer changes one criterion score (null = not_verified) with a mandatory reason.
+    The deterministic engine recomputes component and final scores; who, when, why and the
+    previous value are stored on the criterion and in the audit log."""
+    ev = db.scalar(select(EvaluationScore).where(EvaluationScore.candidate_id == candidate.id,
+                                                  EvaluationScore.rubric_id == rubric.id))
+    if ev is None:
+        raise HTTPException(409, "Candidate has not been scored under the active scoring model; POST /score first")
+    stored = {(c["component_id"], c["criterion_id"]): c for c in ev.criterion_scores}
+    key = (body.component_id, body.criterion_id)
+    if key not in stored:
+        raise HTTPException(422, f"Unknown criterion '{body.criterion_id}' for component '{body.component_id}'")
+    previous = stored[key]["human_final_score"]
+    if previous == body.human_final_score:
+        raise HTTPException(422, "New score equals the current score; nothing to override")
+
+    status = {c["component_id"]: c["status"] for c in ev.component_scores}
+    ratings: dict[str, dict] = {}
+    for (comp, crit), c in stored.items():
+        if status.get(comp) == "missing" and comp != body.component_id:
+            continue                                   # component still not assessed
+        ratings.setdefault(comp, {})[crit] = {"score": c["human_final_score"], "evidence": c.get("evidence", [])}
+    ratings[body.component_id][body.criterion_id]["score"] = body.human_final_score
+    result = run_engine(rubric, ratings)
+
+    components = component_payload(result, {k: c.get("ai_suggested_score") for k, c in stored.items()})
+    for comp in components:
+        for c in comp["criterion_scores"]:
+            k = (c["component_id"], c["criterion_id"])
+            c["override"] = stored[k].get("override")
+            if k == key:
+                c["override"] = {"previous_score": previous, "by": user.username, "role": user.role.value,
+                                 "reason": body.reason, "at": utcnow().isoformat()}
+    before = {"criterion": f"{body.component_id}.{body.criterion_id}", "score": previous,
+              "total_indicative_score": ev.total_indicative_score}
+    ev.criterion_scores = [c for comp in components for c in comp["criterion_scores"]]
+    ev.component_scores = [{k: v for k, v in comp.items() if k != "criterion_scores"} for comp in components]
+    ev.total_indicative_score = result["total_indicative_score"]
+    ev.complete = result["complete"]
+    ev.reviewer_override_reason = body.reason
+    candidate.status = CandidateStatus.reviewed
+    db.flush()
+    audit.record(db, entity_type="evaluation", entity_id=ev.id, action="score_overridden", reason=body.reason,
+                 before=before, **_actor(user),
+                 after={"criterion": before["criterion"], "score": body.human_final_score,
+                        "total_indicative_score": ev.total_indicative_score, "final_status": result["final_status"],
+                        "model_version": rubric.version})
+    db.commit()
+    db.refresh(ev)
+    return _evaluation_read(ev)
