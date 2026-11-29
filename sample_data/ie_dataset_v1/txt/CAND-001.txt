@@ -1,0 +1,20 @@
+Maya Thompson
+maya.thompson@example.com | +1-555-0101 | Portland, OR
+
+SUMMARY
+Junior backend developer focused on Python APIs and clean, tested code.
+
+EDUCATION
+B.Sc. in Computer Science, Harborview State University, 2021–2025
+Coursework: Data Structures, Algorithms, Databases, Software Engineering
+
+SKILLS
+Python, FastAPI, PostgreSQL, SQLAlchemy, pytest, Docker, Git, GitHub Actions, REST APIs
+
+PROJECTS
+Task Tracker API - I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.
+Campus Lost & Found - I created a web app where students report lost items. I implemented search with PostgreSQL full-text indexes and set up GitHub Actions to run the tests on every push.
+Study Group Matcher - I wrote a Python script that groups 120 students by schedule and course, documented the algorithm and replaced a manual process for the student union.
+
+EXPERIENCE
+Backend Developer Intern, Brightlane Labs (Jun 2024 – Sep 2024) - I added three REST APIs to the internal billing service, wrote unit tests and used Git for code reviews.

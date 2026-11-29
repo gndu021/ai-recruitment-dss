@@ -1,0 +1,16 @@
+Fatima Haddad
+Results-driven developer skilled in cloud, AI, blockchain and full-stack engineering.
+
+CONTACT
+fatima.haddad@example.com
++1-555-0110
+Dearborn, MI
+
+SKILLS
+HTML, CSS, JavaScript, React, Next.js, Node.js, Express, PHP, Laravel, Python, Flask, Machine Learning, TensorFlow, Keras, OpenCV, AWS, Docker, Kubernetes, Jenkins, Ansible, MongoDB, Firebase, Solidity, Ethereum, Figma, Jira, Linux
+
+EDUCATION
+B.Sc. in Computer Engineering, Harborview State University, 2022–2026
+
+PROJECTS
+Weather App - I built a weather page with HTML, CSS and JavaScript that shows the forecast for one city.

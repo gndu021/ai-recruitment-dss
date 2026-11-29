@@ -1,0 +1,21 @@
+Aylin Demir
+Android developer interested in offline-first mobile apps.
+
+CONTACT
+aylin.demir@example.com
++1-555-0105
+Chicago, IL
+
+SKILLS
+Kotlin, Android, Jetpack Compose, Room, Retrofit, Firebase, Git
+
+EDUCATION
+B.Sc. in Computer Science, Pinecrest University, 2021–2025
+Coursework: Mobile Development, Data Structures, Human-Computer Interaction
+
+PROJECTS
+Habit Tracker - I built an Android app in Kotlin with Jetpack Compose and stored data locally with Room so that it works offline.
+Campus Events - I created an app that loads events from a university feed with Retrofit and sends reminders through Firebase Cloud Messaging.
+
+EXPERIENCE
+Mobile Developer Intern, Tidepool Apps (Jun 2024 – Sep 2024) - I fixed layout bugs on small screens and used Git for daily commits and code reviews.

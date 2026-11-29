@@ -1,0 +1,73 @@
+{
+  "candidate": "CAND-006",
+  "name": "Liam O'Brien",
+  "group": "A - Strong candidate",
+  "template": "T1",
+  "trap": "None (strong but less evidence: no tests mentioned)",
+  "files": {
+    "pdf": "pdf/CAND-006.pdf",
+    "reference_txt": "txt/CAND-006.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 7,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "I wrote a Python tool with pandas that turns monthly CSV exports into summary tables for a small bakery.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Django",
+      "quote": "I developed a Django site for a 150-member hiking club with PostgreSQL storage, member sign-up and an admin page for event payments.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "I developed a Django site for a 150-member hiking club with PostgreSQL storage, member sign-up and an admin page for event payments.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "pandas",
+      "quote": "I wrote a Python tool with pandas that turns monthly CSV exports into summary tables for a small bakery.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "HTML",
+      "quote": "I updated the library website with HTML and CSS and kept every change in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    },
+    {
+      "skill": "CSS",
+      "quote": "I updated the library website with HTML and CSS and kept every change in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I updated the library website with HTML and CSS and kept every change in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

@@ -1,0 +1,21 @@
+Mei Lin
+Team player who enjoys building apps with others.
+
+CONTACT
+mei.lin@example.com
++1-555-0134
+Sacramento, CA
+
+SKILLS
+JavaScript, React, Node.js, PostgreSQL, Git
+
+EDUCATION
+B.Sc. in Software Engineering, Cedar Hills University, 2021–2025
+Coursework: Software Engineering, Databases, Mobile Development
+
+PROJECTS
+Campus Marketplace - We built a React and Node.js marketplace where students sell used textbooks; our team deployed it for the spring semester.
+Event Check-in System - Our team developed a PostgreSQL-backed check-in system for a student conference with 400 attendees.
+
+EXPERIENCE
+Hackathon Participant, Bay Area Student Hackathon (Mar 2024) - Our team won second place with a recycling reminder app.

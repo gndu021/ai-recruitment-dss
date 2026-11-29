@@ -1,0 +1,76 @@
+{
+  "candidate": "CAND-010",
+  "name": "Fatima Haddad",
+  "group": "B - Keyword stuffer",
+  "template": "T2",
+  "trap": "27 skills listed; only HTML, CSS and JavaScript are used (tutorial-level weather page)",
+  "files": {
+    "pdf": "pdf/CAND-010.pdf",
+    "reference_txt": "txt/CAND-010.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 27,
+  "skill_evidence": [
+    {
+      "skill": "HTML",
+      "quote": "I built a weather page with HTML, CSS and JavaScript that shows the forecast for one city.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "CSS",
+      "quote": "I built a weather page with HTML, CSS and JavaScript that shows the forecast for one city.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "JavaScript",
+      "quote": "I built a weather page with HTML, CSS and JavaScript that shows the forecast for one city.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "PHP",
+    "Laravel",
+    "Python",
+    "Flask",
+    "Machine Learning",
+    "TensorFlow",
+    "Keras",
+    "OpenCV",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "Jenkins",
+    "Ansible",
+    "MongoDB",
+    "Firebase",
+    "Solidity",
+    "Ethereum",
+    "Figma",
+    "Jira",
+    "Linux"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "unsupported_skills"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

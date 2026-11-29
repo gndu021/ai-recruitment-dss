@@ -1,0 +1,14 @@
+Grace Kim
+grace.kim@example.com | +1-555-0114 | Irvine, CA
+
+SUMMARY
+Dynamic tech professional skilled in data science, DevOps, mobile and web development.
+
+EDUCATION
+B.Sc. in Computer Science, Maple Valley University, 2020–2024
+
+SKILLS
+Python, Java, Swift, Kotlin, Flutter, React Native, React, Angular, Node.js, Django, AWS, Azure, Docker, Kubernetes, Jenkins, Terraform, Pandas, TensorFlow, PyTorch, Tableau, MongoDB, MySQL, Redis, Git, Linux
+
+EXPERIENCE
+Intern, Vantage Digital (Jun 2024 – Aug 2024) - Worked on various web projects using modern technologies.

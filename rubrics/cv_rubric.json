@@ -1,0 +1,189 @@
+{
+  "rubric_id": "junior_developer_cv",
+  "version": "1.0.0",
+  "component": "cv",
+  "owner": "Industrial Engineering team",
+  "description": "CV evaluation (stage 1). Source: IE 'CV Değerlendirme Rehberi'. S_cv = sum_j(w_j * r_j), r_j in 0-100, sum(w_j) = 1. A technology name, certificate count, school label or flashy CV design alone never justifies a high score.",
+  "criteria": [
+    {
+      "id": "technical_skills",
+      "name": "Technical skills and languages",
+      "weight": 0.25,
+      "assessment_basis": "Evidence that listed skills (Python, Java, C#, JavaScript, SQL, Git, ...) are used in projects or work.",
+      "evidence_sources": ["cv"],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Weak / superficial",
+          "description": "Skills only listed; no usage evidence."
+        },
+        {
+          "range": [21, 50],
+          "label": "Partly adequate",
+          "description": "Some listed skills are used in projects; many are unsupported."
+        },
+        {
+          "range": [51, 80],
+          "label": "Concrete and adequate",
+          "description": "Most listed skills are backed by concrete project or work usage."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong, detailed evidence",
+          "description": "Every key skill is backed by detailed, consistent usage evidence."
+        }
+      ],
+      "note": "Keyword stuffing (long lists without usage) must not raise the score."
+    },
+    {
+      "id": "projects",
+      "name": "Projects and portfolio",
+      "weight": 0.3,
+      "assessment_basis": "The problem, the candidate's individual role, the tools used and a concrete outcome.",
+      "evidence_sources": ["cv"],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Weak / superficial",
+          "description": "No verifiable project, or only a title."
+        },
+        {
+          "range": [21, 50],
+          "label": "Partly adequate",
+          "description": "Projects exist but role, tools or outcome are missing (e.g. 'we built ...')."
+        },
+        {
+          "range": [51, 80],
+          "label": "Concrete and adequate",
+          "description": "Non-trivial projects with stated individual role, tools and outcome."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong, detailed evidence",
+          "description": "Several detailed projects with measurable, explained outcomes and tests."
+        }
+      ],
+      "missing_data_policy": "If role, tools or outcome are not stated, mark them not_verified and ask; do not score as zero by assumption."
+    },
+    {
+      "id": "experience",
+      "name": "Internship, work and practical experience",
+      "weight": 0.15,
+      "assessment_basis": "Real tasks, responsibility and results; volunteer or open-source contributions also count.",
+      "evidence_sources": ["cv"],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Weak / superficial",
+          "description": "No relevant experience, or non-technical tasks only."
+        },
+        {
+          "range": [21, 50],
+          "label": "Partly adequate",
+          "description": "Short or vaguely described technical experience."
+        },
+        {
+          "range": [51, 80],
+          "label": "Concrete and adequate",
+          "description": "Concrete technical tasks with responsibility."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong, detailed evidence",
+          "description": "Sustained technical work with clear responsibility and results."
+        }
+      ],
+      "missing_data_policy": "Absence of experience is common for juniors: mark not_verified and let the reviewer decide; never infer from missing data."
+    },
+    {
+      "id": "education",
+      "name": "Education and technical foundation",
+      "weight": 0.15,
+      "assessment_basis": "Relevant field and coursework: algorithms, data structures, databases and applied work.",
+      "evidence_sources": ["cv"],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Weak / superficial",
+          "description": "No relevant field or coursework stated."
+        },
+        {
+          "range": [21, 50],
+          "label": "Partly adequate",
+          "description": "Relevant field, little detail on technical content."
+        },
+        {
+          "range": [51, 80],
+          "label": "Concrete and adequate",
+          "description": "Relevant field with concrete technical coursework or applied work."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong, detailed evidence",
+          "description": "Strong, detailed technical foundation with applied projects."
+        }
+      ],
+      "note": "Assess relevant content only. Institution name, ranking and GPA are excluded."
+    },
+    {
+      "id": "certificates",
+      "name": "Certificates and learning",
+      "weight": 0.1,
+      "assessment_basis": "Job relevance, content and an applied example; not the number of certificates.",
+      "evidence_sources": ["cv"],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Weak / superficial",
+          "description": "None, or unrelated to the role."
+        },
+        {
+          "range": [21, 50],
+          "label": "Partly adequate",
+          "description": "Attendance-only certificates with no applied use."
+        },
+        {
+          "range": [51, 80],
+          "label": "Concrete and adequate",
+          "description": "Relevant training with an applied project or exercise."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong, detailed evidence",
+          "description": "Relevant, practice-based learning clearly applied in work or projects."
+        }
+      ],
+      "note": "Weight under IE review: attendance certificates carry little evidence; monitor in sensitivity analysis."
+    },
+    {
+      "id": "evidence_clarity",
+      "name": "Clarity of evidence",
+      "weight": 0.05,
+      "assessment_basis": "Claims match projects or tasks; dates, technologies and roles are consistent.",
+      "evidence_sources": ["cv"],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Weak / superficial",
+          "description": "Claims cannot be matched to any project or task."
+        },
+        {
+          "range": [21, 50],
+          "label": "Partly adequate",
+          "description": "Some claims match; dates, roles or technologies are inconsistent or missing."
+        },
+        {
+          "range": [51, 80],
+          "label": "Concrete and adequate",
+          "description": "Claims are mostly consistent and traceable."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong, detailed evidence",
+          "description": "All claims are consistent and traceable to specific work."
+        }
+      ],
+      "note": "Under IE review: overlaps with 'projects' (possible double counting)."
+    }
+  ]
+}

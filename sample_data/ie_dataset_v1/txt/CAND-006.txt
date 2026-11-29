@@ -1,0 +1,19 @@
+Liam O'Brien
+liam.obrien@example.com | +1-555-0106 | Boston, MA
+
+SUMMARY
+Developer who builds practical tools for small organisations.
+
+EDUCATION
+B.Sc. in Information Systems, Maple Valley University, 2020–2024
+Coursework: Databases, Statistics, Programming in Python
+
+SKILLS
+Python, Django, PostgreSQL, pandas, HTML, CSS, Git
+
+PROJECTS
+Club Membership Portal - I developed a Django site for a 150-member hiking club with PostgreSQL storage, member sign-up and an admin page for event payments.
+Sales Report Generator - I wrote a Python tool with pandas that turns monthly CSV exports into summary tables for a small bakery.
+
+EXPERIENCE
+IT Support and Web Intern, Greenfield Library (Sep 2023 – May 2024) - I updated the library website with HTML and CSS and kept every change in Git.

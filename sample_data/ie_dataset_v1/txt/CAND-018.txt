@@ -1,0 +1,20 @@
+Tomasz Nowak
+Junior developer interested in real-time web applications.
+
+CONTACT
+tomasz.nowak@example.com
++1-555-0118
+Milwaukee, WI
+
+SKILLS
+JavaScript, React, Node.js, Socket.IO, Git
+
+EDUCATION
+B.Sc. in Software Engineering, Lakeview Institute of Technology, 2022–2026
+Coursework: Computer Networks, Web Development
+
+PROJECTS
+Chat App - React, Node.js, Socket.IO.
+
+EXPERIENCE
+Warehouse Associate, Lakeshore Logistics (Jun 2023 – Aug 2024) - I picked and packed orders during summer shifts.

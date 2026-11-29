@@ -11,8 +11,10 @@ Decision-support tool for screening **junior software developer** candidates. It
 | `backend/app/modules/scoring_engine` | Deterministic `S_i = Σ w_j·r_ij` |
 | `backend/app/modules/interview_analyzer` | Timestamped transcript + evidence-linked comments with uncertainty flags |
 | `rubrics/` | Editable rubric/weights (IE team) |
-| `sample_data/` | Synthetic CVs and interview transcript |
-| `sample_data/ie_dataset_v2/` | IE team's 40 Turkish CVs, 12 matched interviews with synthetic recordings and ground-truth timing |
+| `sample_data/` | Synthetic CVs and interview transcript (demo seed) |
+| `sample_data/ie_dataset_v1/` | IE team's 40 synthetic CVs (PDF + TXT) with answer keys (test set) |
+| `sample_data/ie_dataset_v2/` | IE team's 40 Turkish CVs, 12 matched interviews with synthetic recordings and ground-truth timing (end-to-end set) |
+| `backend/evaluation/` | Offline evaluation of extractors against the answer keys; reports in `reports/` |
 
 ## Prerequisites
 Python 3.11+, Node 18+, Git, `ffmpeg` (interview pipeline). Optional: GitHub CLI `gh`.
@@ -34,7 +36,7 @@ cd frontend
 npm install
 npm run dev                 # http://localhost:5173
 ```
-API docs: http://localhost:8000/docs · Validate the rubric: `python -m app.modules.scoring_engine ../rubrics/junior_developer_rubric.json`
+API docs: http://localhost:8000/docs · Validate the scoring model: `python -m app.modules.scoring_engine ../rubrics/scoring_model.json`
 
 ## API (`/api/v1`, see `project_guide.md` section 5)
 | Method | Path | Status |
@@ -57,8 +59,18 @@ cd backend && alembic revision --autogenerate -m "describe change"
 ```
 If your local DB predates a migration, delete `backend/recruitment_dss.db` and restart.
 
+## Evaluation (IE dataset)
+```bash
+cd backend && python -m evaluation.cv_baseline   # writes evaluation/reports/cv_baseline_<extractor>.md|.json
+```
+Measures section/field status accuracy, skill evidence recall, unsupported skills, warning precision/recall, grounding and fairness invariance (bias pairs). `pytest` enforces minimum scores, so a regression fails CI.
+
 ## For Industrial Engineers
-Edit `rubrics/junior_developer_rubric.json` (see `rubrics/README.md`). Weights must sum to 1.0; excluded criteria (university prestige, hobbies, accent, inferred personality, emotional appearance) must never be added.
+The scoring model is two-stage: **final = CV 40% + technical interview 60%** (see `project_guide.md` 3.1-3.2).
+- `rubrics/scoring_model.json`: component weights, excluded attributes, governance.
+- `rubrics/cv_rubric.json` (6 criteria) and `rubrics/interview_rubric.json` (4 dimensions).
+
+Weights must sum to 1.0 at each level; every criterion uses the four bands 0-20 / 21-50 / 51-80 / 81-100; excluded attributes (university prestige, GPA, hobbies, accent, inferred personality, emotional appearance, age, city, fluency) can never become criteria. See `rubrics/README.md`.
 
 ## Branches
 `main` (stable) · `feat/frontend-ui` · `feat/cv-extraction` · `feat/interview-analysis` · `feat/scoring-rubric`. Open PRs into `main`. Read `CLAUDE.md` before using Claude Code.

@@ -1,0 +1,18 @@
+Emma Brooks
+emma.brooks@example.com | +1-555-0127 | Tulsa, OK
+
+PROFILE
+Motivated beginner developer learning web technologies.
+
+PROJECTS
+Calculator - I made a calculator web page with HTML, CSS and JavaScript.
+Portfolio Page - I created a personal portfolio page from a template.
+
+EXPERIENCE
+Retail Associate, Prairie Mart (Jun 2022 – Present) - I handled the cash register and stocked shelves.
+
+EDUCATION
+B.Sc. in Information Technology, Oakridge Polytechnic, 2022–2026
+
+SKILLS
+HTML, CSS, JavaScript, Git

@@ -1,0 +1,15 @@
+Samuel Adeyemi
+samuel.adeyemi@example.com | +1-555-0120 | Atlanta, GA
+
+SUMMARY
+Self-motivated developer building practical web tools.
+
+SKILLS
+JavaScript, Vue.js, Node.js, Express, MongoDB, Git
+
+PROJECTS
+Gym Class Booking - I built a Vue.js front end and an Express API with MongoDB so that members of a local gym can book classes; about 40 members used it in a trial.
+Markdown Notes - I created a Node.js command-line tool that converts Markdown notes into a searchable HTML page.
+
+EXPERIENCE
+Freelance Web Developer (Jan 2025 – Present) - I build small websites for local businesses and manage the code in Git.

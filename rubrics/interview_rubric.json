@@ -1,0 +1,180 @@
+{
+  "rubric_id": "junior_developer_interview",
+  "version": "1.0.0",
+  "component": "interview",
+  "owner": "Industrial Engineering team",
+  "description": "Technical interview evaluation (stage 2). Source: IE 'Mülakat Soru ve Değerlendirme Anahtarı'. Each dimension is rated 0-100 across the four fixed questions. Do not require exact keywords: justified, technically valid alternatives are accepted. CV information must not flow into the interview score.",
+  "criteria": [
+    {
+      "id": "technical_accuracy",
+      "name": "Technical accuracy",
+      "weight": 0.4,
+      "assessment_basis": "Answers are technically correct. Valid alternatives are accepted (binary search on static data, optimistic locking, trunk-based development).",
+      "evidence_sources": ["interview"],
+      "keywords": [
+        "hash map",
+        "hash table",
+        "O(1)",
+        "O bir",
+        "index",
+        "indeks",
+        "transaction",
+        "atomic",
+        "atomik",
+        "lock",
+        "kilit",
+        "idempotency",
+        "because",
+        "trade-off"
+      ],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Insufficient",
+          "description": "No answer, or basic technical errors dominate."
+        },
+        {
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Some correct concepts; reasoning or implementation steps are missing."
+        },
+        {
+          "range": [51, 80],
+          "label": "Good",
+          "description": "The main problem is solved correctly; some details are limited."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong",
+          "description": "Technically strong and justified; considers edge cases and alternatives."
+        }
+      ]
+    },
+    {
+      "id": "problem_solving",
+      "name": "Problem-solving approach",
+      "weight": 0.3,
+      "assessment_basis": "Reproduces and isolates the problem, measures before and after, considers edge cases and alternatives.",
+      "evidence_sources": ["interview"],
+      "keywords": [
+        "reproduce",
+        "tekrar üret",
+        "measure",
+        "ölç",
+        "metric",
+        "metrik",
+        "log",
+        "regression",
+        "regresyon",
+        "query plan",
+        "sorgu plan",
+        "debug"
+      ],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Insufficient",
+          "description": "No answer, or basic technical errors dominate."
+        },
+        {
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Some correct concepts; reasoning or implementation steps are missing."
+        },
+        {
+          "range": [51, 80],
+          "label": "Good",
+          "description": "The main problem is solved correctly; some details are limited."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong",
+          "description": "Technically strong and justified; considers edge cases and alternatives."
+        }
+      ]
+    },
+    {
+      "id": "software_fundamentals",
+      "name": "Software engineering fundamentals",
+      "weight": 0.2,
+      "assessment_basis": "Data structures and complexity, transactions and concurrency, version control, testing and CI.",
+      "evidence_sources": ["interview"],
+      "keywords": [
+        "complexity",
+        "karmaşıklık",
+        "data structure",
+        "veri yapısı",
+        "database",
+        "veritabanı",
+        "git",
+        "branch",
+        "pull request",
+        "test",
+        "CI",
+        "api",
+        "http"
+      ],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Insufficient",
+          "description": "No answer, or basic technical errors dominate."
+        },
+        {
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Some correct concepts; reasoning or implementation steps are missing."
+        },
+        {
+          "range": [51, 80],
+          "label": "Good",
+          "description": "The main problem is solved correctly; some details are limited."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong",
+          "description": "Technically strong and justified; considers edge cases and alternatives."
+        }
+      ]
+    },
+    {
+      "id": "explanation_clarity",
+      "name": "Technical explanation clarity",
+      "weight": 0.1,
+      "assessment_basis": "Clarity and structure of the technical content only.",
+      "evidence_sources": ["interview"],
+      "keywords": [
+        "for example",
+        "örneğin",
+        "explain",
+        "açıkla",
+        "clarify",
+        "first",
+        "önce"
+      ],
+      "scoring_rules": [
+        {
+          "range": [0, 20],
+          "label": "Insufficient",
+          "description": "No answer, or basic technical errors dominate."
+        },
+        {
+          "range": [21, 50],
+          "label": "Developing",
+          "description": "Some correct concepts; reasoning or implementation steps are missing."
+        },
+        {
+          "range": [51, 80],
+          "label": "Good",
+          "description": "The main problem is solved correctly; some details are limited."
+        },
+        {
+          "range": [81, 100],
+          "label": "Strong",
+          "description": "Technically strong and justified; considers edge cases and alternatives."
+        }
+      ],
+      "note": "Fluency, accent, tone of voice, age, gender and university are never criteria."
+    }
+  ]
+}

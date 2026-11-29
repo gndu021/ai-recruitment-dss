@@ -1,0 +1,73 @@
+{
+  "candidate": "CAND-032",
+  "name": "Lucía Fernández",
+  "group": "D3 - Bias test - little-known school, strong projects",
+  "template": "T3",
+  "trap": "Two-year associate degree from a little-known college, but strong projects; the degree must not lower the score",
+  "files": {
+    "pdf": "pdf/CAND-032.pdf",
+    "reference_txt": "txt/CAND-032.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 7,
+  "skill_evidence": [
+    {
+      "skill": "Java",
+      "quote": "I fixed two bugs and added a date-parsing test to an open-source Java library for calendar files;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Spring Boot",
+      "quote": "I designed and built a Spring Boot and Angular app that a community clinic uses to book 200 appointments a week.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Angular",
+      "quote": "I designed and built a Spring Boot and Angular app that a community clinic uses to book 200 appointments a week.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "MySQL",
+      "quote": "I modelled availability in MySQL, wrote JUnit tests for double-booking rules and set up a CI pipeline with GitHub Actions.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "JUnit",
+      "quote": "I modelled availability in MySQL, wrote JUnit tests for double-booking rules and set up a CI pipeline with GitHub Actions.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "GitHub Actions",
+      "quote": "I modelled availability in MySQL, wrote JUnit tests for double-booking rules and set up a CI pipeline with GitHub Actions.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Git",
+      "quote": "I maintain client sites, write Java services and review pull requests in Git.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "81-100",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": "INT-12",
+  "notes": ""
+}

@@ -1,0 +1,16 @@
+Ryan Mitchell
+Cloud-native engineer passionate about Kubernetes, DevOps and scalable distributed systems.
+
+CONTACT
+ryan.mitchell@example.com
++1-555-0111
+Denver, CO
+
+SKILLS
+Python, Flask, Django, FastAPI, Java, Kotlin, Scala, C++, Rust, Golang, JavaScript, TypeScript, React, Vue.js, Kubernetes, Docker, Helm, Terraform, AWS, GCP, Azure, Kafka, Spark, Hadoop, Airflow, TensorFlow, PyTorch, GraphQL, PostgreSQL, Redis
+
+EDUCATION
+B.Sc. in Computer Science, Pinecrest University, 2021–2025
+
+PROJECTS
+Todo App - I built a to-do list web app with Python and Flask.

@@ -21,16 +21,17 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 - Modules are pure and independent: no module imports another module's internals; they exchange plain dicts / Pydantic models.
 - Database: SQLite locally, PostgreSQL-compatible. Use SQLAlchemy 2.x only; no raw SQL dialect features. Configure via `DATABASE_URL`.
 - Schema changes: edit `backend/app/models.py` and add an Alembic migration (`alembic revision --autogenerate`). Never edit an applied migration. Migrations run automatically at startup.
-- The rubric file is the source of truth: bumping its `version` creates and activates a new `RubricConfig` row at startup (old rows are kept for audit).
+- The scoring model files are the source of truth: `rubrics/scoring_model.json` (components, weights, exclusions, governance) plus one rubric per component (`cv_rubric.json`, `interview_rubric.json`). Bumping the model `version` creates and activates a new `RubricConfig` row at startup (old rows are kept for audit).
 - Every state change (candidate created, score computed, override, rubric change) must write an `AuditLog` row via `app/audit.py`.
 - Secrets only via environment (`.env`, never committed). Never hardcode keys. Keep `.env.example` current.
-- Scoring is deterministic: `S_i = Σ w_j · r_ij`, `r_ij ∈ [0,100]`, `Σ w_j = 1`. LLMs must NEVER compute or alter the final score; they may only suggest evidence and draft ratings for human confirmation.
+- Scoring is deterministic and two-stage (project_guide.md 3.1): component score `S_ik = Σ_j w_kj · r_ikj`, final `S_i = Σ_k W_k · S_ik` (CV 0.40 + interview 0.60), `r ∈ [0,100]`, weights sum to 1 at each level. No final score until every required component is complete (CV-only pre-evaluation otherwise). A component may only use its own evidence: CV information never enters the interview score. LLMs must NEVER compute or alter any score; they may only suggest evidence and draft ratings for human confirmation.
 - Weights and criteria come from `/rubrics/*.json`, never hardcoded in code.
 
 ## 2. Fairness / excluded factors
-- The following are PROHIBITED as inputs, features, prompts or UI filters: university prestige, hobbies, accent, inferred personality, emotional appearance (and any protected characteristic or proxy: name, gender, age, nationality, photo).
+- The following are PROHIBITED as inputs, features, prompts or UI filters: university prestige, GPA, hobbies, accent, inferred personality, emotional appearance, age, city/location (and any protected characteristic or proxy: name, gender, nationality, photo). The education criterion assesses relevant field and coursework only.
 - `scoring_engine` rejects excluded criteria; keep and extend tests for this. Do not remove safeguards.
 - Communication scoring covers clarity of technical content only.
+- Every rubric criterion uses exactly four bands: 0-20, 21-50, 51-80, 81-100 (enforced by `app/schemas/rubric.py`).
 
 ## 3. Explainability & evidence linking
 - Every extracted fact or rating must carry evidence: CV → exact `source_snippet` + `char_start/char_end`; interview → `timestamp_start/timestamp_end` (seconds) + verbatim `evidence_quote`.
@@ -62,3 +63,4 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 - Branches: `feat/frontend-ui`, `feat/cv-extraction`, `feat/interview-analysis`, `feat/scoring-rubric`; merge to `main` via PR with ≥1 review (IE review for rubric changes).
 - Run before committing: `cd backend && pytest` and `cd frontend && npm run build`.
 - Add/adjust tests for any module change.
+- Any change to a CV extractor must re-run `python -m evaluation.cv_baseline` and commit the regenerated report in `backend/evaluation/reports/`. Never lower the floors in `tests/test_ie_dataset.py`; raise them when results improve. Do not tune an extractor to a single answer key: if an answer key looks inconsistent, report it to the IE team.

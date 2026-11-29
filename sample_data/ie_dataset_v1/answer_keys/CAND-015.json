@@ -1,0 +1,65 @@
+{
+  "candidate": "CAND-015",
+  "name": "Omar Farouk",
+  "group": "B - Keyword stuffer",
+  "template": "T3",
+  "trap": "25 skills listed; no PROJECTS section; one vague experience line that only names AWS",
+  "files": {
+    "pdf": "pdf/CAND-015.pdf",
+    "reference_txt": "txt/CAND-015.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 25,
+  "skill_evidence": [
+    {
+      "skill": "AWS",
+      "quote": "Helped the team with cloud and AI tasks using AWS.",
+      "section": "EXPERIENCE",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Azure",
+    "GCP",
+    "Docker",
+    "Kubernetes",
+    "OpenShift",
+    "Ansible",
+    "Terraform",
+    "Python",
+    "C++",
+    "Embedded C",
+    "Arduino",
+    "Raspberry Pi",
+    "IoT",
+    "MQTT",
+    "TensorFlow",
+    "Keras",
+    "Computer Vision",
+    "Cybersecurity",
+    "Wireshark",
+    "Kali Linux",
+    "Blockchain",
+    "Hyperledger",
+    "Node.js",
+    "MongoDB"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "not_verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "0-20",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "unsupported_skills",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

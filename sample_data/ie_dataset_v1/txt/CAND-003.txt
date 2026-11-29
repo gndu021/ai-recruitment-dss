@@ -1,0 +1,19 @@
+Hiroshi Tanaka
+hiroshi.tanaka@example.com | +1-555-0103 | Seattle, WA
+
+PROFILE
+Full-stack developer who likes turning small community problems into working web apps.
+
+PROJECTS
+Neighborhood Tool Library - I designed and built a full-stack JavaScript app with React, Node.js and Express where neighbours lend tools to each other. I modelled loans in MongoDB, added JWT login and wrote Jest tests for the API. About 60 households used it during a pilot.
+Bus Arrival Board - I created a TypeScript single-page app that polls a public transit API and shows arrivals for the nearest stops. I cached responses to stay within the rate limit and deployed it on Netlify.
+
+EXPERIENCE
+Web Developer Intern, Lumenway Studio (Jun 2025 – Sep 2025) - I built reusable React components for a client dashboard and fixed accessibility issues found in an audit.
+
+EDUCATION
+B.Sc. in Computer Science, Lakeview Institute of Technology, 2022–2026
+Coursework: Algorithms, Web Development, Databases
+
+SKILLS
+JavaScript, TypeScript, React, Node.js, Express, MongoDB, Jest, JWT, Netlify

@@ -1,0 +1,21 @@
+Priya Raman
+Cross-platform mobile developer using Flutter and Firebase.
+
+CONTACT
+priya.raman@example.com
++1-555-0107
+Austin, TX
+
+SKILLS
+Flutter, Dart, Firebase, REST, Git, Figma
+
+EDUCATION
+B.Sc. in Computer Science, Westfield Technical College, 2022–2026
+Coursework: Software Design, Data Structures, Cloud Computing
+
+PROJECTS
+Pet Adoption App - I built a Flutter app in Dart that lists animals from a shelter's REST endpoint and lets users save favourites in Firebase.
+Grocery List Sync - I created a shared shopping list that syncs between phones with Firebase. I tested it with 12 friends and fixed the sync conflicts they reported.
+
+EXPERIENCE
+UI Design Volunteer, Code for Community (Feb 2025 – Jun 2025) - I turned Figma mockups into Flutter screens and kept the project history in Git.

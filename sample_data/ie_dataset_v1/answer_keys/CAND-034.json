@@ -1,0 +1,58 @@
+{
+  "candidate": "CAND-034",
+  "name": "Mei Lin",
+  "group": "E - Extra HR trap",
+  "template": "T2",
+  "trap": "Every project is written as 'we' / 'our team'; the candidate's own contribution is never stated",
+  "files": {
+    "pdf": "pdf/CAND-034.pdf",
+    "reference_txt": "txt/CAND-034.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 5,
+  "skill_evidence": [
+    {
+      "skill": "React",
+      "quote": "We built a React and Node.js marketplace where students sell used textbooks;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "Node.js",
+      "quote": "We built a React and Node.js marketplace where students sell used textbooks;",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "Our team developed a PostgreSQL-backed check-in system for a student conference with 400 attendees.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "JavaScript",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {
+    "projects[0].role": "not_verified",
+    "projects[1].role": "not_verified"
+  },
+  "expected_bands": {
+    "relevant_projects": "21-50",
+    "cs_foundations": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

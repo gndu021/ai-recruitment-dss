@@ -44,7 +44,10 @@ class RubricConfig(Base):
     job_role_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("job_roles.id"))
     rubric_key: Mapped[str] = mapped_column(String(100))
     version: Mapped[str] = mapped_column(String(20))
+    # Flat list of all criteria, each tagged with its "component" (analyzers read this).
     criteria: Mapped[list] = mapped_column(JSONType)
+    # Components with weights and criteria (two-stage model); see schemas/rubric.py:Component.
+    components: Mapped[list] = mapped_column(JSONType, default=list)
     excluded_criteria: Mapped[list] = mapped_column(JSONType)
     governance: Mapped[dict] = mapped_column(JSONType)
     approved_by: Mapped[str] = mapped_column(String(200))
@@ -88,6 +91,8 @@ class ExtractedProfile(Base):
     education: Mapped[list] = mapped_column(JSONType, default=list)
     experience: Mapped[list] = mapped_column(JSONType, default=list)
     section_status: Mapped[dict] = mapped_column(JSONType, default=dict)
+    unsupported_skills: Mapped[list] = mapped_column(JSONType, default=list)
+    warnings: Mapped[list] = mapped_column(JSONType, default=list)
     extraction_confidence: Mapped[float | None] = mapped_column(Float)
     extractor: Mapped[str] = mapped_column(String(50))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -114,8 +119,12 @@ class EvaluationScore(Base):
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     candidate_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("candidates.id"))
     rubric_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("rubric_configs.id"))
+    # Flat list of criterion scores, each tagged with component_id.
     criterion_scores: Mapped[list] = mapped_column(JSONType, default=list)
-    total_indicative_score: Mapped[float] = mapped_column(Float)
+    # Per-component summary: component_id, weight, score, status, required_for_final, not_verified_criteria.
+    component_scores: Mapped[list] = mapped_column(JSONType, default=list)
+    # Final score; None until every required component is complete.
+    total_indicative_score: Mapped[float | None] = mapped_column(Float)
     complete: Mapped[bool] = mapped_column(Boolean, default=False)
     reviewer_override_reason: Mapped[str | None] = mapped_column(Text)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

@@ -1,0 +1,54 @@
+{
+  "candidate": "CAND-033",
+  "name": "Ethan Walker",
+  "group": "E - Extra HR trap",
+  "template": "T1",
+  "trap": "Inflated title: 'Lead Software Engineer' for a two-month internship whose tasks are junior-level",
+  "files": {
+    "pdf": "pdf/CAND-033.pdf",
+    "reference_txt": "txt/CAND-033.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 5,
+  "skill_evidence": [
+    {
+      "skill": "Flask",
+      "quote": "I built a Flask web app with a Pomodoro timer, stored sessions in SQLite and deployed it on PythonAnywhere.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "JavaScript",
+      "quote": "I created a JavaScript quiz game with a score table for my programming club.",
+      "section": "PROJECTS",
+      "page": 1
+    },
+    {
+      "skill": "SQLite",
+      "quote": "I built a Flask web app with a Pomodoro timer, stored sessions in SQLite and deployed it on PythonAnywhere.",
+      "section": "PROJECTS",
+      "page": 1
+    }
+  ],
+  "skills_without_evidence": [
+    "Python",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified"
+  },
+  "expected_field_status": {},
+  "expected_bands": {
+    "relevant_projects": "51-80",
+    "cs_foundations": "51-80"
+  },
+  "expected_flags": [
+    "title_task_mismatch"
+  ],
+  "pair_id": null,
+  "interview": "INT-07",
+  "notes": "The title must not add points; score the tasks actually described"
+}
