@@ -1,10 +1,10 @@
 from app import config
 from app.modules.interview_analyzer import analyze_interview
-from app.modules.scoring_engine import load_rubric
+from app.modules.scoring_engine import flatten_criteria, load_scoring_model
 from app.schemas.interview import InterviewAnalysisData
 
 TRANSCRIPT = (config.SAMPLE_DATA / "interviews" / "interview_01.txt").read_text()
-rubric = load_rubric(config.RUBRIC_PATH)
+rubric = {"criteria": flatten_criteria(load_scoring_model(config.SCORING_MODEL_PATH))}
 
 
 def test_contract_and_evidence_links():

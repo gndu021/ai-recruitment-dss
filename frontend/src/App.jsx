@@ -4,6 +4,8 @@ import CandidateCard from "./components/CandidateCard.jsx";
 import CriteriaWeightPanel from "./components/CriteriaWeightPanel.jsx";
 import CvEvidenceViewer from "./components/CvEvidenceViewer.jsx";
 import InterviewPlayer from "./components/InterviewPlayer.jsx";
+import { defaultWeights } from "./weights.js";
+
 
 export default function App() {
   const [rubric, setRubric] = useState(null);
@@ -18,7 +20,7 @@ export default function App() {
       const [r, list] = await Promise.all([getActiveRubric(), getCandidates()]);
       const details = await Promise.all(list.map((c) => getCandidate(c.id)));
       setRubric(r);
-      setWeights(Object.fromEntries(r.criteria.map((x) => [x.id, x.weight])));
+      setWeights(defaultWeights(r));
       setCandidates(details);
       setSelectedId(details[0]?.id ?? null);
     })().catch((e) => setError(e.message));
@@ -34,7 +36,8 @@ export default function App() {
       <header className="bg-white border-b px-6 py-4">
         <h1 className="text-xl font-semibold">Recruitment Decision Support</h1>
         <p className="text-sm text-slate-600">
-          {rubric.job_role_title} · rubric v{rubric.version} (approved by {rubric.approved_by}) · advisory only — a
+          {rubric.job_role_title} · scoring model v{rubric.version} (
+          {rubric.components.map((c) => `${c.name} ${Math.round(c.weight * 100)}%`).join(" + ")}) (approved by {rubric.approved_by}) · advisory only — a
           human makes every hiring decision.
         </p>
       </header>

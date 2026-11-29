@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
-      - run: python -m app.modules.scoring_engine ../rubrics/junior_developer_rubric.json
+      - run: python -m app.modules.scoring_engine ../rubrics/scoring_model.json
       - run: pytest -q
 
   frontend:

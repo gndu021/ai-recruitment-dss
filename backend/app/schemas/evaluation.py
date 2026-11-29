@@ -8,10 +8,13 @@ from pydantic import BaseModel, Field
 from .common import ADVISORY_NOTICE
 
 Rating = Annotated[float, Field(ge=0, le=100)]
+# component_id -> criterion_id -> rating (null = not_verified, never zero)
+ComponentRatings = dict[str, dict[str, Rating | None]]
 
 
 class CriterionScore(BaseModel):
     criterion_id: str
+    component_id: str
     weight: float
     ai_suggested_score: Rating | None = None
     human_final_score: Rating | None = None
@@ -20,19 +23,31 @@ class CriterionScore(BaseModel):
     evidence: list[dict] = []
 
 
+class ComponentScore(BaseModel):
+    component_id: str
+    weight: float
+    required_for_final: bool
+    score: float | None
+    status: Literal["complete", "incomplete", "missing"]
+    not_verified_criteria: list[str]
+    criterion_scores: list[CriterionScore]
+
+
 class ScoreRequest(BaseModel):
-    """Reviewer-confirmed ratings (0-100). null or omitted = not_verified, never zero."""
-    ratings: dict[str, Rating | None] = {}
+    """Reviewer-confirmed ratings per component. A component left out has not been assessed."""
+    ratings: ComponentRatings = {}
 
 
 class SimulateRequest(BaseModel):
-    """Stateless what-if scoring for live weight-sensitivity sliders (nothing is persisted)."""
-    ratings: dict[str, Rating | None]
-    weights: dict[str, float] | None = None
+    """Stateless what-if scoring for the live weight-sensitivity sliders (nothing is persisted)."""
+    ratings: ComponentRatings
+    weights: dict[str, dict[str, float]] | None = None
+    component_weights: dict[str, float] | None = None
 
 
 class OverrideRequest(BaseModel):
     """PATCH /candidates/{id}/override body (implemented in feat/scoring-rubric)."""
+    component_id: str
     criterion_id: str
     human_final_score: Rating | None
     reason: str = Field(min_length=5)
@@ -41,11 +56,12 @@ class OverrideRequest(BaseModel):
 class EvaluationRead(BaseModel):
     candidate_id: UUID | None = None
     rubric_id: UUID | None = None
-    rubric_version: str
-    total_indicative_score: float
+    model_version: str
+    total_indicative_score: float | None
+    final_status: Literal["complete", "incomplete", "missing_component"]
     complete: bool
-    not_verified_criteria: list[str]
-    criterion_scores: list[CriterionScore]
+    missing_components: list[str]
+    components: list[ComponentScore]
     reviewer_override_reason: str | None = None
     updated_at: datetime | None = None
     advisory_notice: str = ADVISORY_NOTICE

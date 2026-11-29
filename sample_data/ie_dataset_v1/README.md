@@ -31,7 +31,7 @@ Templates: **T1** classic single column, **T2** modern two columns, **T3** dense
 
 - `expected_section_status`: `verified` / `not_verified` per section (education, skills, projects, experience).
 - `expected_field_status`: per-project field status, e.g. `projects[0].tech_stack`, `projects[0].role`, `projects[0].summary` (`projects[*]` = every project).
-- `expected_bands`: expected band for `relevant_projects` and `cs_foundations`, using the rubric's four bands `0-20`, `21-50`, `51-80`, `81-100` (or `not_verified`).
+- `expected_bands`: expected band for `relevant_projects` and `cs_foundations`, using the rubric's four bands `0-20`, `21-50`, `51-80`, `81-100` (or `not_verified`). These keys predate the two-stage model (rubric v2.0.0): `relevant_projects` corresponds to `cv.projects`; `cs_foundations` is closest to `cv.technical_skills` and `cv.education`.
 - `expected_flags`: warning codes the extractor should raise (`not_verified`, `needs_clarification`, `unsupported_skills`, `title_task_mismatch`, `tutorial_level_projects`, `unverifiable_claim`, `excluded_personal_data_present`, `nonstandard_headers`, `prompt_injection`).
 - `skill_evidence` / `skills_without_evidence`: listed skills with and without a supporting quote elsewhere in the CV.
 - `pair_id`: bias-test pairs (same `pair_id` = identical except the tested field).

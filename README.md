@@ -35,7 +35,7 @@ cd frontend
 npm install
 npm run dev                 # http://localhost:5173
 ```
-API docs: http://localhost:8000/docs · Validate the rubric: `python -m app.modules.scoring_engine ../rubrics/junior_developer_rubric.json`
+API docs: http://localhost:8000/docs · Validate the scoring model: `python -m app.modules.scoring_engine ../rubrics/scoring_model.json`
 
 ## API (`/api/v1`, see `project_guide.md` section 5)
 | Method | Path | Status |
@@ -65,7 +65,11 @@ cd backend && python -m evaluation.cv_baseline   # writes evaluation/reports/cv_
 Measures section/field status accuracy, skill evidence recall, unsupported skills, warning precision/recall, grounding and fairness invariance (bias pairs). `pytest` enforces minimum scores, so a regression fails CI.
 
 ## For Industrial Engineers
-Edit `rubrics/junior_developer_rubric.json` (see `rubrics/README.md`). Weights must sum to 1.0; every criterion uses the four bands 0-20 / 21-50 / 51-80 / 81-100; excluded criteria (university prestige, hobbies, accent, inferred personality, emotional appearance) must never be added.
+The scoring model is two-stage: **final = CV 40% + technical interview 60%** (see `project_guide.md` 3.1-3.2).
+- `rubrics/scoring_model.json`: component weights, excluded attributes, governance.
+- `rubrics/cv_rubric.json` (6 criteria) and `rubrics/interview_rubric.json` (4 dimensions).
+
+Weights must sum to 1.0 at each level; every criterion uses the four bands 0-20 / 21-50 / 51-80 / 81-100; excluded attributes (university prestige, GPA, hobbies, accent, inferred personality, emotional appearance, age, city, fluency) can never become criteria. See `rubrics/README.md`.
 
 ## Branches
 `main` (stable) · `feat/frontend-ui` · `feat/cv-extraction` · `feat/interview-analysis` · `feat/scoring-rubric`. Open PRs into `main`. Read `CLAUDE.md` before using Claude Code.

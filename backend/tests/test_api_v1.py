@@ -20,10 +20,20 @@ def test_unversioned_routes_removed(client):
     assert client.get("/health").status_code == 404
 
 
+CV = {"technical_skills": 80, "projects": 90, "experience": 60, "education": 70, "certificates": 50,
+      "evidence_clarity": 100}
+INTERVIEW = {"technical_accuracy": 90, "problem_solving": 80, "software_fundamentals": 70, "explanation_clarity": 100}
+CV_SCORE = 0.25 * 80 + 0.30 * 90 + 0.15 * 60 + 0.15 * 70 + 0.10 * 50 + 0.05 * 100     # 76.5
+INTERVIEW_SCORE = 0.40 * 90 + 0.30 * 80 + 0.20 * 70 + 0.10 * 100                        # 84.0
+
+
 def test_active_rubric(client):
     r = client.get(f"{API}/rubrics/active").json()
-    assert r["is_active"] and r["version"] == "1.2.0"
-    assert len(r["criteria"]) == 5 and r["job_role_title"] == "Junior Software Developer"
+    assert r["is_active"] and r["version"] == "2.0.0" and r["model_key"] == "junior_developer_two_stage"
+    assert [(c["id"], c["weight"], len(c["criteria"])) for c in r["components"]] == [("cv", 0.4, 6),
+                                                                                    ("interview", 0.6, 4)]
+    assert r["job_role_title"] == "Junior Software Developer"
+    assert {"age", "city", "gpa"} <= {e["id"] for e in r["excluded_criteria"]}
 
 
 def test_seeded_candidates_and_detail(client):
@@ -43,38 +53,57 @@ def test_consent_required(client):
 
 def test_score_persists_and_is_audited(client):
     cid = client.get(f"{API}/candidates").json()[0]["id"]
-    ratings = {"coding_exercise": 80, "technical_interview": 70, "relevant_projects": 75,
-               "cs_foundations": None, "tech_communication": 60}
-    r = client.post(f"{API}/candidates/{cid}/score", json={"ratings": ratings})
+
+    cv_only = client.post(f"{API}/candidates/{cid}/score", json={"ratings": {"cv": CV}}).json()
+    assert cv_only["total_indicative_score"] is None and cv_only["final_status"] == "missing_component"
+    assert cv_only["missing_components"] == ["interview"]
+    assert next(c for c in cv_only["components"] if c["component_id"] == "cv")["score"] == round(CV_SCORE, 2)
+
+    r = client.post(f"{API}/candidates/{cid}/score", json={"ratings": {"cv": CV, "interview": INTERVIEW}})
     assert r.status_code == 200
     body = r.json()
-    assert body["total_indicative_score"] == 24 + 21 + 15 + 6
-    assert body["complete"] is False and body["not_verified_criteria"] == ["cs_foundations"]
+    assert body["total_indicative_score"] == round(0.4 * CV_SCORE + 0.6 * INTERVIEW_SCORE, 2)
+    assert body["final_status"] == "complete" and body["complete"] is True
     assert body["decision_support_only"] is True and body["advisory_notice"]
     ev = client.get(f"{API}/candidates/{cid}/evaluation").json()
     assert ev["total_indicative_score"] == body["total_indicative_score"]
+    assert [c["component_id"] for c in ev["components"]] == ["cv", "interview"]
+    assert len(ev["components"][0]["criterion_scores"]) == 6
     assert client.get(f"{API}/candidates/{cid}").json()["status"] == "scored"
 
     from app.database import SessionLocal
     from app.models import AuditLog
     with SessionLocal() as db:
-        assert db.query(AuditLog).filter_by(action="score_computed").count() >= 1
+        assert db.query(AuditLog).filter_by(action="score_computed").count() >= 2
 
 
-def test_score_rejects_excluded_and_out_of_range(client):
+def test_unverified_criterion_blocks_final(client):
     cid = client.get(f"{API}/candidates").json()[0]["id"]
-    assert client.post(f"{API}/candidates/{cid}/score", json={"ratings": {"hobbies": 50}}).status_code == 422
-    assert client.post(f"{API}/candidates/{cid}/score",
-                       json={"ratings": {"coding_exercise": 150}}).status_code == 422
+    body = client.post(f"{API}/candidates/{cid}/score",
+                       json={"ratings": {"cv": {**CV, "certificates": None}, "interview": INTERVIEW}}).json()
+    assert body["total_indicative_score"] is None and body["final_status"] == "incomplete"
+    cv = next(c for c in body["components"] if c["component_id"] == "cv")
+    assert cv["not_verified_criteria"] == ["certificates"]
+
+
+@pytest.mark.parametrize("ratings", [
+    {"cv": {"hobbies": 50}},
+    {"cv": {"gpa": 90}},
+    {"interview": {"accent": 10}},
+    {"cv": {"projects": 150}},
+    {"interview": {"projects": 80}},
+    {"coding_exercise": {"x": 1}},
+])
+def test_score_rejects_excluded_unknown_and_out_of_range(client, ratings):
+    cid = client.get(f"{API}/candidates").json()[0]["id"]
+    assert client.post(f"{API}/candidates/{cid}/score", json={"ratings": ratings}).status_code == 422
 
 
 def test_simulate_is_stateless(client):
     r = client.post(f"{API}/scoring/simulate", json={
-        "ratings": {"coding_exercise": 100, "technical_interview": 0, "relevant_projects": 0,
-                    "cs_foundations": 0, "tech_communication": 0},
-        "weights": {"coding_exercise": 0.6, "technical_interview": 0.1, "relevant_projects": 0.1,
-                    "cs_foundations": 0.1, "tech_communication": 0.1}})
-    assert r.status_code == 200 and r.json()["total_indicative_score"] == 60
+        "ratings": {"cv": {k: 100 for k in CV}, "interview": {k: 0 for k in INTERVIEW}},
+        "component_weights": {"cv": 0.7, "interview": 0.3}})
+    assert r.status_code == 200 and r.json()["total_indicative_score"] == 70
     assert r.json()["candidate_id"] is None
 
 
@@ -86,11 +115,11 @@ def test_unknown_candidate_404(client):
     ("post", "/parse-cv"), ("post", "/analyze-interview"), ("patch", "/override")])
 def test_feature_branch_stubs_return_501(client, method, path):
     cid = client.get(f"{API}/candidates").json()[0]["id"]
-    body = {"criterion_id": "coding_exercise", "human_final_score": 50, "reason": "test reason"}
+    body = {"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "test reason"}
     r = getattr(client, method)(f"{API}/candidates/{cid}{path}", json=body)
     assert r.status_code == 501
 
 
 def test_put_rubric_stub_501(client):
-    r = client.put(f"{API}/rubrics/active", json={"weights": {}, "reason": "testing"})
+    r = client.put(f"{API}/rubrics/active", json={"component_weights": {"cv": 0.5, "interview": 0.5}, "reason": "testing"})
     assert r.status_code == 501
