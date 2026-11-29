@@ -52,11 +52,18 @@ class ExperienceItem(EvidenceSpan):
     summary: str | None = None
 
 
+class CertificateItem(EvidenceSpan):
+    """Certificate, course or training as written in the CV (cv_rubric.json: certificates)."""
+    name: str
+
+
 class SectionStatus(BaseModel):
     skills: VerificationStatus
     projects: VerificationStatus
     education: VerificationStatus
     experience: VerificationStatus
+    # Default keeps profiles stored before certificates were extracted valid.
+    certificates: VerificationStatus = VerificationStatus.not_verified
 
 
 class UnsupportedSkill(SourceRef):
@@ -89,6 +96,7 @@ class ExtractedProfileData(BaseModel):
     projects: list[ProjectItem] = []
     education: list[EducationItem] = []
     experience: list[ExperienceItem] = []
+    certificates: list[CertificateItem] = []
     section_status: SectionStatus
     unsupported_skills: list[UnsupportedSkill] = []
     warnings: list[ExtractionWarning] = []

@@ -8,7 +8,8 @@ from sqlalchemy.orm import Session
 
 from ... import audit, config, storage
 from ...database import get_db
-from ...models import Candidate, CandidateStatus, EvaluationScore, InterviewAnalysis, RubricConfig
+from ...models import Candidate, CandidateStatus, EvaluationScore, ExtractedProfile, InterviewAnalysis, RubricConfig
+from ...modules.cv_parser import extract_pdf_text, parse_cv, verify_snippets
 from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
                                            transcribe)
 from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead
@@ -81,10 +82,72 @@ def get_evaluation(candidate: Candidate = Depends(get_candidate)):
     return _evaluation_read(ev)
 
 
+def _cv_text_from_file(path) -> str:
+    if path.name.removesuffix(".part").lower().endswith(".pdf"):
+        try:
+            return extract_pdf_text(path)
+        except Exception as e:  # pdfplumber raises several types for damaged files
+            raise HTTPException(422, f"Could not read the PDF: {e}") from e
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as e:
+        raise HTTPException(422, "Text CV must be UTF-8 encoded") from e
+
+
 @router.post("/{candidate_id}/parse-cv", response_model=CandidateDetail)
-def parse_cv_endpoint(candidate: Candidate = Depends(get_candidate)):
-    """Upload CV (PDF/TXT), extract locally, LLM structured output, verify snippets."""
-    not_implemented("feat/cv-extraction")
+def parse_cv_endpoint(file: UploadFile | None = File(None), cv_text: str | None = Form(None),
+                      candidate: Candidate = Depends(get_candidate), db: Session = Depends(get_db)):
+    """multipart/form-data with either `file` (PDF or UTF-8 TXT) or `cv_text`. Text is extracted
+    locally (column-aware for PDFs), parsed into ExtractedProfileData and every snippet is
+    verified against the raw text before anything is stored. Replaces any previous profile."""
+    if (file is None) == (not cv_text):
+        raise HTTPException(422, "Send exactly one of `file` (PDF/TXT) or `cv_text`")
+    if not candidate.consent_verified:
+        raise HTTPException(403, "consent_verified is required before processing a CV")
+
+    sha256 = tmp = None
+    if file is not None:
+        tmp, sha256 = storage.save_upload(file, storage.cv_dir(candidate.id), "cv", storage.CV_EXTENSIONS)
+        try:
+            text = _cv_text_from_file(tmp)
+        except HTTPException:
+            tmp.unlink(missing_ok=True)
+            raise
+    else:
+        text = cv_text
+    if not text.strip():
+        if tmp:
+            tmp.unlink(missing_ok=True)
+        raise HTTPException(422, "No text found in the CV (scanned image PDFs need OCR, which is not supported)")
+
+    profile = parse_cv(text)
+    problems = verify_snippets(profile, text)
+    if problems:   # never store ungrounded evidence (project_guide.md 2.2 rule 4)
+        if tmp:
+            tmp.unlink(missing_ok=True)
+        raise HTTPException(500, f"Extractor returned ungrounded snippets: {problems[:5]}")
+    if tmp:
+        candidate.cv_file_path = storage.relative(storage.commit_upload(tmp, "cv"))
+    candidate.cv_text = text
+    if candidate.status == CandidateStatus.uploaded:
+        candidate.status = CandidateStatus.parsed
+
+    before = None
+    if candidate.extracted_profile is not None:
+        before = {"extractor": candidate.extracted_profile.extractor,
+                  "section_status": candidate.extracted_profile.section_status}
+        db.delete(candidate.extracted_profile)
+        db.flush()
+    candidate.extracted_profile = ExtractedProfile(**profile)
+    db.flush()
+    audit.record(db, entity_type="extracted_profile", entity_id=candidate.extracted_profile.id, action="cv_parsed",
+                 before=before, after={
+                     "source": "file" if file is not None else "text", "file_sha256": sha256,
+                     "extractor": profile["extractor"], "section_status": profile["section_status"],
+                     "warnings": [w["code"] for w in profile["warnings"]], "characters": len(text)})
+    db.commit()
+    db.refresh(candidate)
+    return get_candidate_detail(candidate)
 
 
 def _run_stt(media_path) -> tuple[list[dict], dict]:

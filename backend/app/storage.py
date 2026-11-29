@@ -1,6 +1,7 @@
 """Candidate file storage under STORAGE_PATH (gitignored, CLAUDE.md 6).
 
 Layout: <STORAGE_PATH>/candidates/<candidate_id>/interview/recording<ext>
+        <STORAGE_PATH>/candidates/<candidate_id>/cv/cv<ext>
 Paths stored in the database are relative to STORAGE_PATH so the folder can move.
 """
 import hashlib
@@ -13,11 +14,16 @@ from . import config
 
 INTERVIEW_MEDIA_EXTENSIONS = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".oga", ".flac", ".webm", ".mp4", ".mov",
                               ".mkv"}
+CV_EXTENSIONS = {".pdf", ".txt"}
 CHUNK = 1024 * 1024
 
 
 def interview_dir(candidate_id) -> Path:
     return config.STORAGE_PATH / "candidates" / str(candidate_id) / "interview"
+
+
+def cv_dir(candidate_id) -> Path:
+    return config.STORAGE_PATH / "candidates" / str(candidate_id) / "cv"
 
 
 def relative(path: Path) -> str:

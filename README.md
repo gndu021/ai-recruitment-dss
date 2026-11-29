@@ -7,8 +7,8 @@ Decision-support tool for screening **junior software developer** candidates. It
 |---|---|
 | `frontend/` | React + Vite + Tailwind dashboard |
 | `backend/` | FastAPI + SQLAlchemy API |
-| `backend/app/modules/cv_parser` | CV → skills/projects/education with source snippets; missing data = "not verified" |
-| `backend/app/modules/scoring_engine` | Deterministic `S_i = Σ w_j·r_ij` |
+| `backend/app/modules/cv_parser` | PDF/TXT → column-aware text → skills/projects/education/experience/certificates (English + Turkish) with source snippets; missing data = "not verified"; GPA, age, institution never extracted |
+| `backend/app/modules/scoring_engine` | Deterministic two-stage weighted sum (CV 40% + interview 60%) |
 | `backend/app/modules/interview_analyzer` | Recording → ffmpeg (16 kHz mono) → Whisper → speaker turns → evidence-linked comments with uncertainty flags |
 | `rubrics/` | Editable rubric/weights (IE team) |
 | `sample_data/` | Synthetic CVs and interview transcript (demo seed) |
@@ -46,7 +46,7 @@ API docs: http://localhost:8000/docs · Validate the scoring model: `python -m a
 | PUT | `/rubrics/active` | 501 → feat/scoring-rubric |
 | GET / POST | `/candidates` | ✅ POST requires `consent_verified: true` |
 | GET | `/candidates/{id}` · `/candidates/{id}/evaluation` | ✅ |
-| POST | `/candidates/{id}/parse-cv` | 501 → feat/cv-extraction |
+| POST | `/candidates/{id}/parse-cv` | ✅ multipart: `file` (PDF/TXT) **or** `cv_text`; local column-aware text extraction → rule-based parser (English + Turkish) → snippet verification |
 | POST | `/candidates/{id}/analyze-interview` | ✅ multipart: `file` (audio/video) **or** `transcript_text`; ffmpeg → Whisper → speaker turns → observations (≈30-60 s per recording, needs `OPENAI_API_KEY`) |
 | GET | `/candidates/{id}/interview-media` | ✅ stored recording for playback (supports range requests) |
 | POST | `/candidates/{id}/score` | ✅ persists breakdown + audit log |

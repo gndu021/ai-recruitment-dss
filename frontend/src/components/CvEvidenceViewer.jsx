@@ -5,6 +5,7 @@ const SECTIONS = {
   projects: (it) => (it.tech_stack?.length ? `${it.title} (${it.tech_stack.join(", ")})` : it.title),
   education: (it) => [it.degree, it.field].filter(Boolean).join(" ") || it.source_snippet,
   experience: (it) => it.title,
+  certificates: (it) => it.name,
 };
 
 function NotVerifiedBadge({ children }) {

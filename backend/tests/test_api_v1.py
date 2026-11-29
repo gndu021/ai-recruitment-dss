@@ -111,8 +111,7 @@ def test_unknown_candidate_404(client):
     assert client.get(f"{API}/candidates/00000000-0000-0000-0000-000000000000").status_code == 404
 
 
-@pytest.mark.parametrize("method,path", [
-    ("post", "/parse-cv"), ("patch", "/override")])
+@pytest.mark.parametrize("method,path", [("patch", "/override")])
 def test_feature_branch_stubs_return_501(client, method, path):
     cid = client.get(f"{API}/candidates").json()[0]["id"]
     body = {"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "test reason"}
