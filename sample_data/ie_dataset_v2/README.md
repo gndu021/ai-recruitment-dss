@@ -15,6 +15,7 @@ This is the **end-to-end dataset**: CVs, interviews, recordings and the IE scori
 | `interviews/audio/CV-NNN.mp3` | Synthetic recordings (Turkish, 24 kHz mono). Interviewer: `tr-TR-AhmetNeural`, candidate: `tr-TR-EmelNeural`. Labels are not voiced |
 | `interviews/timing/CV-NNN.json` | Ground-truth start/end seconds per turn (exact, from sample counts) for evaluating speech-to-text and timestamp alignment |
 | `interviews/transcripts/CV-NNN.txt` | `[HH:MM:SS] Speaker: text`, the format read by `interview_analyzer` |
+| `interviews/asr/whisper-1/CV-NNN.json` | Cached raw Whisper `verbose_json` responses (word timestamps, request `prompt` included) so `python -m evaluation.stt_baseline` runs without an API key |
 | `interviews/answer_key.json` | The 4 fixed questions, expected concepts, interview scoring model, final score model and target ranges for the 12 interviews |
 | `generator/` | `extract_sources.py` (builds `cv_pdf`, `cv_txt`, `interviews/scripts`, `answer_key.json`) and `synthesize_interviews.py` (builds audio, timing, transcripts) |
 

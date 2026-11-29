@@ -18,6 +18,13 @@ SEED_SAMPLE_DATA = os.getenv("SEED_SAMPLE_DATA", "true").lower() == "true"
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENAI_LLM_MODEL = os.getenv("OPENAI_LLM_MODEL")
 OPENAI_STT_MODEL = os.getenv("OPENAI_STT_MODEL", "whisper-1")
+STT_LANGUAGE = os.getenv("STT_LANGUAGE", "tr")
+# Generic software vocabulary passed to Whisper as a spelling hint (e.g. "SQL" instead of "sekule").
+# Deliberately NOT built from rubric keywords, so transcription is not biased towards scored terms.
+STT_VOCABULARY_PROMPT = os.getenv("STT_VOCABULARY_PROMPT", (
+    "Yazılım geliştirici teknik mülakatı. Terimler: API, REST, HTTP, SQL, PostgreSQL, veritabanı, "
+    "transaction, index, cache, hash map, Git, branch, pull request, CI, unit test, Python, Java, "
+    "JavaScript, React, Docker, endpoint, JSON, log, debug, O(1)."))
 
 API_V1_PREFIX = "/api/v1"
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")

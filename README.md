@@ -9,7 +9,7 @@ Decision-support tool for screening **junior software developer** candidates. It
 | `backend/` | FastAPI + SQLAlchemy API |
 | `backend/app/modules/cv_parser` | CV → skills/projects/education with source snippets; missing data = "not verified" |
 | `backend/app/modules/scoring_engine` | Deterministic `S_i = Σ w_j·r_ij` |
-| `backend/app/modules/interview_analyzer` | Timestamped transcript + evidence-linked comments with uncertainty flags |
+| `backend/app/modules/interview_analyzer` | Recording → ffmpeg (16 kHz mono) → Whisper → speaker turns → evidence-linked comments with uncertainty flags |
 | `rubrics/` | Editable rubric/weights (IE team) |
 | `sample_data/` | Synthetic CVs and interview transcript (demo seed) |
 | `sample_data/ie_dataset_v1/` | IE team's 40 synthetic CVs (PDF + TXT) with answer keys (test set) |
@@ -64,6 +64,12 @@ If your local DB predates a migration, delete `backend/recruitment_dss.db` and r
 cd backend && python -m evaluation.cv_baseline   # writes evaluation/reports/cv_baseline_<extractor>.md|.json
 ```
 Measures section/field status accuracy, skill evidence recall, unsupported skills, warning precision/recall, grounding and fairness invariance (bias pairs). `pytest` enforces minimum scores, so a regression fails CI.
+
+```bash
+cd backend && python -m evaluation.stt_baseline                # offline, uses cached Whisper responses
+cd backend && python -m evaluation.stt_baseline --transcribe   # re-run ffmpeg + Whisper (needs OPENAI_API_KEY)
+```
+Compares Whisper + speaker-turn detection on the 12 v2 recordings with the exact ground-truth timing: word error rate, speaker attribution, speaker-change precision/recall and turn start error. Report: `evaluation/reports/stt_baseline_whisper-1.md`.
 
 ## For Industrial Engineers
 The scoring model is two-stage: **final = CV 40% + technical interview 60%** (see `project_guide.md` 3.1-3.2).

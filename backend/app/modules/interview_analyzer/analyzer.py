@@ -1,19 +1,34 @@
 """Timestamped transcript parsing + rubric-based, evidence-linked observations.
 
-Returns the InterviewAnalysisData contract (app/schemas/interview.py). This keyword
-baseline is replaced by Whisper + LLM critique in feat/interview-analysis.
+Returns the InterviewAnalysisData contract (app/schemas/interview.py).
+Audio path: transcribe() = audio.prepare_audio (ffmpeg, local) -> stt.transcribe_file (Whisper)
+-> turns.whisper_to_segments (speaker turns) -> analyze_segments().
 """
 import re
+import tempfile
+from pathlib import Path
+
+from .audio import prepare_audio
+from .stt import transcribe_file
+from .turns import CANDIDATE, INTERVIEWER, whisper_to_segments
 
 LINE_RE = re.compile(r"^\[(\d{2}):(\d{2}):(\d{2})\]\s*([^:]+):\s*(.+)$")
-HEDGES = ("not sure", "i think", "um,", "maybe", "i guess", "don't know")
-INTERVIEWER = "interviewer"
-CANDIDATE = "candidate"
+HEDGES = ("not sure", "i think", "um,", "maybe", "i guess", "don't know",
+          "emin değilim", "sanırım", "galiba", "herhalde", "bilmiyorum", "tam hatırlamıyorum", "belki")
 
 
-def transcribe(media_path: str) -> list[dict]:
-    """Adapter: ffmpeg -> 16kHz mono .mp3 -> OpenAI Whisper (project_guide.md 2.2 rules 1-2)."""
-    raise NotImplementedError("Speech-to-text is implemented in feat/interview-analysis.")
+def transcribe(media_path: str | Path, *, api_key: str | None, model: str = "whisper-1",
+               language: str = "tr", prompt: str | None = None, client=None) -> tuple[list[dict], dict]:
+    """ffmpeg -> 16 kHz mono .mp3 -> OpenAI Whisper -> speaker turns (project_guide.md 2.2 rules 1-2).
+
+    Returns (transcript segments, raw Whisper response). The raw response is kept so turns can be
+    re-derived offline and audited.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        audio = prepare_audio(media_path, Path(tmp) / "audio_16k_mono.mp3")
+        raw = transcribe_file(audio, api_key=api_key, model=model, language=language, prompt=prompt,
+                              client=client)
+    return whisper_to_segments(raw), raw
 
 
 def parse_transcript(text: str) -> list[dict]:
@@ -23,7 +38,8 @@ def parse_transcript(text: str) -> list[dict]:
         if m:
             h, mi, s, speaker, content = m.groups()
             segments.append({"start_sec": float(int(h) * 3600 + int(mi) * 60 + int(s)), "end_sec": None,
-                             "speaker": speaker.strip(), "text": content.strip(), "asr_confidence": None})
+                             "speaker": speaker.strip(), "text": content.strip(), "asr_confidence": None,
+                             "speaker_source": "transcript", "uncertainty_reasons": []})
     for cur, nxt in zip(segments, segments[1:]):
         cur["end_sec"] = nxt["start_sec"]
     return segments
@@ -41,9 +57,10 @@ def _fallback_criterion(rubric: dict) -> str | None:
     return None
 
 
-def _reasons(text: str, hits: list[str]) -> list[str]:
+def _reasons(text: str, hits: list[str], segment: dict | None = None) -> list[str]:
     low = text.lower()
-    return [name for name, cond in (
+    inherited = list((segment or {}).get("uncertainty_reasons") or [])
+    return inherited + [name for name, cond in (
         ("hedged_language", any(h in low for h in HEDGES)),
         ("short_answer", len(text.split()) < 8),
         ("single_keyword_match", len(hits) == 1),
@@ -52,7 +69,13 @@ def _reasons(text: str, hits: list[str]) -> list[str]:
 
 
 def analyze_interview(text: str, rubric: dict) -> dict:
-    segments = parse_transcript(text)
+    """Analyze a timestamped text transcript ('[HH:MM:SS] Speaker: text' lines)."""
+    return analyze_segments(parse_transcript(text), rubric)
+
+
+def analyze_segments(segments: list[dict], rubric: dict) -> dict:
+    """Rubric observations for candidate turns. Segment-level uncertainty (e.g. a heuristic
+    speaker label or low ASR confidence) is carried into every observation drawn from it."""
     fallback = _fallback_criterion(rubric)
     observations = []
     question_no, question_id = 0, None
@@ -72,7 +95,7 @@ def analyze_interview(text: str, rubric: dict) -> dict:
             if not hits:
                 continue
             matched = True
-            reasons = _reasons(seg["text"], hits)
+            reasons = _reasons(seg["text"], hits, seg)
             observations.append({
                 "question_id": question_id,
                 "criterion_id": c["id"],
@@ -96,7 +119,7 @@ def analyze_interview(text: str, rubric: dict) -> dict:
                 "evidence_quote": seg["text"],
                 "matched_keywords": [],
                 "uncertainty_flag": True,
-                "uncertainty_reasons": _reasons(seg["text"], []),
+                "uncertainty_reasons": _reasons(seg["text"], [], seg),
                 "requires_human_review": True,
             })
     return {"transcript_segments": segments, "rubric_observations": observations,
