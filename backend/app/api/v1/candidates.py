@@ -14,7 +14,7 @@ from ...models import (Candidate, CandidateStatus, EvaluationScore, ExtractedPro
 from ...modules.cv_parser import LlmExtractionError, extract_cv_llm, extract_pdf_text, parse_cv, verify_snippets
 from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
                                            transcribe)
-from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead
+from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead, CandidateSummary
 from ...schemas.evaluation import EvaluationRead, OverrideRequest, ScoreRequest
 from ..deps import get_active_rubric, get_candidate
 from .scoring import component_payload, run_engine
@@ -50,9 +50,29 @@ def _latest_evaluation(candidate: Candidate) -> EvaluationScore | None:
     return max(candidate.evaluations, key=lambda e: e.updated_at, default=None)
 
 
-@router.get("", response_model=list[CandidateRead])
+def _summary(candidate: Candidate) -> CandidateSummary:
+    row = CandidateSummary.model_validate(candidate)
+    profile, interview = candidate.extracted_profile, candidate.interview_analysis
+    row.has_cv = profile is not None
+    row.has_interview = interview is not None
+    row.warning_count = len(profile.warnings) if profile else 0
+    row.interview_checks = sum(bool(s.get("uncertainty_reasons")) for s in interview.transcript_segments) \
+        if interview else 0
+    ev = _latest_evaluation(candidate)
+    if ev is not None:
+        scores = {c["component_id"]: c["score"] for c in ev.component_scores}
+        components = [{**c, "criterion_scores": []} for c in ev.component_scores]
+        row.cv_score, row.interview_score = scores.get("cv"), scores.get("interview")
+        row.total_indicative_score = ev.total_indicative_score
+        row.final_status = _final_status(components, ev.complete)
+        row.model_version = ev.rubric.version
+    return row
+
+
+@router.get("", response_model=list[CandidateSummary])
 def list_candidates(db: Session = Depends(get_db), _: User | None = Depends(reader)):
-    return db.scalars(select(Candidate).order_by(Candidate.anonymized_code)).all()
+    """Candidates by anonymised code with their latest score summary. No ranking or decision."""
+    return [_summary(c) for c in db.scalars(select(Candidate).order_by(Candidate.anonymized_code))]
 
 
 @router.post("", response_model=CandidateRead, status_code=201)

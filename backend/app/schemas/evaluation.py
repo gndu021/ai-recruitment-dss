@@ -60,7 +60,7 @@ class OverrideRequest(BaseModel):
     component_id: str
     criterion_id: str
     human_final_score: Rating | None
-    reason: str = Field(min_length=5)
+    reason: str = Field(min_length=15)
 
 
 class EvaluationRead(BaseModel):

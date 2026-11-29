@@ -1,16 +1,24 @@
 const BASE = "/api/v1";
 
-// JWT from POST /auth/login. Write endpoints require it; reads are open until the login
-// screen exists (backend AUTH_REQUIRED_FOR_READS).
+// JWT from POST /auth/login. Every endpoint except login requires it (backend AUTH_REQUIRED_FOR_READS).
 let authToken = null;
 export const setAuthToken = (token) => { authToken = token; };
+
+export class ApiError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.status = status;
+  }
+}
 
 async function request(path, options = {}) {
   const headers = { ...(options.headers || {}), ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}) };
   const res = await fetch(BASE + path, { ...options, headers });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(typeof body.detail === "string" ? body.detail : `${path} failed: ${res.status}`);
+    if (res.status === 401 && authToken) window.dispatchEvent(new Event("auth:expired"));
+    const detail = typeof body.detail === "string" ? body.detail : `${path} failed: ${res.status}`;
+    throw new ApiError(detail, res.status);
   }
   return res.json();
 }
@@ -18,6 +26,7 @@ async function request(path, options = {}) {
 const json = (method, body) => ({ method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 export const login = (username, password) => request("/auth/login", json("POST", { username, password }));
+export const getMe = () => request("/auth/me");
 export const getActiveRubric = () => request("/rubrics/active");
 export const getCandidates = () => request("/candidates");
 export const getCandidate = (id) => request(`/candidates/${id}`);

@@ -59,7 +59,7 @@ def test_role_in_token_cannot_escalate(anon):
                          "exp": datetime.now(timezone.utc) + timedelta(hours=1)},
                         config.JWT_SECRET, algorithm="HS256")
     r = anon.put(f"{API}/rubrics/active", headers={"Authorization": f"Bearer {forged}"},
-                 json={"component_weights": {"cv": 0.5, "interview": 0.5}, "reason": "forged role"})
+                 json={"component_weights": {"cv": 0.5, "interview": 0.5}, "reason": "forged role in token"})
     assert r.status_code == 403
 
 
@@ -69,7 +69,7 @@ WRITE_CALLS = [
     ("post", "/candidates/{cid}/analyze-interview", {"data": {"transcript_text": "[00:00:01] Candidate: hi"}}),
     ("post", "/candidates/{cid}/score", {"json": {"ratings": {}}}),
     ("patch", "/candidates/{cid}/override",
-     {"json": {"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "test reason"}}),
+     {"json": {"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "test reason for override"}}),
 ]
 
 

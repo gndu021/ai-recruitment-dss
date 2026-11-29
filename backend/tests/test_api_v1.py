@@ -101,3 +101,16 @@ def test_simulate_is_stateless(client):
 
 def test_unknown_candidate_404(client):
     assert client.get(f"{API}/candidates/00000000-0000-0000-0000-000000000000").status_code == 404
+
+
+def test_candidate_list_has_score_summary(client):
+    rows = client.get(f"{API}/candidates").json()
+    assert {"cv_score", "interview_score", "total_indicative_score", "final_status", "warning_count",
+            "interview_checks", "has_cv", "has_interview"} <= set(rows[0])
+    cid = client.post(f"{API}/candidates", json={"consent_verified": True}).json()["id"]
+    client.post(f"{API}/candidates/{cid}/score", json={"ratings": {"cv": CV}})
+    row = next(r for r in client.get(f"{API}/candidates").json() if r["id"] == cid)
+    assert row["cv_score"] == round(CV_SCORE, 2) and row["interview_score"] is None
+    assert row["total_indicative_score"] is None and row["final_status"] == "missing_component"
+    assert not row["has_cv"] and row["warning_count"] == 0
+    assert "cv_text" not in row and "name" not in row
