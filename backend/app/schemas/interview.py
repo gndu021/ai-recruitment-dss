@@ -11,6 +11,10 @@ class TranscriptSegment(BaseModel):
     speaker: str
     text: str
     asr_confidence: float | None = Field(default=None, ge=0, le=1)
+    # "transcript": speaker given in a text transcript; "heuristic": inferred from pauses/questions
+    # after Whisper (turns.py) and correctable by the reviewer.
+    speaker_source: Literal["transcript", "heuristic"] | None = None
+    uncertainty_reasons: list[str] = []
 
 
 class RubricObservation(BaseModel):

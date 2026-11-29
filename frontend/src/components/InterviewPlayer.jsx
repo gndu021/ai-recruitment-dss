@@ -30,6 +30,14 @@ export default function InterviewPlayer({ analysis }) {
               [{formatSeconds(s.start_sec)}]
             </button>
             <strong>{s.speaker}:</strong> {s.text}
+            {s.uncertainty_reasons?.length > 0 && (
+              <span
+                className="ml-2 rounded bg-amber-100 px-1 text-xs text-amber-800"
+                title={s.speaker_source === "heuristic" ? "Speaker inferred automatically; please confirm" : undefined}
+              >
+                check: {s.uncertainty_reasons.map(humanize).join(", ")}
+              </span>
+            )}
             {observationsAt(s.start_sec).map((o, i) => (
               <div key={i} className="ml-6 mt-1 rounded bg-slate-100 p-2 text-xs">
                 <span className="font-medium">{humanize(o.criterion_id)}</span> — {o.observation}

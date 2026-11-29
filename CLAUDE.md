@@ -11,7 +11,7 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 
 ## 0.1 Technology decisions (approved)
 - LLM: **OpenAI** with Structured Outputs bound to the Pydantic contracts in `backend/app/schemas/`. No other LLM provider.
-- STT: **OpenAI Whisper API**; always extract 16kHz mono `.mp3` locally with `ffmpeg` first.
+- STT: **OpenAI Whisper API**; always extract 16kHz mono `.mp3` locally with `ffmpeg` first (`interview_analyzer/audio.py` → `stt.py` → `turns.py`). Whisper has no speaker labels: turns are inferred from pauses and questions (`speaker_source: "heuristic"`), uncertain turns are flagged for the reviewer. The vocabulary prompt (`STT_VOCABULARY_PROMPT`) must stay generic, never built from rubric keywords. Any change to STT or turn detection must re-run `python -m evaluation.stt_baseline` and commit the report; floors live in `tests/test_stt_pipeline.py`.
 - Auth: lightweight **JWT with two roles**: `hr_reviewer` and `ie_admin`. No sign-up or password-reset flows. Rubric/weight changes are `ie_admin` only; overrides need a reviewer and a reason.
 
 ## 1. Architecture rules
