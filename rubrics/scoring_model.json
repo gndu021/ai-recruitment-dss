@@ -1,0 +1,67 @@
+{
+  "model_id": "junior_developer_two_stage",
+  "version": "2.0.0",
+  "role": "Junior Software Developer",
+  "owner": "Industrial Engineering team",
+  "description": "Two-stage weighted-sum model (IE documents). Final S_i = sum_k W_k * S_ik with S_ik = sum_j w_kj * r_ikj; r in 0-100; component weights W_k and criterion weights w_kj each sum to 1. Every criterion uses the bands 0-20, 21-50, 51-80, 81-100.",
+  "components": [
+    {
+      "id": "cv",
+      "name": "CV evaluation",
+      "weight": 0.4,
+      "rubric": "cv_rubric.json",
+      "required_for_final": true
+    },
+    {
+      "id": "interview",
+      "name": "Technical interview",
+      "weight": 0.6,
+      "rubric": "interview_rubric.json",
+      "required_for_final": true
+    }
+  ],
+  "excluded_criteria": [
+    {
+      "id": "university_prestige",
+      "reason": "Not a job-related predictor of performance; proxy for socioeconomic background."
+    },
+    {
+      "id": "hobbies",
+      "reason": "Not job-related; risk of affinity and cultural bias."
+    },
+    {
+      "id": "accent",
+      "reason": "Protected-characteristic proxy (national origin/ethnicity); unrelated to technical ability."
+    },
+    {
+      "id": "inferred_personality",
+      "reason": "Unvalidated inference from limited data; not evidence-based."
+    },
+    {
+      "id": "emotional_appearance",
+      "reason": "Facial/emotional inference is unreliable and discriminatory; prohibited."
+    },
+    {
+      "id": "natural_language_fluency",
+      "reason": "Not scored unless explicitly justified as a core job requirement (project_guide.md 3.3); risk of national-origin bias."
+    },
+    {
+      "id": "age",
+      "reason": "Protected characteristic; never extracted or scored."
+    },
+    {
+      "id": "city",
+      "reason": "Location is not job-related and can proxy socioeconomic or regional background (IE CV checklist)."
+    },
+    {
+      "id": "gpa",
+      "reason": "Excluded from the education criterion by team decision: proxy for institution and grading differences, not job evidence."
+    }
+  ],
+  "governance": {
+    "decision_support_only": true,
+    "human_review_required": true,
+    "weights_must_sum_to": 1.0,
+    "final_score_rule": "A final score is computed only when every required component is complete (all its criteria rated by a reviewer). Candidates without a completed interview get a CV-only pre-evaluation and no final score."
+  }
+}

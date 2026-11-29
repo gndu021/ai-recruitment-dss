@@ -11,7 +11,7 @@ from ..models import Candidate, RubricConfig
 def get_active_rubric(db: Session = Depends(get_db)) -> RubricConfig:
     rubric = db.scalar(select(RubricConfig).where(RubricConfig.is_active.is_(True)))
     if rubric is None:
-        raise HTTPException(503, "No active rubric configured")
+        raise HTTPException(503, "No active scoring model configured")
     return rubric
 
 
@@ -22,8 +22,9 @@ def get_candidate(candidate_id: UUID, db: Session = Depends(get_db)) -> Candidat
     return candidate
 
 
-def rubric_as_dict(rubric: RubricConfig) -> dict:
-    return {"version": rubric.version, "criteria": rubric.criteria,
+def model_as_dict(rubric: RubricConfig) -> dict:
+    """Scoring-engine view of the stored scoring model."""
+    return {"version": rubric.version, "components": rubric.components,
             "excluded_criteria": rubric.excluded_criteria}
 
 

@@ -7,18 +7,18 @@ from .models import (Candidate, CandidateStatus, ExtractedProfile, InterviewAnal
                      RubricConfig)
 from .modules.cv_parser import parse_cv, verify_snippets
 from .modules.interview_analyzer import analyze_interview
-from .modules.scoring_engine import load_rubric
+from .modules.scoring_engine import flatten_criteria, load_scoring_model
 
 
 def sync_rubric_from_file(db: Session) -> RubricConfig:
-    """Activate the rubric file's version if it is not already the active one.
+    """Activate the scoring model files' version if it is not already the active one.
 
-    The JSON file in /rubrics is the IE-owned source of truth; bumping its "version"
-    creates and activates a new RubricConfig row (old rows are kept for audit).
+    /rubrics/scoring_model.json (+ its component rubrics) is the IE-owned source of truth;
+    bumping its "version" creates and activates a new RubricConfig row (old rows are kept).
     """
-    definition = load_rubric(config.RUBRIC_PATH)
+    definition = load_scoring_model(config.SCORING_MODEL_PATH)
     active = db.scalar(select(RubricConfig).where(RubricConfig.is_active.is_(True)))
-    if active and active.rubric_key == definition["rubric_id"] and active.version == definition["version"]:
+    if active and active.rubric_key == definition["model_id"] and active.version == definition["version"]:
         return active
 
     role = db.scalar(select(JobRole).where(JobRole.title == definition["role"]))
@@ -27,8 +27,9 @@ def sync_rubric_from_file(db: Session) -> RubricConfig:
         db.add(role)
     if active:
         active.is_active = False
-    rubric = RubricConfig(job_role=role, rubric_key=definition["rubric_id"], version=definition["version"],
-                          criteria=definition["criteria"], excluded_criteria=definition["excluded_criteria"],
+    rubric = RubricConfig(job_role=role, rubric_key=definition["model_id"], version=definition["version"],
+                          criteria=flatten_criteria(definition), components=definition["components"],
+                          excluded_criteria=definition["excluded_criteria"],
                           governance=definition["governance"], approved_by=definition["owner"],
                           is_active=True)
     db.add(rubric)

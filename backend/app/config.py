@@ -10,7 +10,7 @@ load_dotenv(ROOT / ".env")
 
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BACKEND / 'recruitment_dss.db'}")
 STORAGE_PATH = Path(os.getenv("STORAGE_PATH", ROOT / "storage"))
-RUBRIC_PATH = Path(os.getenv("RUBRIC_PATH", ROOT / "rubrics" / "junior_developer_rubric.json"))
+SCORING_MODEL_PATH = Path(os.getenv("SCORING_MODEL_PATH", ROOT / "rubrics" / "scoring_model.json"))
 SAMPLE_DATA = ROOT / "sample_data"
 SEED_SAMPLE_DATA = os.getenv("SEED_SAMPLE_DATA", "true").lower() == "true"
 

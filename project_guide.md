@@ -66,36 +66,49 @@ This web-based decision-support assistant helps hiring managers and HR professio
 
 ## 3. Industrial Engineering Decision Model
 
-### 3.1 Mathematical Formulation
-For each candidate $i$, the indicative overall score $S_i$ is computed via a transparent weighted-sum Multi-Criteria Decision-Making (MCDM) model:
+### 3.1 Mathematical Formulation (two-stage weighted sum)
+The model follows the IE team's documents (CV evaluation checklist and interview answer key). For each candidate $i$, every component $k$ (CV, technical interview) gets a weighted-sum score, and the final indicative score is a weighted sum of the component scores:
 
-$$S_i = \sum_{j=1}^{n} (w_j \times r_{ij})$$
+$$S_{ik} = \sum_{j=1}^{n_k} (w_{kj} \times r_{ikj}) \qquad S_i = \sum_{k} (W_k \times S_{ik})$$
 
 Subject to:
-- $r_{ij} \in [0, 100]$: Documented rubric score for candidate $i$ on criterion $j$.
-- $w_j \ge 0$: Human-approved weight for criterion $j$.
-- $\sum_{j=1}^{n} w_j = 1.0$: Strict normalization constraint enforced before scoring.
+- $r_{ikj} \in [0, 100]$: reviewer-confirmed rubric score of candidate $i$ on criterion $j$ of component $k$.
+- $w_{kj} \ge 0$, $\sum_j w_{kj} = 1.0$ within each component; $W_k \ge 0$, $\sum_k W_k = 1.0$.
+- Every criterion uses the bands `0-20`, `21-50`, `51-80`, `81-100`.
+- A criterion without a confirmed rating is `not_verified` (never zero) and makes its component incomplete.
+- **A final score $S_i$ is computed only when every required component is complete.** Candidates without a completed interview get a CV-only pre-evaluation and no final score.
+- A component may only use its own evidence: CV information never flows into the interview score (enforced by schema validation).
 
-### 3.2 Baseline Junior Developer Rubric (`rubrics/junior_developer_rubric.json`)
-| Criterion ID | Criterion Name | Default Weight ($w_j$) | Assessment Basis & Evidence Source |
-| :--- | :--- | :---: | :--- |
-| `coding_exercise` | Coding exercise performance | `0.30` | Scored coding-task rubric & code review notes |
-| `technical_interview` | Technical interview answers | `0.30` | Question-specific rubric & interview timestamps |
-| `relevant_projects` | Relevant projects & practical work | `0.20` | Verified portfolio, GitHub, or CV project excerpts |
-| `cs_foundations` | Core software engineering foundations | `0.10` | Structured knowledge checks (data structures, OOP, DBs) |
-| `tech_communication` | Job-relevant communication | `0.10` | Clarity and structure of technical explanations |
+### 3.2 Baseline Junior Developer Model (`rubrics/scoring_model.json`, `cv_rubric.json`, `interview_rubric.json`)
+Final score: **CV 40% + technical interview 60%**.
+
+| Component | Criterion ID | Criterion | $w_{kj}$ | Effective weight in $S_i$ |
+| :--- | :--- | :--- | :---: | :---: |
+| CV (0.40) | `technical_skills` | Technical skills and languages (usage evidence in projects) | 0.25 | 10% |
+| | `projects` | Projects and portfolio (problem, individual role, tools, outcome) | 0.30 | 12% |
+| | `experience` | Internship / work / practical experience | 0.15 | 6% |
+| | `education` | Education and technical foundation (relevant field and coursework only) | 0.15 | 6% |
+| | `certificates` | Certificates and learning (relevance and applied use, not count) | 0.10 | 4% |
+| | `evidence_clarity` | Clarity and consistency of evidence | 0.05 | 2% |
+| Interview (0.60) | `technical_accuracy` | Technical accuracy (valid alternatives accepted) | 0.40 | 24% |
+| | `problem_solving` | Problem-solving approach | 0.30 | 18% |
+| | `software_fundamentals` | Software engineering fundamentals | 0.20 | 12% |
+| | `explanation_clarity` | Clarity of technical explanation only | 0.10 | 6% |
+
+Notes under IE review: `evidence_clarity` overlaps with `projects` (possible double counting); `certificates` is noisy when certificates are attendance-only. Both are tracked in the sensitivity analysis. The engine supports further components (e.g. a coding exercise) via `required_for_final`.
 
 ### 3.3 Bias Safeguards & Excluded Attributes
 The system strictly prohibits using or extracting the following attributes as scoring inputs:
-- University prestige or institution ranking
+- University prestige or institution ranking, and GPA (the education criterion assesses relevant content only)
 - Personal hobbies and extracurricular interests
-- Spoken accent or demographic traits
+- Age, city / location, and other demographic traits
+- Spoken accent, tone of voice
 - Inferred personality or emotional expression
 - Natural language fluency (unless explicitly justified as a core job requirement)
 
 ### 3.4 Sensitivity & Fairness Analysis Protocol (IE Lead)
-- Perform **One-at-a-Time (OAT) weight perturbation** ($\pm 10\%$, $\pm 20\%$) to measure rank stability across synthetic candidates.
-- Perform **counterfactual invariance testing**: swap non-job-related attributes (names, university names, phrasing styles) on identical technical profiles and verify score variance equals `0.0`.
+- Perform **One-at-a-Time (OAT) weight perturbation** ($\pm 10\%$, $\pm 20\%$) at both levels (component weights $W_k$ and criterion weights $w_{kj}$) to measure rank stability across synthetic candidates.
+- Perform **counterfactual invariance testing**: swap non-job-related attributes (names, university names, age, city, phrasing styles, voices) on identical technical profiles and verify score variance equals `0.0`.
 
 ---
 
@@ -103,7 +116,7 @@ The system strictly prohibits using or extracting the following attributes as sc
 
 ### 4.1 Core Entities
 1. **`JobRole` & `RubricConfig`**
-   - `id` (UUID), `title` (String), `version` (String), `criteria` (JSONB: name, weight, description, scale_anchors), `approved_by` (String), `created_at` (Timestamp).
+   - `id` (UUID), `title` (String), `version` (String), `components` (JSONB: component id, weight, criteria with name, weight, description, scale anchors), `criteria` (flat list tagged by component), `approved_by` (String), `created_at` (Timestamp).
 2. **`Candidate`**
    - `id` (UUID), `anonymized_code` (String, e.g., `CAND-001`), `consent_verified` (Boolean, required before media upload), `cv_file_path` (String), `interview_media_path` (String), `status` (Enum: `uploaded`, `parsed`, `scored`, `reviewed`).
 3. **`ExtractedProfile` (CV Parser Output)**
@@ -111,7 +124,7 @@ The system strictly prohibits using or extracting the following attributes as sc
 4. **`InterviewAnalysis` (Interview Module Output)**
    - `candidate_id` (FK), `transcript_segments` (List of `{start_sec, end_sec, speaker, text, asr_confidence}`), `rubric_observations` (List of `{question_id, criterion_id, timestamp_start, timestamp_end, observation, evidence_quote, uncertainty_flag}`).
 5. **`EvaluationScore` & `AuditLog`**
-   - `candidate_id` (FK), `rubric_id` (FK), `criterion_scores` (JSONB: `{criterion_id, ai_suggested_score, human_final_score, weight, weighted_contribution}`), `total_indicative_score` (Float), `reviewer_override_reason` (Text), `updated_at` (Timestamp).
+   - `candidate_id` (FK), `rubric_id` (FK), `criterion_scores` (JSONB: `{component_id, criterion_id, ai_suggested_score, human_final_score, weight, weighted_contribution}`), `component_scores` (JSONB: `{component_id, weight, score, status}`), `total_indicative_score` (Float, null until every required component is complete), `reviewer_override_reason` (Text), `updated_at` (Timestamp).
 
 ---
 
