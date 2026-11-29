@@ -6,6 +6,7 @@ export default defineConfig({
   server: {
     port: 5173,
     // Backend serves /api/v1/*; forward /api unchanged.
-    proxy: { "/api": { target: "http://localhost:8000" } },
+    // API_TARGET lets a second dev stack run on other ports (default: local backend on :8000).
+    proxy: { "/api": { target: process.env.API_TARGET || "http://localhost:8000" } },
   },
 });
