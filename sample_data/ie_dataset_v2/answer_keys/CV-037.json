@@ -1,0 +1,82 @@
+{
+  "candidate": "CV-037",
+  "name": "Batuhan Sarı",
+  "group": "D2 - Lesser-known university, strong projects",
+  "template": "T1",
+  "trap": "Kastamonu; built modules alone, e2e tests, pilot with 15 users",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-037.pdf",
+    "reference_txt": "cv_txt/CV-037.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 9,
+  "skill_evidence": [
+    {
+      "skill": "TypeScript",
+      "quote": "TypeScript · Jest",
+      "basis": "named"
+    },
+    {
+      "skill": "React",
+      "quote": "React · Express · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "Node.js",
+      "quote": "React · Express · PostgreSQL",
+      "basis": "semantic"
+    },
+    {
+      "skill": "Express",
+      "quote": "React · Express · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "React · Express · PostgreSQL",
+      "basis": "named"
+    }
+  ],
+  "skills_without_evidence": [
+    "JavaScript",
+    "SQL",
+    "Playwright",
+    "Docker"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified",
+    "projects[1].tech_stack": "verified",
+    "projects[1].role": "verified",
+    "projects[1].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "81-100",
+    "projects": "81-100",
+    "experience": "51-80",
+    "education": "51-80",
+    "certificates": "81-100",
+    "evidence_clarity": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": {
+    "id": "INT-CV-037",
+    "scenario": "valid_alternative",
+    "target_range": [
+      84,
+      94
+    ]
+  },
+  "notes": ""
+}

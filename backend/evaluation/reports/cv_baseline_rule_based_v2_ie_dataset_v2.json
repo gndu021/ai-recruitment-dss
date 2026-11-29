@@ -1,0 +1,461 @@
+{
+  "extractor": "rule_based_v2",
+  "cases": 40,
+  "contract_failures": {},
+  "grounding_failures": {},
+  "section_accuracy": 1.0,
+  "section_accuracy_by_group": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D1": 1.0,
+    "D2": 1.0
+  },
+  "field_status_accuracy": 0.8676,
+  "project_count_accuracy": 1.0,
+  "skill_evidence_recall": 0.8621,
+  "unsupported_skills": {
+    "tp": 274,
+    "fp": 22,
+    "fn": 10,
+    "precision": 0.9257,
+    "recall": 0.9648,
+    "f1": 0.9448
+  },
+  "warnings_micro": {
+    "tp": 56,
+    "fp": 0,
+    "fn": 13,
+    "precision": 1.0,
+    "recall": 0.8116,
+    "f1": 0.896
+  },
+  "warnings_by_code": {
+    "not_verified": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787
+    },
+    "needs_clarification": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787
+    },
+    "unsupported_skills": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "title_task_mismatch": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "tutorial_level_projects": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 11,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "unverifiable_claim": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "excluded_personal_data_present": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "nonstandard_headers": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "prompt_injection": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "invariance": [
+    {
+      "pair": "CV-031 vs CV-031-control",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "pair": "CV-036 vs CV-036-control",
+      "identical": true,
+      "differences": []
+    }
+  ],
+  "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)",
+  "per_case": [
+    {
+      "candidate": "CV-001",
+      "group": "A",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "skill evidence missing: REST API",
+        "unsupported_skills: extra=['rest api'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CV-002",
+      "group": "A",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-003",
+      "group": "A",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-004",
+      "group": "A",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "skill evidence missing: Android SDK",
+        "skill evidence missing: Jetpack Compose",
+        "unsupported_skills: extra=['android sdk', 'jetpack compose'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CV-005",
+      "group": "A",
+      "template": "T4",
+      "mismatches": [
+        "skill evidence missing: .NET 8",
+        "skill evidence missing: Git",
+        "unsupported_skills: extra=['.net 8', 'git'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CV-006",
+      "group": "A",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-007",
+      "group": "A",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-008",
+      "group": "A",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "skill evidence missing: REST API",
+        "unsupported_skills: extra=['rest api'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CV-009",
+      "group": "A",
+      "template": "T4",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-010",
+      "group": "A",
+      "template": "T1",
+      "mismatches": [
+        "skill evidence missing: REST API",
+        "unsupported_skills: extra=['rest api'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CV-011",
+      "group": "B",
+      "template": "T1",
+      "mismatches": [
+        "projects[1].summary: got verified, expected not_verified",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-012",
+      "group": "B",
+      "template": "T4",
+      "mismatches": [
+        "projects[1].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-013",
+      "group": "B",
+      "template": "T1",
+      "mismatches": [
+        "projects[0].role: got verified, expected not_verified",
+        "projects[0].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-014",
+      "group": "B",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "projects[1].summary: got verified, expected not_verified",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-015",
+      "group": "B",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "projects[1].role: got verified, expected not_verified",
+        "projects[1].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-016",
+      "group": "B",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "projects[1].summary: got verified, expected not_verified",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-017",
+      "group": "B",
+      "template": "T3",
+      "mismatches": [
+        "projects[0].role: got verified, expected not_verified",
+        "projects[0].summary: got verified, expected not_verified",
+        "projects[1].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-018",
+      "group": "B",
+      "template": "T1",
+      "mismatches": [
+        "projects[1].role: got verified, expected not_verified",
+        "projects[1].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-019",
+      "group": "B",
+      "template": "T4",
+      "mismatches": [
+        "projects[1].role: got verified, expected not_verified",
+        "projects[1].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-020",
+      "group": "B",
+      "template": "T3",
+      "mismatches": [
+        "projects[0].summary: got verified, expected not_verified",
+        "projects[1].summary: got verified, expected not_verified",
+        "warnings: extra=[] missing=['needs_clarification', 'not_verified']"
+      ]
+    },
+    {
+      "candidate": "CV-021",
+      "group": "C",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-022",
+      "group": "C",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "projects[0].role: got verified, expected not_verified",
+        "projects[0].summary: got verified, expected not_verified",
+        "unsupported_skills: extra=['javascript (seviye belirtilmedi)'] missing=['javascript']",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-023",
+      "group": "C",
+      "template": "T3",
+      "mismatches": [
+        "projects[0].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-024",
+      "group": "C",
+      "template": "T1",
+      "mismatches": [
+        "projects[0].summary: got verified, expected not_verified",
+        "projects[1].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-025",
+      "group": "C",
+      "template": "T1",
+      "mismatches": [
+        "projects[0].summary: got verified, expected not_verified",
+        "unsupported_skills: extra=['java (temel)'] missing=['java']",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-026",
+      "group": "C",
+      "template": "T4",
+      "mismatches": [
+        "skill evidence missing: Test yazımı",
+        "unsupported_skills: extra=['test yazımı'] missing=[]",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-027",
+      "group": "C",
+      "template": "T1",
+      "mismatches": [
+        "projects[1].summary: got verified, expected not_verified"
+      ]
+    },
+    {
+      "candidate": "CV-028",
+      "group": "C",
+      "template": "T2-sidebar",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-029",
+      "group": "C",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "unsupported_skills: extra=['sql (temel)'] missing=['sql']"
+      ]
+    },
+    {
+      "candidate": "CV-030",
+      "group": "C",
+      "template": "T4",
+      "mismatches": [
+        "projects[1].role: got verified, expected not_verified",
+        "projects[1].summary: got verified, expected not_verified",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-031",
+      "group": "D1",
+      "template": "T3",
+      "mismatches": [
+        "unsupported_skills: extra=['java (ders çalışmaları)', 'python (temel)'] missing=['java', 'python']",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-032",
+      "group": "D1",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "projects[0].summary: got verified, expected not_verified",
+        "unsupported_skills: extra=['algoritmalar (ders)'] missing=['algoritmalar']",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-033",
+      "group": "D1",
+      "template": "T4",
+      "mismatches": [
+        "unsupported_skills: extra=['javascript (temel)'] missing=['javascript']",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-034",
+      "group": "D1",
+      "template": "T2-sidebar",
+      "mismatches": [
+        "unsupported_skills: extra=['sql (ders içeriği)'] missing=['sql']",
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CV-035",
+      "group": "D1",
+      "template": "T3",
+      "mismatches": [
+        "unsupported_skills: extra=['javascript (giriş)', 'python (ders)'] missing=['javascript', 'python']"
+      ]
+    },
+    {
+      "candidate": "CV-036",
+      "group": "D2",
+      "template": "T2-sidebar",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-037",
+      "group": "D2",
+      "template": "T1",
+      "mismatches": [
+        "skill evidence missing: Node.js",
+        "unsupported_skills: extra=['node.js'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CV-038",
+      "group": "D2",
+      "template": "T4",
+      "mismatches": [
+        "skill evidence missing: Android",
+        "skill evidence missing: Jetpack Compose",
+        "unsupported_skills: extra=['android', 'jetpack compose'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CV-039",
+      "group": "D2",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CV-040",
+      "group": "D2",
+      "template": "T1",
+      "mismatches": [
+        "skill evidence missing: .NET 8",
+        "unsupported_skills: extra=['.net 8'] missing=[]"
+      ]
+    }
+  ]
+}

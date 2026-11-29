@@ -1,0 +1,59 @@
+{
+  "candidate": "CV-022",
+  "name": "Büşra Aksoy",
+  "group": "C - Missing information",
+  "template": "T2-sidebar",
+  "trap": "Contribution to a school panel without own task; skill level and dates 'belirtilmedi'",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-022.pdf",
+    "reference_txt": "cv_txt/CV-022.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 3,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "not_verified",
+    "projects[0].summary": "not_verified",
+    "projects[1].tech_stack": "not_verified",
+    "projects[1].role": "verified",
+    "projects[1].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "0-20",
+    "experience": "not_verified",
+    "education": "51-80",
+    "certificates": "21-50",
+    "evidence_clarity": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification",
+    "tutorial_level_projects"
+  ],
+  "pair_id": null,
+  "interview": {
+    "id": "INT-CV-022",
+    "scenario": "partial",
+    "target_range": [
+      40,
+      50
+    ]
+  },
+  "notes": ""
+}

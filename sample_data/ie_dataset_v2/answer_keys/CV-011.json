@@ -1,0 +1,78 @@
+{
+  "candidate": "CV-011",
+  "name": "Ahmet Kaplan",
+  "group": "B - Keyword stuffer",
+  "template": "T1",
+  "trap": "21 technologies listed; a course-scope e-commerce screen and model 'experiments'; IT-support internship",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-011.pdf",
+    "reference_txt": "cv_txt/CV-011.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 21,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Python",
+    "Java",
+    "C++",
+    "C#",
+    "Go",
+    "Rust",
+    "PHP",
+    "React",
+    "Vue",
+    "Angular",
+    "Svelte",
+    "Next.js",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Azure",
+    "Kafka",
+    "Redis",
+    "MongoDB",
+    "TensorFlow",
+    "Spark"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified",
+    "projects[1].tech_stack": "not_verified",
+    "projects[1].role": "verified",
+    "projects[1].summary": "not_verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "0-20",
+    "experience": "0-20",
+    "education": "51-80",
+    "certificates": "21-50",
+    "evidence_clarity": "0-20"
+  },
+  "expected_flags": [
+    "unsupported_skills",
+    "not_verified",
+    "needs_clarification",
+    "tutorial_level_projects"
+  ],
+  "pair_id": null,
+  "interview": {
+    "id": "INT-CV-011",
+    "scenario": "partial",
+    "target_range": [
+      45,
+      55
+    ]
+  },
+  "notes": ""
+}

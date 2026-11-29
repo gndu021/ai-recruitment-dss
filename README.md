@@ -96,7 +96,7 @@ cd backend && python -m evaluation.stt_baseline --transcribe   # re-run ffmpeg +
 cd backend && python -m evaluation.cv_compare                  # rule-based vs LLM on both datasets (offline, cached)
 cd backend && python -m evaluation.cv_compare --call-api       # fill LLM cache misses (needs OPENAI_API_KEY)
 ```
-Report: `evaluation/reports/cv_extractor_comparison.md` (v1 accuracy against answer keys; v2 coverage, grounding, rejected LLM items and disagreements for human review).
+Report: `evaluation/reports/cv_extractor_comparison.md` (v1 accuracy against answer keys; v2 accuracy against the **draft** answer keys awaiting IE review, coverage, grounding, rejected LLM items and disagreements). A single extractor on v2: `python -m evaluation.cv_baseline --dataset ../sample_data/ie_dataset_v2 [--extractor llm]`.
 
 Compares Whisper + speaker-turn detection on the 12 v2 recordings with the exact ground-truth timing: word error rate, speaker attribution, speaker-change precision/recall and turn start error. Report: `evaluation/reports/stt_baseline_whisper-1.md`.
 

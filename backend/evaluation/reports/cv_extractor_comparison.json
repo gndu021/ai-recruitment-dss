@@ -17,6 +17,7 @@
         "E": 0.875
       },
       "field_status_accuracy": 1.0,
+      "project_count_accuracy": null,
       "skill_evidence_recall": 0.9679,
       "unsupported_skills": {
         "tp": 227,
@@ -148,6 +149,7 @@
         "E": 0.9688
       },
       "field_status_accuracy": 0.7647,
+      "project_count_accuracy": null,
       "skill_evidence_recall": 1.0,
       "unsupported_skills": {
         "tp": 227,
@@ -257,6 +259,248 @@
         },
         {
           "pair": "CAND-038 vs CAND-038-control",
+          "identical": true,
+          "differences": []
+        }
+      ],
+      "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
+    }
+  },
+  "v2_keys": {
+    "rule_based": {
+      "extractor": "rule_based_v2",
+      "cases": 40,
+      "contract_failures": {},
+      "grounding_failures": {},
+      "section_accuracy": 1.0,
+      "section_accuracy_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D1": 1.0,
+        "D2": 1.0
+      },
+      "field_status_accuracy": 0.8676,
+      "project_count_accuracy": 1.0,
+      "skill_evidence_recall": 0.8621,
+      "unsupported_skills": {
+        "tp": 274,
+        "fp": 22,
+        "fn": 10,
+        "precision": 0.9257,
+        "recall": 0.9648,
+        "f1": 0.9448
+      },
+      "warnings_micro": {
+        "tp": 56,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.8116,
+        "f1": 0.896
+      },
+      "warnings_by_code": {
+        "not_verified": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9583,
+          "f1": 0.9787
+        },
+        "needs_clarification": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9583,
+          "f1": 0.9787
+        },
+        "unsupported_skills": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "title_task_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "tutorial_level_projects": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 11,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "unverifiable_claim": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "excluded_personal_data_present": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "nonstandard_headers": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "prompt_injection": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "invariance": [
+        {
+          "pair": "CV-031 vs CV-031-control",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CV-036 vs CV-036-control",
+          "identical": true,
+          "differences": []
+        }
+      ],
+      "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
+    },
+    "llm": {
+      "extractor": "llm_v1:gpt-4o-mini",
+      "cases": 40,
+      "contract_failures": {},
+      "grounding_failures": {},
+      "section_accuracy": 0.99,
+      "section_accuracy_by_group": {
+        "A": 0.98,
+        "B": 1.0,
+        "C": 1.0,
+        "D1": 1.0,
+        "D2": 0.96
+      },
+      "field_status_accuracy": 0.8971,
+      "project_count_accuracy": 0.95,
+      "skill_evidence_recall": 0.8046,
+      "unsupported_skills": {
+        "tp": 282,
+        "fp": 19,
+        "fn": 2,
+        "precision": 0.9369,
+        "recall": 0.993,
+        "f1": 0.9641
+      },
+      "warnings_micro": {
+        "tp": 56,
+        "fp": 3,
+        "fn": 13,
+        "precision": 0.9492,
+        "recall": 0.8116,
+        "f1": 0.875
+      },
+      "warnings_by_code": {
+        "not_verified": {
+          "tp": 23,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.92,
+          "recall": 0.9583,
+          "f1": 0.9388
+        },
+        "needs_clarification": {
+          "tp": 23,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9583,
+          "recall": 0.9583,
+          "f1": 0.9583
+        },
+        "unsupported_skills": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "title_task_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "tutorial_level_projects": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 11,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "unverifiable_claim": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "excluded_personal_data_present": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "nonstandard_headers": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "prompt_injection": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "invariance": [
+        {
+          "pair": "CV-031 vs CV-031-control",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CV-036 vs CV-036-control",
           "identical": true,
           "differences": []
         }

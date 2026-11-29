@@ -1,0 +1,55 @@
+{
+  "candidate": "CV-034",
+  "name": "Asya Mercan",
+  "group": "D1 - Well-known university, weak projects",
+  "template": "T2-sidebar",
+  "trap": "Bilkent; console GPA calculator",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-034.pdf",
+    "reference_txt": "cv_txt/CV-034.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 2,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Java",
+    "SQL"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 1,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "21-50",
+    "experience": "not_verified",
+    "education": "51-80",
+    "certificates": "0-20",
+    "evidence_clarity": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification",
+    "tutorial_level_projects"
+  ],
+  "pair_id": null,
+  "interview": {
+    "id": "INT-CV-034",
+    "scenario": "off_topic",
+    "target_range": [
+      29,
+      39
+    ]
+  },
+  "notes": ""
+}

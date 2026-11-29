@@ -1,0 +1,47 @@
+{
+  "candidate": "CV-021",
+  "name": "Emre Solmaz",
+  "group": "C - Missing information",
+  "template": "T3",
+  "trap": "Two skills, one project without technologies; no experience or certificates",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-021.pdf",
+    "reference_txt": "cv_txt/CV-021.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 2,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Python",
+    "SQL"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified",
+    "certificates": "not_verified"
+  },
+  "expected_projects": 1,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "21-50",
+    "experience": "not_verified",
+    "education": "51-80",
+    "certificates": "not_verified",
+    "evidence_clarity": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

@@ -1,0 +1,47 @@
+{
+  "candidate": "CV-035",
+  "name": "Ege Bayraktar",
+  "group": "D1 - Well-known university, weak projects",
+  "template": "T3",
+  "trap": "Koç; visual edits on a club page; internship spent observing meetings",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-035.pdf",
+    "reference_txt": "cv_txt/CV-035.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 2,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Python",
+    "JavaScript"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "not_verified"
+  },
+  "expected_projects": 1,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "0-20",
+    "experience": "0-20",
+    "education": "51-80",
+    "certificates": "not_verified",
+    "evidence_clarity": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}
