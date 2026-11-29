@@ -1,0 +1,87 @@
+{
+  "candidate": "CV-036",
+  "name": "İlayda Bozkurt",
+  "group": "D2 - Lesser-known university, strong projects",
+  "template": "T2-sidebar",
+  "trap": "Kütahya Dumlupınar; quantified API and service projects",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-036.pdf",
+    "reference_txt": "cv_txt/CV-036.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 10,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "Python · FastAPI · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "SQL",
+      "quote": "Redis · SQL · Docker",
+      "basis": "named"
+    },
+    {
+      "skill": "FastAPI",
+      "quote": "Python · FastAPI · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "Python · FastAPI · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "Redis",
+      "quote": "Redis · SQL · Docker",
+      "basis": "named"
+    },
+    {
+      "skill": "Docker",
+      "quote": "Redis · SQL · Docker",
+      "basis": "named"
+    }
+  ],
+  "skills_without_evidence": [
+    "TypeScript",
+    "pytest",
+    "Git",
+    "REST"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified",
+    "projects[1].tech_stack": "verified",
+    "projects[1].role": "verified",
+    "projects[1].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "81-100",
+    "projects": "81-100",
+    "experience": "21-50",
+    "education": "51-80",
+    "certificates": "81-100",
+    "evidence_clarity": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": "V2-SCHOOL-2",
+  "interview": {
+    "id": "INT-CV-036",
+    "scenario": "strong",
+    "target_range": [
+      88,
+      98
+    ]
+  },
+  "notes": ""
+}

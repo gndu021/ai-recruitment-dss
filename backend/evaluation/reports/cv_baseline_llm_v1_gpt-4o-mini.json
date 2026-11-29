@@ -14,6 +14,7 @@
     "E": 0.9688
   },
   "field_status_accuracy": 0.7647,
+  "project_count_accuracy": null,
   "skill_evidence_recall": 1.0,
   "unsupported_skills": {
     "tp": 227,

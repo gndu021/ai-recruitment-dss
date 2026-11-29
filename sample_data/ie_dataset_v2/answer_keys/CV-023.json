@@ -1,0 +1,54 @@
+{
+  "candidate": "CV-023",
+  "name": "Tolga Özer",
+  "group": "C - Missing information",
+  "template": "T3",
+  "trap": "Generic automation project; internship company and tasks not specified",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-023.pdf",
+    "reference_txt": "cv_txt/CV-023.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 2,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Java",
+    "Veritabanları"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "not_verified"
+  },
+  "expected_projects": 1,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "not_verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "0-20",
+    "experience": "0-20",
+    "education": "51-80",
+    "certificates": "not_verified",
+    "evidence_clarity": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": {
+    "id": "INT-CV-023",
+    "scenario": "off_topic",
+    "target_range": [
+      20,
+      30
+    ]
+  },
+  "notes": ""
+}

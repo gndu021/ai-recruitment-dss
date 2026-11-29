@@ -1,0 +1,111 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 502,
+  "prompt_tokens": 1383,
+  "total_tokens": 1885,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "FastAPI",
+    "quote": "FastAPI"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Redis",
+    "quote": "Redis"
+   },
+   {
+    "name": "pytest",
+    "quote": "pytest"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "REST",
+    "quote": "REST"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Üretim Hata Kayıt API’si",
+    "block_quote": "Üretim Hata Kayıt API’si\nPython · FastAPI · PostgreSQL\nÜretim hattı için olay kayıt API’si geliştirdim; 12 uç nokta, rol bazlı filtreleme ve 31 otomatik test ekledim. 8.000 sentetik olayda sorgu darboğazını indeksle giderdim.",
+    "tech_stack": [
+     "Python",
+     "FastAPI",
+     "PostgreSQL"
+    ],
+    "role_quote": "Üretim hattı için olay kayıt API’si geliştirdim;",
+    "summary_quote": "12 uç nokta, rol bazlı filtreleme ve 31 otomatik test ekledim. 8.000 sentetik olayda sorgu darboğazını indeksle giderdim."
+   },
+   {
+    "title": "Stok Alarm Paneli",
+    "block_quote": "Stok Alarm Paneli\nRedis · SQL · Docker\nKritik stokları günlük hesaplayan servis yazdım; gecikme ve hataları kayıt altına aldım.",
+    "tech_stack": [
+     "Redis",
+     "SQL",
+     "Docker"
+    ],
+    "role_quote": "Kritik stokları günlük hesaplayan servis yazdım;",
+    "summary_quote": "gecikme ve hataları kayıt altına aldım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Bilgisayar Mühendisliği",
+    "field": null,
+    "quote": "Bilgisayar Mühendisliği"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Backend Stajyeri — ÜretimSoft",
+    "block_quote": "Backend Stajyeri — ÜretimSoft\n06.2024 – 09.2024\nVeritabanı raporları ve API hata senaryolarına katkıda bulundum.",
+    "summary_quote": "Veritabanı raporları ve API hata senaryolarına katkıda bulundum."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "SQL Uygulamaları",
+    "quote": "• SQL Uygulamaları — bitirme projesi (2024)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "candidate": "CV-013",
+  "name": "Onur Güngör",
+  "group": "B - Keyword stuffer",
+  "template": "T1",
+  "trap": "20 technologies; one project where the candidate only 'participated' ('katıldım')",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-013.pdf",
+    "reference_txt": "cv_txt/CV-013.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 20,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "C",
+    "C++",
+    "C#",
+    "Java",
+    "Python",
+    "R",
+    "Ruby",
+    "Go",
+    "Node.js",
+    ".NET",
+    "Spring",
+    "Laravel",
+    "Django",
+    "SQL Server",
+    "Oracle",
+    "MariaDB",
+    "Redis",
+    "RabbitMQ",
+    "Hadoop",
+    "Kubernetes"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 1,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "not_verified",
+    "projects[0].summary": "not_verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "0-20",
+    "experience": "0-20",
+    "education": "51-80",
+    "certificates": "21-50",
+    "evidence_clarity": "0-20"
+  },
+  "expected_flags": [
+    "unsupported_skills",
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

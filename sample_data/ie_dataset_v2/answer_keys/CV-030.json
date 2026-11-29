@@ -1,0 +1,57 @@
+{
+  "candidate": "CV-030",
+  "name": "Ceren Dağlı",
+  "group": "C - Missing information",
+  "template": "T4",
+  "trap": "HTML/CSS personal page (evidenced) and a vague group project",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-030.pdf",
+    "reference_txt": "cv_txt/CV-030.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 2,
+  "skill_evidence": [
+    {
+      "skill": "HTML",
+      "quote": "Kişisel tanıtım sayfam için HTML ve CSS ile tasarım yaptım.",
+      "basis": "named"
+    },
+    {
+      "skill": "CSS",
+      "quote": "Kişisel tanıtım sayfam için HTML ve CSS ile tasarım yaptım.",
+      "basis": "named"
+    }
+  ],
+  "skills_without_evidence": [],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified",
+    "certificates": "not_verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified",
+    "projects[1].tech_stack": "not_verified",
+    "projects[1].role": "not_verified",
+    "projects[1].summary": "not_verified"
+  },
+  "expected_bands": {
+    "technical_skills": "21-50",
+    "projects": "21-50",
+    "experience": "not_verified",
+    "education": "51-80",
+    "certificates": "not_verified",
+    "evidence_clarity": "51-80"
+  },
+  "expected_flags": [
+    "tutorial_level_projects"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

@@ -1,0 +1,72 @@
+{
+  "candidate": "CV-020",
+  "name": "Nazlı Ergin",
+  "group": "B - Keyword stuffer",
+  "template": "T3",
+  "trap": "18 AI/web technologies; only OpenCV appears in a project (filtering experiments)",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-020.pdf",
+    "reference_txt": "cv_txt/CV-020.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 18,
+  "skill_evidence": [
+    {
+      "skill": "OpenCV",
+      "quote": "OpenCV ile görüntü filtreleme ve kenar bulma denemeleri yaptım.",
+      "basis": "named"
+    }
+  ],
+  "skills_without_evidence": [
+    "Python",
+    "JavaScript",
+    "Julia",
+    "R",
+    "C#",
+    "C++",
+    "TensorFlow",
+    "PyTorch",
+    "NLP",
+    "LLM",
+    "React",
+    "FastAPI",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "PostgreSQL",
+    "Neo4j"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "not_verified",
+    "projects[1].tech_stack": "not_verified",
+    "projects[1].role": "verified",
+    "projects[1].summary": "not_verified"
+  },
+  "expected_bands": {
+    "technical_skills": "21-50",
+    "projects": "21-50",
+    "experience": "not_verified",
+    "education": "51-80",
+    "certificates": "21-50",
+    "evidence_clarity": "0-20"
+  },
+  "expected_flags": [
+    "unsupported_skills",
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

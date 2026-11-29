@@ -11,7 +11,7 @@ it returns is grounded in code before use:
    reported in `meta["rejected"]`; tech names, titles and roles must lie inside their entry.
    Values the model might phrase differently for equivalent CVs are canonicalised in code
    (experience title = first line of the entry; a stated personal contribution also counts as
-   a description), so paired CVs that differ only in excluded attributes get identical output.
+   a description; a field of study returned as `degree` is moved to `field`), so paired CVs that differ only in excluded attributes get identical output.
 3. Skill evidence, unsupported skills, keyword stuffing and not_verified gaps are derived by
    parser.finalize_profile(), exactly as for the rule-based extractor. Structural warnings
    (prompt injection, excluded personal data, non-standard headers) come from the rule-based
@@ -175,6 +175,11 @@ def _status(ok) -> str:
     return "verified" if ok else "not_verified"
 
 
+DEGREE_NAME_RE = re.compile(
+    r"\b(?:B\.?\s?(?:Sc|Eng|A|S)|M\.?\s?(?:Sc|Eng|A|S)|Ph\.?\s?D|Bachelor|Master|Associate|Doctor|"
+    r"lisans|ön\s?lisans|yüksek\s?lisans|doktora|mba)\b\.?", re.I)
+
+
 def _first_line(block: str) -> str:
     """Canonical entry title: first line, cut before an inline ' - ' description."""
     return block.strip().splitlines()[0].split(TITLE_SEP)[0].strip()
@@ -257,6 +262,10 @@ def ground(llm: LlmProfile, text: str, masked: str | None = None) -> tuple[dict,
             field = None
         if degree and EXCLUDED_EDU_RE.search(degree):
             degree = None
+        if degree and not DEGREE_NAME_RE.search(degree):
+            # The model sometimes puts the field of study into `degree`; keep the output canonical
+            # so CVs that differ only in excluded attributes give identical results.
+            field, degree = field or degree, None
         if re.search(r"\b(?:gpa|gno)\b", text[span[0]:span[1]], re.I):
             # Never store a GPA as evidence: narrow the snippet to the field of study.
             narrow = locate(field, text, span) if field else None

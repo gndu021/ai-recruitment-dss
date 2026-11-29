@@ -1,0 +1,50 @@
+{
+  "candidate": "CV-024",
+  "name": "Eylül Toprak",
+  "group": "C - Missing information",
+  "template": "T1",
+  "trap": "Both projects are team-only ('geliştirdik', 'tasarladık'); generic skills; MIS department",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-024.pdf",
+    "reference_txt": "cv_txt/CV-024.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 2,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Web geliştirme",
+    "Veri tabanı"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified",
+    "certificates": "not_verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "not_verified",
+    "projects[0].summary": "not_verified",
+    "projects[1].tech_stack": "not_verified",
+    "projects[1].role": "not_verified",
+    "projects[1].summary": "not_verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "0-20",
+    "experience": "not_verified",
+    "education": "21-50",
+    "certificates": "not_verified",
+    "evidence_clarity": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification"
+  ],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

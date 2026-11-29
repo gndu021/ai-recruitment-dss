@@ -1,0 +1,91 @@
+{
+  "candidate": "CV-001",
+  "name": "Deniz Acar",
+  "group": "A - Strong candidate",
+  "template": "T2-sidebar",
+  "trap": "Concrete projects with numbers, tests and a stated personal role",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-001.pdf",
+    "reference_txt": "cv_txt/CV-001.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 10,
+  "skill_evidence": [
+    {
+      "skill": "Java",
+      "quote": "Java · Spring Boot · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "Spring Boot",
+      "quote": "Java · Spring Boot · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "Java · Spring Boot · PostgreSQL",
+      "basis": "named"
+    },
+    {
+      "skill": "SQL",
+      "quote": "Java · SQL · Docker",
+      "basis": "named"
+    },
+    {
+      "skill": "REST API",
+      "quote": "18 REST uç noktası",
+      "basis": "semantic"
+    },
+    {
+      "skill": "JUnit",
+      "quote": "Ödünç alma/iade akışını tasarladım; 18 REST uç noktası, rol bazlı yetki ve 32 JUnit",
+      "basis": "named"
+    },
+    {
+      "skill": "Docker",
+      "quote": "Java · SQL · Docker",
+      "basis": "named"
+    }
+  ],
+  "skills_without_evidence": [
+    "Python",
+    "Redis",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified",
+    "projects[1].tech_stack": "verified",
+    "projects[1].role": "verified",
+    "projects[1].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "81-100",
+    "projects": "81-100",
+    "experience": "51-80",
+    "education": "51-80",
+    "certificates": "81-100",
+    "evidence_clarity": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": {
+    "id": "INT-CV-001",
+    "scenario": "strong",
+    "target_range": [
+      89,
+      99
+    ]
+  },
+  "notes": ""
+}

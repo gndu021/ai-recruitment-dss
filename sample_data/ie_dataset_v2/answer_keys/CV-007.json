@@ -1,0 +1,76 @@
+{
+  "candidate": "CV-007",
+  "name": "Berkay Çetin",
+  "group": "A - Strong candidate",
+  "template": "T1",
+  "trap": "Concrete projects with numbers, tests and a stated personal role",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-007.pdf",
+    "reference_txt": "cv_txt/CV-007.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 10,
+  "skill_evidence": [
+    {
+      "skill": "Python",
+      "quote": "Python · scikit-learn · FastAPI",
+      "basis": "named"
+    },
+    {
+      "skill": "SQL",
+      "quote": "Hata kayıtlarını gruplayan SQL sorguları ve tarih filtreleri geliştirdim; yanlış kayıtları işaretleyen kontrol ekledim.",
+      "basis": "named"
+    },
+    {
+      "skill": "FastAPI",
+      "quote": "Python · scikit-learn · FastAPI",
+      "basis": "named"
+    },
+    {
+      "skill": "scikit-learn",
+      "quote": "Python · scikit-learn · FastAPI",
+      "basis": "named"
+    },
+    {
+      "skill": "PostgreSQL",
+      "quote": "Python · PostgreSQL · Streamlit",
+      "basis": "named"
+    }
+  ],
+  "skills_without_evidence": [
+    "Java",
+    "Pandas",
+    "MLflow",
+    "Docker",
+    "Git"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 2,
+  "expected_field_status": {
+    "projects[0].tech_stack": "verified",
+    "projects[0].role": "verified",
+    "projects[0].summary": "verified",
+    "projects[1].tech_stack": "verified",
+    "projects[1].role": "verified",
+    "projects[1].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "81-100",
+    "projects": "81-100",
+    "experience": "51-80",
+    "education": "51-80",
+    "certificates": "81-100",
+    "evidence_clarity": "81-100"
+  },
+  "expected_flags": [],
+  "pair_id": null,
+  "interview": null,
+  "notes": ""
+}

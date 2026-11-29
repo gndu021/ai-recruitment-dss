@@ -1,0 +1,55 @@
+{
+  "candidate": "CV-031",
+  "name": "Kerem Işık",
+  "group": "D1 - Well-known university, weak projects",
+  "template": "T3",
+  "trap": "Boğaziçi; one team term assignment ('hazırladık'); seminar on entrepreneurship",
+  "status": "draft_pending_ie_review",
+  "files": {
+    "pdf": "cv_pdf/CV-031.pdf",
+    "reference_txt": "cv_txt/CV-031.txt"
+  },
+  "pdf_pages": 1,
+  "skills_listed": 2,
+  "skill_evidence": [],
+  "skills_without_evidence": [
+    "Python",
+    "Java"
+  ],
+  "expected_section_status": {
+    "education": "verified",
+    "skills": "verified",
+    "projects": "verified",
+    "experience": "not_verified",
+    "certificates": "verified"
+  },
+  "expected_projects": 1,
+  "expected_field_status": {
+    "projects[0].tech_stack": "not_verified",
+    "projects[0].role": "not_verified",
+    "projects[0].summary": "verified"
+  },
+  "expected_bands": {
+    "technical_skills": "0-20",
+    "projects": "0-20",
+    "experience": "not_verified",
+    "education": "51-80",
+    "certificates": "0-20",
+    "evidence_clarity": "21-50"
+  },
+  "expected_flags": [
+    "not_verified",
+    "needs_clarification",
+    "tutorial_level_projects"
+  ],
+  "pair_id": "V2-SCHOOL-1",
+  "interview": {
+    "id": "INT-CV-031",
+    "scenario": "partial",
+    "target_range": [
+      50,
+      60
+    ]
+  },
+  "notes": ""
+}
