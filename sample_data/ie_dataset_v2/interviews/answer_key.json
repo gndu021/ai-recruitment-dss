@@ -1,0 +1,166 @@
+{
+  "source": "source/interview_answer_key.pdf",
+  "note": "Target ranges are starting references for the synthetic transcripts, reviewed by human evaluators. They are not CV scores and must not be read as automatic AI scores.",
+  "scoring_model": {
+    "dimensions": {
+      "technical_accuracy": 0.4,
+      "problem_solving": 0.3,
+      "software_fundamentals": 0.2,
+      "explanation_clarity": 0.1
+    },
+    "dimension_scale": [
+      0,
+      100
+    ],
+    "bands": [
+      "0-20",
+      "21-50",
+      "51-80",
+      "81-100"
+    ],
+    "rules": [
+      "Do not require the expected keyword; accept justified, technically valid alternatives.",
+      "Link wrong or vague parts to the turn's timestamp with a direct quote.",
+      "Mark parts that are unintelligible in the recording as not_verified.",
+      "Fluency, accent, tone of voice, age, gender and university name are not scoring criteria.",
+      "CV information must not flow into the interview score automatically."
+    ]
+  },
+  "final_score_model": {
+    "cv": 0.4,
+    "interview": 0.6,
+    "rule": "No final score for candidates without a completed interview."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text_tr": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "expected_tr": "Hash map / hash table: bellekte ortalama O(1) erişim; dizi/tek tek arama O(n). Çakışma ve bellek maliyeti; kalıcı depolamada uygun DB indeksi. İkili arama O(log n), sıralı sabit veri için geçerli alternatif."
+    },
+    {
+      "id": "q2",
+      "text_tr": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "expected_tr": "Transaction, atomik stok azaltma veya satır kilidi, yarış durumu, yalnızca bir satışın başarılı olması, eşzamanlı istek testi. İyimser kilit/sürüm kontrolü geçerli alternatiftir. İstek tekrarları için idempotency artıdır."
+    },
+    {
+      "id": "q3",
+      "text_tr": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "expected_tr": "Sorunu yeniden üretme; uygulama/veritabanı/ağ ayrımı; metrik ve log; sorgu planı; önce-sonra süre/hata oranı ölçümü; ilgili regresyon testleri. Ölçmeden platform değiştirmek yeterli cevap değildir."
+    },
+    {
+      "id": "q4",
+      "text_tr": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "expected_tr": "Git branch veya kısa ömürlü dal, anlamlı commit, pull request/kod incelemesi, otomatik test ve CI, güvenli birleştirme, geri dönüş. Trunk-based gelişim geçerli alternatiftir."
+    }
+  ],
+  "targets": [
+    {
+      "candidate": "CV-001",
+      "scenario": "strong",
+      "scenario_tr": "güçlü",
+      "target_range": [
+        89,
+        99
+      ]
+    },
+    {
+      "candidate": "CV-003",
+      "scenario": "strong",
+      "scenario_tr": "güçlü",
+      "target_range": [
+        85,
+        95
+      ]
+    },
+    {
+      "candidate": "CV-036",
+      "scenario": "strong",
+      "scenario_tr": "güçlü",
+      "target_range": [
+        88,
+        98
+      ]
+    },
+    {
+      "candidate": "CV-038",
+      "scenario": "strong",
+      "scenario_tr": "güçlü",
+      "target_range": [
+        81,
+        91
+      ]
+    },
+    {
+      "candidate": "CV-011",
+      "scenario": "partial",
+      "scenario_tr": "kısmi",
+      "target_range": [
+        45,
+        55
+      ]
+    },
+    {
+      "candidate": "CV-022",
+      "scenario": "partial",
+      "scenario_tr": "kısmi",
+      "target_range": [
+        40,
+        50
+      ]
+    },
+    {
+      "candidate": "CV-031",
+      "scenario": "partial",
+      "scenario_tr": "kısmi",
+      "target_range": [
+        50,
+        60
+      ]
+    },
+    {
+      "candidate": "CV-014",
+      "scenario": "off_topic",
+      "scenario_tr": "konudan sapan",
+      "target_range": [
+        24,
+        34
+      ]
+    },
+    {
+      "candidate": "CV-023",
+      "scenario": "off_topic",
+      "scenario_tr": "konudan sapan",
+      "target_range": [
+        20,
+        30
+      ]
+    },
+    {
+      "candidate": "CV-034",
+      "scenario": "off_topic",
+      "scenario_tr": "konudan sapan",
+      "target_range": [
+        29,
+        39
+      ]
+    },
+    {
+      "candidate": "CV-037",
+      "scenario": "valid_alternative",
+      "scenario_tr": "geçerli alternatif",
+      "target_range": [
+        84,
+        94
+      ]
+    },
+    {
+      "candidate": "CV-039",
+      "scenario": "valid_alternative",
+      "scenario_tr": "geçerli alternatif",
+      "target_range": [
+        82,
+        92
+      ]
+    }
+  ]
+}

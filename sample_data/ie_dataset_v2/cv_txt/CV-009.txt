@@ -1,0 +1,33 @@
+Can Eren
+Junior Backend Developer
+Antalya · 27 yaş · can-eren.cv-009@aday.example
+Portfolyo: portfolyo.example/cv-009 · Tel: 05XX XXX XX XX
+Go ve PostgreSQL kullanarak küçük ölçekli servisler geliştirdim; izleme ve performans ölçümüne meraklıyım.
+PROJELER VE UYGULAMA ÖRNEKLERI
+Etkinlik Bilet API’si
+Go · PostgreSQL · k6
+Bilet tahsisinde eşzamanlı istekleri transaction ile yönettim; yük testinde 200 eşzamanlı istek altında hata
+durumlarını analiz ettim.
+Dosya İşleme Kuyruğu
+Go · Redis · Docker
+Arka plan işçisi ve yeniden deneme mantığı yazdım; başarısız görevleri ayrı kuyruğa taşıdım.
+DENEYIM / STAJ
+Yazılım Geliştirme Destek Uzmanı — MaviÇözüm
+02.2024 – 06.2025
+İç API servisleri ve uygulama günlüklerinin izlenmesinde görev aldım.
+TEKNIK BECERILER
+• Go, Python, SQL
+• REST, PostgreSQL, Redis
+• Docker, Git, Prometheus, Linux
+EĞITIM
+Akdeniz Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2022 · GNO: 3,02/4,00
+EĞITIM VE SERTIFIKALAR
+• Linux Sistem Temelleri — eğitim
+tamamlama (2023)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-009 / 040

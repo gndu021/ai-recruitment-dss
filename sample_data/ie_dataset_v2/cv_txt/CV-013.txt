@@ -1,0 +1,27 @@
+Onur Güngör
+Junior Backend Developer
+Adana · 26 yaş · e-posta: onur-gungor.cv-013@aday.example
+Portfolyo: portfolyo.example/cv-013 · Tel: 05XX XXX XX XX
+PROFIL
+Backend, mobil, veri bilimi ve bulut alanlarının hepsinde kendimi geliştirdim.
+EĞITIM
+Çukurova Üniversitesi
+Yazılım Mühendisliği · Mezuniyet: 2023 · GNO: 2,74/4,00
+TEKNIK BECERILER
+• C, C++, C#, Java, Python, R, Ruby, Go
+• Node.js, .NET, Spring, Laravel, Django
+• SQL Server, Oracle, MariaDB, Redis, RabbitMQ, Hadoop, Kubernetes
+SEÇILI PROJELER
+Personel Takip
+Personel kayıtlarının tutulduğu bir yazılım çalışmasına katıldım.
+DENEYIM / STAJ
+Bilgi İşlem Stajyeri — AltınAdım
+07.2022 – 08.2022
+Ofis uygulamalarının kurulumunda destek verdim.
+EĞITIM VE SERTIFIKALAR
+• Backend Geliştirici Yol Haritası — katılım (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-013 / 040

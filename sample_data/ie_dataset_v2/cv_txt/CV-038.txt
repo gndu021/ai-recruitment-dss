@@ -1,0 +1,33 @@
+Gizem Taşkın
+Junior Mobile Developer
+Karabük · 23 yaş · gizem-taskin.cv-038@aday.example
+Portfolyo: portfolyo.example/cv-038 · Tel: 05XX XXX XX XX
+Mobil projelerde gerçek kullanıcı sorunlarına odaklanan işlevler tasarladım ve senaryolarla test ettim.
+PROJELER VE UYGULAMA ÖRNEKLERI
+Servis Bakım Takip
+Kotlin · Room · Compose
+Araç bakım hatırlatmaları, çoklu araç kaydı ve çevrimdışı veri saklamayı geliştirdim; 9 kritik akış için test planı
+hazırladım.
+Yerel Etkinlik Haritası
+Kotlin · REST
+Harita filtrelerini ve ağ hatası durumlarını tasarladım; sahada 12 kullanıcıdan geri bildirim topladım.
+DENEYIM / STAJ
+Mobil Stajyeri — CepYazılım
+07.2024 – 08.2024
+Mobil ekran performansı ve hata izleme görevlerinde çalıştım.
+TEKNIK BECERILER
+• Kotlin, Java, SQL
+• Android, Jetpack Compose, Room
+• Retrofit, Git, Firebase
+EĞITIM
+Karabük Üniversitesi
+Yazılım Mühendisliği · Mezuniyet: 2025
+· GNO: 3,29/4,00
+EĞITIM VE SERTIFIKALAR
+• Android Uygulama Atölyesi —
+bitirme belgesi (2025)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-038 / 040

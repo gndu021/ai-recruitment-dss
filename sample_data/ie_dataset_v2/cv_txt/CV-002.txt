@@ -1,0 +1,32 @@
+Elif Karaca
+JUNIOR FULL-STACK DEVELOPER
+Ankara · 23 yaş | elif-karaca.cv-002@aday.example | 05XX XXX XX XX
+React arayüzleri ve Node.js servisleri geliştirdim; kullanıcı geri bildirimine göre ürün iyileştirmeyi seviyorum.
+ÜZERINDE ÇALIŞTIĞIM PROJELER
+Gönüllü Eşleştirme Platformu
+React · Node.js · PostgreSQL
+İlan oluşturma, başvuru ve moderasyon akışını uçtan uca geliştirdim; 14 bileşen için test yazdım, 35 kullanıcılı
+pilotta bildirim sorunlarını düzelttim.
+Kişisel Finans Panosu
+TypeScript · Express · Chart.js
+CSV aktarma ve aylık kategori grafiklerini hazırladım; kullanıcı hatalarını istemci ve sunucu tarafında
+doğruladım.
+DENEYIM / STAJ
+Yazılım Geliştirme Stajyeri — NovaKare Teknoloji
+06.2024 – 08.2024
+Bir müşteri panelinde form doğrulama ve API entegrasyonu görevlerini tamamladım.
+TEKNIK BECERILER
+• TypeScript, JavaScript, Python
+• React, Node.js, Express
+• MongoDB, PostgreSQL, Jest, Git
+EĞITIM VE SERTIFIKALAR
+• Modern JavaScript Uygulamaları — proje tabanlı eğitim
+(2024)
+EĞITIM
+Hacettepe Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet: 2025 · GNO: 3,26/4,00
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-002 / 040

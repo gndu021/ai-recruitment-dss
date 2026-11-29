@@ -1,0 +1,107 @@
+{
+  "interview_id": "INT-CV-022",
+  "candidate": "CV-022",
+  "language": "tr",
+  "audio": "audio/CV-022.mp3",
+  "duration_sec": 144.728,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 12.5,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Büşra, görüşmeye hoş geldin. CV’ndeki okul yönetim paneli arayüzü çalışmasını gördüm. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 13.1,
+      "end_sec": 17.348,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 18.248,
+      "end_sec": 28.616,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 29.216,
+      "end_sec": 45.008,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "JavaScript nesnesiyle ürün kodunu eşleştirmeyi denerim. Listeyi baştan aramak yerine kodu doğrudan alan olarak kullanabiliriz. Bunun her koşulda ne kadar hızlı olduğunu bilmiyorum; karmaşıklık kavramlarını tekrar etmem gerekiyor."
+    },
+    {
+      "start_sec": 45.908,
+      "end_sec": 55.868,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 56.468,
+      "end_sec": 70.532,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "İki kullanıcıya da ekranda son ürün görünebilir. Satın al butonunu kapatmak tek başına yeterli olmaz, sunucunun durumu kontrol etmesi gerekiyor. Veritabanı transaction ayrıntısını açıklayamıyorum."
+    },
+    {
+      "start_sec": 71.432,
+      "end_sec": 75.008,
+      "speaker": "interviewer",
+      "question_id": "q2_followup",
+      "text": "Tam olarak hangi noktada emin değilsin?"
+    },
+    {
+      "start_sec": 75.608,
+      "end_sec": 83.216,
+      "speaker": "candidate",
+      "question_id": "q2_followup",
+      "text": "Eşzamanlı işlemlerin veritabanı seviyesinde nasıl güvenli tutulacağını uygulamalı göstermem gerekir."
+    },
+    {
+      "start_sec": 84.116,
+      "end_sec": 93.908,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 94.508,
+      "end_sec": 111.572,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Önce tarayıcının ağ sekmesinde isteğin ne kadar sürdüğüne bakarım. Sorun arayüzdeyse tekrar eden çağrıyı düzeltirim. Sunucu yavaşsa backend ekibine süreleri iletirim. Çözümü birkaç tarayıcıda test ederim ama yük testi yapmadım."
+    },
+    {
+      "start_sec": 112.472,
+      "end_sec": 119.288,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 119.888,
+      "end_sec": 133.088,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Kendi çalışmalarımda commit kullanıyorum. Ekipte dal açıp pull request gönderebilirim ama otomatik test yazma deneyimim sınırlı. Kod incelemesinde gelen yorumları takip edebilirim."
+    },
+    {
+      "start_sec": 133.988,
+      "end_sec": 140.06,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 140.66,
+      "end_sec": 143.828,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+YETKİNLİK PROFİLİ
+TEKNIK BECERILER
+• TypeScript, JavaScript, SQL
+• Angular, RxJS, REST API
+• Cypress, Jest, Git, PostgreSQL
+EĞITIM
+Ondokuz Mayıs Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2025 · GNO: 3,44/4,00
+EĞITIM VE SERTIFIKALAR
+• Yazılım Testine Giriş — uygulamalı
+eğitim (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+Ece Koç
+Junior Frontend / QA Developer
+Samsun · 24 yaş · e-posta: ece-koc.cv-008@aday.example
+Portfolyo: portfolyo.example/cv-008 · Tel: 05XX XXX XX XX
+HAKKIMDA
+Ön yüz uygulamalarında kullanıcı senaryoları ile test otomasyonunu birlikte
+yürütüyorum.
+SEÇILI PROJELER
+Hasta Randevu Arayüzü
+Angular · TypeScript · Cypress
+Randevu arama ve iptal akışlarını hazırladım; 18 e2e test senaryosu yazdım, hata
+mesajlarını standartlaştırdım.
+Harcama Paylaşım Uygulaması
+TypeScript · REST · Jest
+Para birimi ve küsurat yönetimini test ederek hesaplama hatalarını giderdim; API
+hata durumları için ekran tasarladım.
+DENEYIM / STAJ
+Test ve Ön Yüz Stajyeri — İzlek Yazılım
+06.2024 – 08.2024
+Hata kayıtlarını yeniden üretip kabul testleri ve küçük bileşen düzeltmeleri yaptım.
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-008 / 040

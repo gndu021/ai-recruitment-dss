@@ -1,0 +1,32 @@
+Batuhan Sarı
+Junior Full-stack Developer
+Kastamonu · 25 yaş · e-posta: batuhan-sari.cv-037@aday.example
+Portfolyo: portfolyo.example/cv-037 · Tel: 05XX XXX XX XX
+PROFIL
+Küçük işletmeler için uçtan uca web çözümleri ürettim; API, arayüz ve test süreçlerinde aktif rol aldım.
+EĞITIM
+Kastamonu Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet: 2024 · GNO: 3,03/4,00
+TEKNIK BECERILER
+• TypeScript, JavaScript, SQL
+• React, Node.js, Express
+• PostgreSQL, Playwright, Docker
+SEÇILI PROJELER
+Atölye Sipariş Yönetimi
+React · Express · PostgreSQL
+Sipariş oluşturma, durum akışı ve stok eşleştirme modüllerini tek başıma geliştirdim; 22 e2e senaryosu yazdım ve 15
+kullanıcıyla pilot test yaptım.
+Teklif Hesaplama Aracı
+TypeScript · Jest
+Fiyat hesaplama kurallarını test ederek yanlış indirim kombinasyonlarını engelledim.
+DENEYIM / STAJ
+Web Geliştirme Stajyeri — KuzeyKod
+07.2023 – 09.2023
+Müşteri panelindeki form ve rapor ekranları üzerinde çalıştım.
+EĞITIM VE SERTIFIKALAR
+• Web API Tasarımı — uygulamalı eğitim (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-037 / 040

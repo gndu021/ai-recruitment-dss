@@ -1,0 +1,69 @@
+{
+  "interview_id": "INT-CV-036",
+  "candidate": "CV-036",
+  "name": "İlayda Bozkurt",
+  "field": "Backend ve üretim verisi",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba İlayda, görüşmeye hoş geldin. CV’ndeki üretim hata kayıt API’si ve sorgu darboğazını indeksle çözme örneğini gördüm. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Kayıtlar bellekteyse ürün kodunu anahtar yaptığım bir hash map seçerim. Ortalama sorgu O bir. Ancak belleğe sığmayan veya merkezi tutulan veri için PostgreSQL’de benzersiz indeks daha gerçekçidir. Tekrarlanan ürün kodlarını veri modelinde engellerim. Yöntem seçimi arama sıklığına, kayıtların nerede tutulduğuna ve güncellenme biçimine bağlıdır.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Stok kontrolünü uygulama kodunda önce okuyup sonra güncellemek yarış durumuna yol açar. Bunun yerine SQL içinde stok sıfırdan büyük koşuluyla atomik azaltma uygularım ve etkilenen satır sayısına bakarım. Sipariş kaydını aynı transaction içine alırım. Ayrıca eşzamanlı isteklerle test edip stokun negatif olmadığını doğrularım.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Bir önceki sürümle karşılaştırırım: uygulama logları, yavaş sorgular, bağlantı havuzu ve ağ gecikmeleri. Veri tabanındaki EXPLAIN çıktısıyla indeks kullanılıp kullanılmadığını görürüm. Tek bir sorguyu hızlandırmak tüm endpointi iyileştirmeyebilir. Bu yüzden uçtan uca süreyi ve hata oranını yeniden ölçerim.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Önce test edilebilir küçük işler çıkarırım. Özellik dalındaki kodu pull request ile açar, özellikle veri tabanı göçü ve hata durumları için inceleme isterim. Birim testlerinin yanında entegrasyon testi çalıştırırım. CI başarısızsa birleştirmem; canlıdaki sorun için geri dönüş yolu belgelendiririm.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

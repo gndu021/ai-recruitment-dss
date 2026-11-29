@@ -1,0 +1,32 @@
+Berkay Çetin
+Junior Data / Backend Developer
+Konya · 25 yaş · e-posta: berkay-cetin.cv-007@aday.example
+Portfolyo: portfolyo.example/cv-007 · Tel: 05XX XXX XX XX
+PROFIL
+Python servisleri ile veri analizi süreçlerini birleştiren uygulamalar geliştiriyorum.
+EĞITIM
+Selçuk Üniversitesi
+Yazılım Mühendisliği · Mezuniyet: 2024 · GNO: 3,37/4,00
+TEKNIK BECERILER
+• Python, SQL, Java
+• FastAPI, scikit-learn, Pandas
+• PostgreSQL, MLflow, Docker, Git
+SEÇILI PROJELER
+Destek Talebi Sınıflandırma
+Python · scikit-learn · FastAPI
+2.400 sentetik destek talebini etiketleyip eğitim/test ayrımı kurdum; TF-IDF ve lojistik regresyonla macro-F1 0,81 elde
+ettim, metrikleri raporladım.
+Log İnceleme Panosu
+Python · PostgreSQL · Streamlit
+Hata kayıtlarını gruplayan SQL sorguları ve tarih filtreleri geliştirdim; yanlış kayıtları işaretleyen kontrol ekledim.
+DENEYIM / STAJ
+Veri Analizi Stajyeri — BilgiRota
+07.2023 – 09.2023
+Haftalık rapor tablolarını hazırladım, veri temizleme kodunu dokümante ettim.
+EĞITIM VE SERTIFIKALAR
+• Makine Öğrenmesine Giriş — proje bitirme belgesi (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-007 / 040

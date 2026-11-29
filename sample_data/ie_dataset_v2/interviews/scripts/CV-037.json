@@ -1,0 +1,69 @@
+{
+  "interview_id": "INT-CV-037",
+  "candidate": "CV-037",
+  "name": "Batuhan Sarı",
+  "field": "Full-stack",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba Batuhan, görüşmeye hoş geldin. CV’ndeki sipariş yönetimi projen ve uçtan uca testler üzerine konuşacağız. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ürün listesi çok az değişiyor ve bellekte küçük tutuluyorsa kodlara göre sıralı dizi kullanıp ikili arama yaparım; maliyeti O log n olur. Hash map ortalama O bir ile daha hızlı olabilir, ama ek bellek maliyeti ve güncelleme sıklığına göre seçim değişir. Sipariş yönetimi gibi yazma içeren bir sistemde genellikle veritabanında ürün kodu indeksi kullanmayı tercih ederim.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben satır kilitlemek yerine iyimser kilitlemeyi de düşünebilirim. Stok ve sürüm numarasını birlikte kontrol eden atomik update çalıştırırım; sürüm değişmişse ikinci isteği yeniden dener ya da stok tükendi cevabı veririm. Sipariş kaydını transaction içinde tamamlarım. Bu yaklaşımı aynı anda gönderilen isteklerle test ederim.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Önce tarayıcı ve sunucu istek sürelerini ayırırım. Dağıtık izleme yoksa en azından istek kimliğiyle log tutarım. SQL sorgusu çok kez çalışıyor mu diye bakarım. Çözümden sonra pilot projede kullandığım gibi aynı senaryoları tekrarlayıp hataları ve tepki süresini ölçerim.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Küçük bir ekipte trunk-based geliştirme yapabiliriz: çok kısa ömürlü dallar, ufak pull requestler ve zorunlu otomatik testler. Özellik bitmediyse feature flag ile kapalı tutarım. Böylece büyük ve uzun yaşayan dalların birleştirme riskini azaltırım.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

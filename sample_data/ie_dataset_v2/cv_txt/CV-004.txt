@@ -1,0 +1,38 @@
+YETKİNLİK PROFİLİ
+TEKNIK BECERILER
+• Kotlin, Java, SQL
+• Android SDK, Jetpack Compose
+• Room, Retrofit, Git, Firebase
+EĞITIM
+Bursa Uludağ Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2025 · GNO: 3,19/4,00
+EĞITIM VE SERTIFIKALAR
+• Android Geliştirme Atölyesi —
+katılım ve bitirme projesi (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+Zeynep Demir
+Junior Mobile Developer
+Bursa · 24 yaş · e-posta: zeynep-demir.cv-004@aday.example
+Portfolyo: portfolyo.example/cv-004 · Tel: 05XX XXX XX XX
+HAKKIMDA
+Android uygulamalarında çevrimdışı kullanım ve sade arayüzler tasarlamaya
+odaklanıyorum.
+SEÇILI PROJELER
+İlaç Hatırlatma Uygulaması
+Kotlin · Room · Compose
+Bildirim zamanlama, yerel veri saklama ve erişilebilir arayüzü geliştirdim; 6 farklı
+Android cihazda akış testleri gerçekleştirdim.
+Kampüs Servis Takibi
+Kotlin · Retrofit · Maps SDK
+Harita üzerinde güzergâh ve tahmini varış ekranı hazırladım; bağlantı
+kesildiğinde son kayıtlı veriyi gösteren önbellek ekledim.
+DENEYIM / STAJ
+Mobil Uygulama Stajyeri — Orbis Mobil
+08.2024 – 09.2024
+Android hata kayıtlarını analiz ettim; ekran durum yönetimi ve küçük UI
+iyileştirmeleri yaptım.
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-004 / 040

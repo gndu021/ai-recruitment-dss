@@ -1,0 +1,93 @@
+{
+  "interview_id": "INT-CV-001",
+  "candidate": "CV-001",
+  "language": "tr",
+  "audio": "audio/CV-001.mp3",
+  "duration_sec": 170.3,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 13.028,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Deniz, görüşmeye hoş geldin. CV’ndeki kütüphane API’si ve veritabanı iyileştirmesini gördüm. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 13.628,
+      "end_sec": 17.876,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 18.776,
+      "end_sec": 29.144,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 29.744,
+      "end_sec": 55.664,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Ürün kodu benzersizse bellekte bir hash map kullanırım. Ortalama erişim maliyeti sabit zamandır, yani O bir. Listeyi baştan aramak ise kayıt sayısı arttıkça doğrusal gider. Çakışmalar ve bellek kullanımı gibi istisnalar var. Kayıtlar PostgreSQL’deyse ayrıca ürün koduna uygun bir indeks kullanırım; uygulamadaki hash map ile veritabanı indeksini aynı şey sanmam."
+    },
+    {
+      "start_sec": 56.564,
+      "end_sec": 66.524,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 67.124,
+      "end_sec": 91.82,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Önce işlemi tek bir veritabanı transaction içinde yönetirim. Stok satırını kilitleyerek ya da stok pozitifse azaltan koşullu bir güncelleme yaparak yalnızca bir isteğin başarılı olmasını sağlarım. Başarısız olana stok tükendi cevabı dönerim. Ödeme tekrarları için istek kimliğiyle idempotency kontrolü eklerim. Paralel isteklerle entegrasyon testi yaparım."
+    },
+    {
+      "start_sec": 92.72,
+      "end_sec": 102.512,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 103.112,
+      "end_sec": 128.576,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "İlk önce sorunu aynı istekle tekrar üretirim, gecikme metriğini ve logları incelerim. Yavaşlığın veritabanında mı, dış serviste mi yoksa uygulama kodunda mı olduğunu ayırırım. Sorgu planına bakıp gereksiz sorguları, N artı bir problemini ve eksik indeksleri kontrol ederim. Değişiklikten önce ve sonra aynı veri kümesiyle yüzde doksan beşlik gecikmeyi ve hata oranını ölçerim."
+    },
+    {
+      "start_sec": 129.476,
+      "end_sec": 136.292,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 136.892,
+      "end_sec": 158.66,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Küçük bir feature branch açarım, işi anlamlı commitlere bölerim. Birim ve entegrasyon testleri ekler, pull request ile inceleme isterim. CI üzerinde testler ve statik kontroller geçmeden birleştirmem. Sorun çıkarsa hangi değişiklikle geldiğini bulmak için geçmişi inceler, gerekirse geri alma planını uygularım."
+    },
+    {
+      "start_sec": 159.56,
+      "end_sec": 165.632,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 166.232,
+      "end_sec": 169.4,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

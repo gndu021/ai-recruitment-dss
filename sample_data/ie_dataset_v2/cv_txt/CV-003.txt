@@ -1,0 +1,33 @@
+Mert Yılmaz
+Junior Python Developer
+İzmir · 25 yaş · e-posta: mert-yilmaz.cv-003@aday.example
+Portfolyo: portfolyo.example/cv-003 · Tel: 05XX XXX XX XX
+PROFIL
+Python ile veri işleme ve servis geliştirme projeleri yaptım. Kodun okunabilirliğine ve otomatik testlere dikkat
+ediyorum.
+EĞITIM
+Ege Üniversitesi
+Yazılım Mühendisliği · Mezuniyet: 2024 · GNO: 3,51/4,00
+TEKNIK BECERILER
+• Python, SQL, Bash
+• FastAPI, Pandas, pytest
+• PostgreSQL, Docker, GitHub Actions
+SEÇILI PROJELER
+Depo Sipariş Simülatörü
+Python · Pandas · FastAPI
+Sipariş önceliklendirme mantığını geliştirip 5.000 sentetik siparişi işleyen bir simülatör yazdım; dört stratejiyi
+bekleme süreleri üzerinden karşılaştırdım.
+Veri Kalitesi Kontrol Aracı
+Python · pytest · GitHub Actions
+Eksik kayıt ve tekrar kontrolü için komut satırı aracı geliştirdim; 24 pytest senaryosu ve CI akışı kurdum.
+DENEYIM / STAJ
+Veri Uygulamaları Stajyeri — EksenBilişim
+07.2023 – 09.2023
+Günlük raporlamada kullanılan SQL sorgularını düzenleyip otomasyon betikleri hazırladım.
+EĞITIM VE SERTIFIKALAR
+• Python ile Test Otomasyonu — uygulamalı program (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-003 / 040

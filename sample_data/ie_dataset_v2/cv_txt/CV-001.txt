@@ -1,0 +1,39 @@
+YETKİNLİK PROFİLİ
+TEKNIK BECERILER
+• Java, Spring Boot, Python
+• PostgreSQL, Redis, SQL
+• REST API, JUnit, Docker, Git
+EĞITIM
+Yıldız Teknik Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2025 · GNO: 3,42/4,00
+EĞITIM VE SERTIFIKALAR
+• SQL ile Veri Yönetimi — çevrimiçi
+uygulamalı eğitim (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+Deniz Acar
+Junior Backend Developer
+İstanbul · 24 yaş · e-posta: deniz-acar.cv-001@aday.example
+Portfolyo: portfolyo.example/cv-001 · Tel: 05XX XXX XX XX
+HAKKIMDA
+API geliştirme ve veritabanı tasarımına odaklanıyorum. Projelerde kendi
+katkımı testler ve ölçümlerle belgelemeyi önemsiyorum.
+SEÇILI PROJELER
+Kütüphane Yönetim API’si
+Java · Spring Boot · PostgreSQL
+Ödünç alma/iade akışını tasarladım; 18 REST uç noktası, rol bazlı yetki ve 32 JUnit
+testi yazdım. 10.000 örnek kayıtla sorgu süresini 410 ms’den 170 ms’ye
+düşürdüm.
+Etkinlik Kayıt Servisi
+Java · SQL · Docker
+Çakışan rezervasyonları transaction ve unique constraint ile engelledim; hata
+durumları için entegrasyon testleri hazırladım.
+DENEYIM / STAJ
+Backend Stajyeri — Verida Yazılım
+07.2024 – 09.2024
+REST servislerinde hata düzeltmeleri, kod incelemesi ve Swagger
+dokümantasyonuna katkı verdim.
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-001 / 040

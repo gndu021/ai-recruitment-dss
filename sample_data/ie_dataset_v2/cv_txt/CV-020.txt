@@ -1,0 +1,25 @@
+Nazlı Ergin
+JUNIOR AI / WEB DEVELOPER
+İstanbul · 24 yaş | nazli-ergin.cv-020@aday.example | 05XX XXX XX XX
+Geniş kapsamlı teknoloji bilgimle farklı ekiplerde görev alabilirim.
+ÜZERINDE ÇALIŞTIĞIM PROJELER
+Görüntü İşleme
+OpenCV ile görüntü filtreleme ve kenar bulma denemeleri yaptım.
+Web Arayüzü
+Bir web arayüzünün görsel sayfalarını hazırladım.
+TEKNIK BECERILER
+• Python, JavaScript, Julia, R, C#, C++
+• TensorFlow, PyTorch, OpenCV, NLP, LLM
+• React, FastAPI, Docker, Kubernetes, AWS, PostgreSQL,
+Neo4j
+EĞITIM VE SERTIFIKALAR
+• Yapay Zekaya Giriş — seminer katılımı (2025)
+• Python Atölyesi — katılım (2023)
+EĞITIM
+İstanbul Medeniyet Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet: 2025 · GNO: 3,09/4,00
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-020 / 040

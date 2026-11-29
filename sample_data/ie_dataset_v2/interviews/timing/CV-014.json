@@ -1,0 +1,107 @@
+{
+  "interview_id": "INT-CV-014",
+  "candidate": "CV-014",
+  "language": "tr",
+  "audio": "audio/CV-014.mp3",
+  "duration_sec": 129.848,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 13.412,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Melisa, görüşmeye hoş geldin. CV’ndeki veri, bulut ve yapay zeka çalışmalarından söz ediyorsun. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 14.012,
+      "end_sec": 18.26,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 19.16,
+      "end_sec": 29.528,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 30.128,
+      "end_sec": 44.48,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Ben daha çok büyük veri ve yapay zeka platformlarına ilgi duyuyorum. Ürün arama için bulut hizmetleri düşünülebilir. Hangi veri yapısının neden daha hızlı olduğuna ilişkin şu anda bir karşılaştırma yapamıyorum."
+    },
+    {
+      "start_sec": 45.38,
+      "end_sec": 55.34,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 55.94,
+      "end_sec": 68.684,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Bence bulut altyapısında ölçeklenme önemli. İstekleri iki sunucuya dağıtabiliriz. Fakat aynı son ürünün iki kere satılmasını bunun nasıl engelleyeceğini açıklayamıyorum."
+    },
+    {
+      "start_sec": 69.584,
+      "end_sec": 79.376,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 79.976,
+      "end_sec": 90.032,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Yeni bir platforma taşımak hızı artırabilir diye düşünüyorum. Metrik veya logla sorunun nerede olduğunu bulma konusunda bir yöntem söyleyemiyorum."
+    },
+    {
+      "start_sec": 90.932,
+      "end_sec": 95.036,
+      "speaker": "interviewer",
+      "question_id": "q3_followup",
+      "text": "Ölçmeden bir değişiklik yapmanın riski ne olur?"
+    },
+    {
+      "start_sec": 95.636,
+      "end_sec": 100.628,
+      "speaker": "candidate",
+      "question_id": "q3_followup",
+      "text": "Sorunu çözmemiş olabilirim; hangi adımın işe yaradığını da bilemem."
+    },
+    {
+      "start_sec": 101.528,
+      "end_sec": 108.344,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 108.944,
+      "end_sec": 118.208,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "GitHub’da projelerimi saklıyorum. Ekipte kod incelemesi ve otomatik testleri nasıl kullanacağımı örnekle anlatmakta zorlanıyorum."
+    },
+    {
+      "start_sec": 119.108,
+      "end_sec": 125.18,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 125.78,
+      "end_sec": 128.948,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

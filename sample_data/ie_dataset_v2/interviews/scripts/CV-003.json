@@ -1,0 +1,69 @@
+{
+  "interview_id": "INT-CV-003",
+  "candidate": "CV-003",
+  "name": "Mert Yılmaz",
+  "field": "Python ve veri",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba Mert, görüşmeye hoş geldin. CV’ndeki depo sipariş simülatörü ve otomatik test çalışmaların dikkatimi çekti. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ürün kodu için Python sözlüğü uygun olur; hash tabanlı olduğu için ortalama arama O bir. Kodların eşsiz olduğundan emin olurum. Kayıtlar kalıcı olarak veri tabanındaysa kod sütununa indeks açıp sorgunun planını da kontrol ederim. Çok sık değişen veri için önbellek kullanacaksam güncellik sorununu ayrıca düşünürüm.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "İki talebin stok sıfırın altına indirmemesi için koşullu bir SQL güncellemesi yaparım: miktar sıfırdan büyükse bir azaltılır. Etkilenen satır sayısı sıfırsa satış yapılmaz. Bu işlemi sipariş kaydıyla beraber transaction içinde tutarım. Aynı ödeme isteğinin tekrarı için benzersiz işlem numarası kullanırım.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Önce metriklerde ne zaman bozulduğunu incelerim. İlgili endpoint için ölçüm, uygulama logu ve veri tabanı sorgu sürelerini karşılaştırırım. Sorun çözülünce aynı yük senaryosunda önceki sonuçla kıyaslarım. Ayrıca bu hatayı yakalayacak bir regresyon testi eklerim; tek sefer hızlı çalışması yeterli bir kanıt değildir.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Özellik dalı açıp küçük bir değişiklik yaparım. Pytest ile sınır durumlarını yazarım, GitHub Actions üzerinde testleri koştururum. Kod incelemesinden gelen yorumları düzeltip ancak kontrollerden sonra ana dala birleştiririm. Çakışma olursa değişen satırların anlamına bakarak çözmeye çalışırım.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

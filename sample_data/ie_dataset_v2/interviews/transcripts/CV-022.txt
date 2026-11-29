@@ -1,0 +1,15 @@
+# Synthetic technical interview INT-CV-022 (candidate CV-022)
+[00:00:00] Interviewer: Merhaba Büşra, görüşmeye hoş geldin. CV’ndeki okul yönetim paneli arayüzü çalışmasını gördüm. Bugün sana dört teknik soru soracağım.
+[00:00:13] Candidate: Merhaba, teşekkür ederim. Hazırım.
+[00:00:18] Interviewer: Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?
+[00:00:29] Candidate: JavaScript nesnesiyle ürün kodunu eşleştirmeyi denerim. Listeyi baştan aramak yerine kodu doğrudan alan olarak kullanabiliriz. Bunun her koşulda ne kadar hızlı olduğunu bilmiyorum; karmaşıklık kavramlarını tekrar etmem gerekiyor.
+[00:00:45] Interviewer: Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?
+[00:00:56] Candidate: İki kullanıcıya da ekranda son ürün görünebilir. Satın al butonunu kapatmak tek başına yeterli olmaz, sunucunun durumu kontrol etmesi gerekiyor. Veritabanı transaction ayrıntısını açıklayamıyorum.
+[00:01:11] Interviewer: Tam olarak hangi noktada emin değilsin?
+[00:01:15] Candidate: Eşzamanlı işlemlerin veritabanı seviyesinde nasıl güvenli tutulacağını uygulamalı göstermem gerekir.
+[00:01:24] Interviewer: Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?
+[00:01:34] Candidate: Önce tarayıcının ağ sekmesinde isteğin ne kadar sürdüğüne bakarım. Sorun arayüzdeyse tekrar eden çağrıyı düzeltirim. Sunucu yavaşsa backend ekibine süreleri iletirim. Çözümü birkaç tarayıcıda test ederim ama yük testi yapmadım.
+[00:01:52] Interviewer: Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?
+[00:01:59] Candidate: Kendi çalışmalarımda commit kullanıyorum. Ekipte dal açıp pull request gönderebilirim ama otomatik test yazma deneyimim sınırlı. Kod incelemesinde gelen yorumları takip edebilirim.
+[00:02:13] Interviewer: Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.
+[00:02:20] Candidate: Ben teşekkür ederim, iyi günler.

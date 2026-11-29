@@ -1,0 +1,30 @@
+Ahmet Kaplan
+Junior Software Developer
+İstanbul · 24 yaş · e-posta: ahmet-kaplan.cv-011@aday.example
+Tel: 05XX XXX XX XX
+PROFIL
+Çok sayıda yeni teknolojiye ilgi duyuyorum. Geniş bir teknoloji yelpazesinde çalışmayı hedefliyorum.
+EĞITIM
+İstanbul Üniversitesi-Cerrahpaşa
+Bilgisayar Mühendisliği · Mezuniyet: 2025 · GNO: 2,88/4,00
+TEKNIK BECERILER
+• Python, Java, C++, C#, Go, Rust, PHP
+• React, Vue, Angular, Svelte, Next.js
+• Docker, Kubernetes, AWS, Azure, Kafka, Redis, MongoDB, TensorFlow, Spark
+SEÇILI PROJELER
+E-ticaret Sitesi
+Kurs kapsamında ürün listeleme ve sepet ekranları üzerinde çalıştım.
+Yapay Zeka Denemesi
+Örnek veri setiyle sınıflandırma modeli denemeleri yaptım.
+DENEYIM / STAJ
+BT Destek Stajyeri — Atlas Sistem
+08.2024 – 09.2024
+Bilgisayar kurulumuna yardımcı oldum.
+EĞITIM VE SERTIFIKALAR
+• Bulut Bilişime Giriş — katılım (2025)
+• Web Teknolojileri — katılım (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-011 / 040

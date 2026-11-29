@@ -1,0 +1,69 @@
+{
+  "interview_id": "INT-CV-001",
+  "candidate": "CV-001",
+  "name": "Deniz Acar",
+  "field": "Backend",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba Deniz, görüşmeye hoş geldin. CV’ndeki kütüphane API’si ve veritabanı iyileştirmesini gördüm. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ürün kodu benzersizse bellekte bir hash map kullanırım. Ortalama erişim maliyeti sabit zamandır, yani O bir. Listeyi baştan aramak ise kayıt sayısı arttıkça doğrusal gider. Çakışmalar ve bellek kullanımı gibi istisnalar var. Kayıtlar PostgreSQL’deyse ayrıca ürün koduna uygun bir indeks kullanırım; uygulamadaki hash map ile veritabanı indeksini aynı şey sanmam.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Önce işlemi tek bir veritabanı transaction içinde yönetirim. Stok satırını kilitleyerek ya da stok pozitifse azaltan koşullu bir güncelleme yaparak yalnızca bir isteğin başarılı olmasını sağlarım. Başarısız olana stok tükendi cevabı dönerim. Ödeme tekrarları için istek kimliğiyle idempotency kontrolü eklerim. Paralel isteklerle entegrasyon testi yaparım.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "İlk önce sorunu aynı istekle tekrar üretirim, gecikme metriğini ve logları incelerim. Yavaşlığın veritabanında mı, dış serviste mi yoksa uygulama kodunda mı olduğunu ayırırım. Sorgu planına bakıp gereksiz sorguları, N artı bir problemini ve eksik indeksleri kontrol ederim. Değişiklikten önce ve sonra aynı veri kümesiyle yüzde doksan beşlik gecikmeyi ve hata oranını ölçerim.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Küçük bir feature branch açarım, işi anlamlı commitlere bölerim. Birim ve entegrasyon testleri ekler, pull request ile inceleme isterim. CI üzerinde testler ve statik kontroller geçmeden birleştirmem. Sorun çıkarsa hangi değişiklikle geldiğini bulmak için geçmişi inceler, gerekirse geri alma planını uygularım.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

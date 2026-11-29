@@ -1,0 +1,30 @@
+Selin Özkan
+JUNIOR FRONTEND DEVELOPER
+İstanbul · 23 yaş | selin-ozkan.cv-006@aday.example | 05XX XXX XX XX
+Erişilebilir, hızlı ve test edilebilir kullanıcı arayüzleri hazırlıyorum; tasarım sistemleriyle çalışmayı seviyorum.
+ÜZERINDE ÇALIŞTIĞIM PROJELER
+Öğrenci Danışmanlık Portalı
+Next.js · TypeScript · Playwright
+Randevu ve mesajlaşma arayüzünü geliştirdim; klavye gezinimi, hata durumları ve ekran okuyucu etiketleri
+ekledim. Lighthouse erişilebilirlik puanını 76’dan 96’ya çıkardım.
+Bileşen Kütüphanesi
+React · Storybook · Vitest
+12 yeniden kullanılabilir form bileşeni geliştirdim; dokümantasyon ve görsel regresyon testleri yazdım.
+DENEYIM / STAJ
+Frontend Stajyeri — BulutPiksel
+06.2024 – 08.2024
+Mobil uyumlu sayfalar hazırladım; takımın Figma-to-code akışında görev aldım.
+TEKNIK BECERILER
+• TypeScript, JavaScript, HTML/CSS
+• React, Next.js, Tailwind CSS
+• Playwright, Vitest, Git, Figma
+EĞITIM VE SERTIFIKALAR
+• Web Erişilebilirliği — çevrimiçi sertifika (2025)
+EĞITIM
+Marmara Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet: 2025 · GNO: 3,65/4,00
+DILLER
+• Türkçe: Ana dil
+• İngilizce: C1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-006 / 040

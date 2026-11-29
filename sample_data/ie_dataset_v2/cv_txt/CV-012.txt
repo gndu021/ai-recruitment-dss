@@ -1,0 +1,29 @@
+Sude Yıldırım
+Junior Full-stack Developer
+Ankara · 23 yaş · sude-yildirim.cv-012@aday.example
+Portfolyo: portfolyo.example/cv-012 · Tel: 05XX XXX XX XX
+Hızla öğrenen, birçok teknolojiye aşina bir yazılım geliştirici adayıyım.
+PROJELER VE UYGULAMA ÖRNEKLERI
+Blog Uygulaması
+Blog ana sayfası ve oturum açma ekranları tasarladım.
+Sosyal Ağ Projesi
+Üç kişilik ekiple sosyal ağ projesi geliştirdik.
+TEKNIK BECERILER
+• Java, Python, JavaScript, PHP, Swift, Kotlin
+• Spring, Django, Flask, React, Angular, Vue
+• MySQL, PostgreSQL, MongoDB, Oracle,
+Docker, AWS, Git
+EĞITIM
+Gazi Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2025 · GNO: 3,02/4,00
+EĞITIM VE SERTIFIKALAR
+• HTML/CSS Kursu — katılım
+(2024)
+• Yazılım Kariyer Günü — katılım
+(2023)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-012 / 040
