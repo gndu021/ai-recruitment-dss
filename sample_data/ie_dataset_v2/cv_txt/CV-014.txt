@@ -1,0 +1,31 @@
+YETKİNLİK PROFİLİ
+TEKNIK BECERILER
+• Python, Java, Scala, R, JavaScript,
+C++
+• Pandas, PyTorch, Keras, Spark,
+Airflow, dbt
+• Snowflake, BigQuery, AWS, GCP,
+Azure, Docker, Terraform
+EĞITIM
+Dokuz Eylül Üniversitesi
+Bilgisayar Bilimleri · Mezuniyet: 2026 ·
+GNO: 3,11/4,00
+EĞITIM VE SERTIFIKALAR
+• Veri Bilimine Giriş — katılım (2025)
+• Bulut Semineri — katılım (2025)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+Melisa Arslan
+Junior Data Engineer
+İzmir · 22 yaş · e-posta: melisa-arslan.cv-014@aday.example
+Tel: 05XX XXX XX XX
+HAKKIMDA
+Veri, bulut, yapay zeka ve modern web teknolojileriyle ilgileniyorum.
+SEÇILI PROJELER
+Veri Analizi Ödevi
+Bir açık veri kümesi üzerinde görselleştirme çalışması yaptım.
+Tahmin Modeli
+Ders projesinde tahmin algoritmalarını denedim.
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-014 / 040

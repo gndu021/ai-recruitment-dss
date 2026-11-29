@@ -1,0 +1,107 @@
+{
+  "interview_id": "INT-CV-034",
+  "candidate": "CV-034",
+  "language": "tr",
+  "audio": "audio/CV-034.mp3",
+  "duration_sec": 137.312,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 13.844,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Asya, görüşmeye hoş geldin. CV’ndeki not hesaplayıcı projesi ve Java derslerinden bahsetmek istiyorum. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 14.444,
+      "end_sec": 18.692,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 19.592,
+      "end_sec": 29.96,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 30.56,
+      "end_sec": 44.048,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Java ile bir dizi kurup ürün kodlarını saklayabilirim. Arama için her kaydı karşılaştırabilirim. Bu O n olur; daha hızlı bir alternatif biliyorum ama şu anda doğru adını çıkaramıyorum."
+    },
+    {
+      "start_sec": 44.948,
+      "end_sec": 54.908,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 55.508,
+      "end_sec": 68.588,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Önce iki kişinin de isteğini alır, sonra stoktan düşerim. İşlemleri sıraya koymak mümkün olabilir. Veritabanında transaction ve kilit mekanizmasını somut olarak anlatamıyorum."
+    },
+    {
+      "start_sec": 69.488,
+      "end_sec": 79.28,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 79.88,
+      "end_sec": 93.416,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Derste kodun bazı kısımlarına süre yazdırmıştım. Burada da benzer şekilde bakardım. Ama API, veri tabanı veya ağ kaynaklı gecikmeleri nasıl ayıracağım konusunda eksiklerim var."
+    },
+    {
+      "start_sec": 94.316,
+      "end_sec": 98.42,
+      "speaker": "interviewer",
+      "question_id": "q3_followup",
+      "text": "Ölçmeden bir değişiklik yapmanın riski ne olur?"
+    },
+    {
+      "start_sec": 99.02,
+      "end_sec": 104.012,
+      "speaker": "candidate",
+      "question_id": "q3_followup",
+      "text": "Sorunu çözmemiş olabilirim; hangi adımın işe yaradığını da bilemem."
+    },
+    {
+      "start_sec": 104.912,
+      "end_sec": 111.728,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 112.328,
+      "end_sec": 125.672,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Git komutlarını sınıfta kullandım. Projenin teslim tarihi geldiğinde kodu ana dala gönderirdik. Otomatik test ve pull request üzerinden düzenli inceleme pratiğim olmadı."
+    },
+    {
+      "start_sec": 126.572,
+      "end_sec": 132.644,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 133.244,
+      "end_sec": 136.412,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

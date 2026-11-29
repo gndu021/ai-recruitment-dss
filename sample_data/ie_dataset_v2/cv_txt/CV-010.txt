@@ -1,0 +1,32 @@
+İrem Uslu
+Junior Cross-platform Developer
+Kayseri · 23 yaş · e-posta: irem-uslu.cv-010@aday.example
+Portfolyo: portfolyo.example/cv-010 · Tel: 05XX XXX XX XX
+PROFIL
+Mobil ürünlerde performans, veri senkronizasyonu ve test edilebilirlik üzerine çalışıyorum.
+EĞITIM
+Erciyes Üniversitesi
+Yazılım Mühendisliği · Mezuniyet: 2025 · GNO: 3,58/4,00
+TEKNIK BECERILER
+• Dart, Flutter, JavaScript
+• Firebase, SQLite, REST API
+• Riverpod, Git, Postman, CI
+SEÇILI PROJELER
+Afet Gönüllü Koordinasyon
+Flutter · SQLite · Firebase
+Görev atama ve konum listeleme ekranlarını geliştirdim; çevrimdışı kayıt kuyruğu ekleyip 40 kişilik senaryo testinde
+senkronizasyon hatalarını azalttım.
+Kampüs Yemekhane Uygulaması
+Flutter · Dart · REST
+Menü, favori ve bildirim modüllerini geliştirdim; widget testleri ve Android/iOS derleme kontrolü yaptım.
+DENEYIM / STAJ
+Mobil Geliştirme Stajyeri — UygulaLab
+07.2024 – 09.2024
+Uygulama yaşam döngüsü ve veri önbellekleme işlerinde ekip çalışmalarına katıldım.
+EĞITIM VE SERTIFIKALAR
+• Flutter Uygulama Geliştirme — bitirme projesi (2025)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-010 / 040

@@ -1,0 +1,32 @@
+Pelin Aktaş
+Junior Software Developer
+Uşak · 24 yaş · e-posta: pelin-aktas.cv-040@aday.example
+Portfolyo: portfolyo.example/cv-040 · Tel: 05XX XXX XX XX
+PROFIL
+Temel yazılım mühendisliği prensiplerini gerçek uygulama problemleriyle birleştirdim.
+EĞITIM
+Uşak Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet: 2025 · GNO: 3,16/4,00
+TEKNIK BECERILER
+• C#, TypeScript, SQL
+• .NET 8, ASP.NET Core, React
+• SQL Server, xUnit, Git, Docker
+SEÇILI PROJELER
+İş Emri Yönetimi
+C# · ASP.NET Core · SQL Server
+Çalışan atama ve öncelik kurallarını API katmanında geliştirdim; 28 xUnit testi, istisna yönetimi ve audit kayıtları
+oluşturdum.
+Bakım Takvimi
+React · TypeScript · REST
+Haftalık bakım planında çakışan tarihleri kontrol eden arayüz ve servis geliştirdim; 11 kullanıcı senaryosu yazdım.
+DENEYIM / STAJ
+Yazılım Geliştirme Stajyeri — BölgeTek
+07.2024 – 09.2024
+ERP eklentisi için veri doğrulama ve birim testleri hazırladım.
+EĞITIM VE SERTIFIKALAR
+• C# Uygulama Geliştirme — proje tabanlı program (2025)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-040 / 040

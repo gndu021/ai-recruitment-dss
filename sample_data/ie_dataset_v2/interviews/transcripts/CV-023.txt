@@ -1,0 +1,15 @@
+# Synthetic technical interview INT-CV-023 (candidate CV-023)
+[00:00:00] Interviewer: Merhaba Tolga, görüşmeye hoş geldin. CV’nde bir kurum içi otomasyon projesi belirtilmiş. Bugün sana dört teknik soru soracağım.
+[00:00:12] Candidate: Merhaba, teşekkür ederim. Hazırım.
+[00:00:18] Interviewer: Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?
+[00:00:29] Candidate: Ürünlerin ekranda hızlı görünmesi için iyi bir arayüz hazırlamak gerekir. Aramanın veri yapısı tarafını bilmiyorum; bunun yerine kullanıcı deneyimine dikkat ederdim.
+[00:00:41] Interviewer: Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?
+[00:00:52] Candidate: İki kişi aynı anda alıyorsa müşteriye önce gelenin hakkı olduğu söylenebilir. Yazılımda bunu nasıl atomik uygulayacağımı bilmiyorum. Sıraya koyma yaklaşımı tek başına çözüm olur mu emin değilim.
+[00:01:07] Interviewer: Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?
+[00:01:17] Candidate: Bilgisayarı yeniden başlatmak veya sunucuyu yeniden açmak bazen işe yarayabilir. Ama sorunun nedenini ölçmeden yaparsam tekrarlayabilir. Logları inceleme deneyimim yok.
+[00:01:32] Interviewer: Ölçmeden bir değişiklik yapmanın riski ne olur?
+[00:01:37] Candidate: Sorunu çözmemiş olabilirim; hangi adımın işe yaradığını da bilemem.
+[00:01:42] Interviewer: Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?
+[00:01:50] Candidate: Dosyaları ekip arkadaşlarımla paylaştım. Git’te sürüm takibini sınırlı kullandım; kod incelemesi ve CI hakkında net bir çalışma örneğim yok.
+[00:02:02] Interviewer: Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.
+[00:02:09] Candidate: Ben teşekkür ederim, iyi günler.

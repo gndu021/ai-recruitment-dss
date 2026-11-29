@@ -1,0 +1,32 @@
+YETKİNLİK PROFİLİ
+TEKNIK BECERILER
+• JavaScript, TypeScript, PHP, Python,
+Java, Go
+• React, Next.js, Nuxt, Vue, Angular,
+Svelte
+• Docker, Kubernetes, Ansible,
+Terraform, Jenkins, AWS, Vercel
+EĞITIM
+Bursa Teknik Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2025 · GNO: 3,06/4,00
+EĞITIM VE SERTIFIKALAR
+• Frontend Ekosistemi — çevrimiçi
+katılım (2025)
+• DevOps Tanıtımı — katılım (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+Derya Ateş
+Junior Web Developer
+Bursa · 24 yaş · e-posta: derya-ates.cv-016@aday.example
+Tel: 05XX XXX XX XX
+HAKKIMDA
+Front-end, back-end ve DevOps alanlarında çeşitli araçları tanıyorum.
+SEÇILI PROJELER
+Kişisel Web Sitesi
+Hazır tema üzerinde renk, yazı tipi ve içerik düzenlemeleri yaptım.
+Okul Projesi
+Üniversite grubumuzla bir web uygulaması geliştirdik.
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-016 / 040

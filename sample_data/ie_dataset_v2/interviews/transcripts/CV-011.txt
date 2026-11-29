@@ -1,0 +1,15 @@
+# Synthetic technical interview INT-CV-011 (candidate CV-011)
+[00:00:00] Interviewer: Merhaba Ahmet, görüşmeye hoş geldin. CV’nde çok sayıda programlama dili ve teknoloji listelenmiş. Bugün sana dört teknik soru soracağım.
+[00:00:13] Candidate: Merhaba, teşekkür ederim. Hazırım.
+[00:00:18] Interviewer: Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?
+[00:00:29] Candidate: Python sözlüğü gibi bir yapı seçilebilir diye düşünüyorum. Çünkü arama hızlı olur. Ama O bir ile O log n arasındaki ayrımı tam açıklayamıyorum. Büyük listelerde tek tek aramanın daha yavaş olacağını biliyorum.
+[00:00:46] Interviewer: Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?
+[00:00:56] Candidate: Önce stok var mı diye kontrol eder, sonra satın alma kaydı oluştururum. Aynı anda iki kişi gelirse ikisi de stoğu görmüş olabilir. Transaction kullanmak gerektiğini duydum ama hangi sorgunun kilitlenmesi gerektiğinden emin değilim.
+[00:01:13] Interviewer: Tam olarak hangi noktada emin değilsin?
+[00:01:18] Candidate: Eşzamanlı işlemlerin veritabanı seviyesinde nasıl güvenli tutulacağını uygulamalı göstermem gerekir.
+[00:01:26] Interviewer: Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?
+[00:01:36] Candidate: İlk olarak kodu yeniden çalıştırırım ve loglara bakarım. Veritabanı da yavaşlatıyor olabilir. Ama hangi metriği kaydedeceğim ve çözüm öncesi-sonrası nasıl ölçeceğim konusunda henüz pratik yapmadım.
+[00:01:52] Interviewer: Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?
+[00:01:59] Candidate: Git ile commit ve push yapabiliyorum. Ekip arkadaşımın koduna bakarım. Otomatik testleri henüz düzenli kullanmadım; pull request açma mantığını genel olarak biliyorum.
+[00:02:12] Interviewer: Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.
+[00:02:19] Candidate: Ben teşekkür ederim, iyi günler.

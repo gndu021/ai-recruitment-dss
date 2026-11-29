@@ -1,0 +1,79 @@
+{
+  "interview_id": "INT-CV-023",
+  "candidate": "CV-023",
+  "name": "Tolga Özer",
+  "field": "Backend",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba Tolga, görüşmeye hoş geldin. CV’nde bir kurum içi otomasyon projesi belirtilmiş. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ürünlerin ekranda hızlı görünmesi için iyi bir arayüz hazırlamak gerekir. Aramanın veri yapısı tarafını bilmiyorum; bunun yerine kullanıcı deneyimine dikkat ederdim.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "İki kişi aynı anda alıyorsa müşteriye önce gelenin hakkı olduğu söylenebilir. Yazılımda bunu nasıl atomik uygulayacağımı bilmiyorum. Sıraya koyma yaklaşımı tek başına çözüm olur mu emin değilim.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Bilgisayarı yeniden başlatmak veya sunucuyu yeniden açmak bazen işe yarayabilir. Ama sorunun nedenini ölçmeden yaparsam tekrarlayabilir. Logları inceleme deneyimim yok.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ölçmeden bir değişiklik yapmanın riski ne olur?",
+      "question_id": "q3_followup"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Sorunu çözmemiş olabilirim; hangi adımın işe yaradığını da bilemem.",
+      "question_id": "q3_followup"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Dosyaları ekip arkadaşlarımla paylaştım. Git’te sürüm takibini sınırlı kullandım; kod incelemesi ve CI hakkında net bir çalışma örneğim yok.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

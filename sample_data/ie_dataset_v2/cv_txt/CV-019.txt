@@ -1,0 +1,31 @@
+Kaan Durmaz
+Junior Cloud Developer
+Trabzon · 25 yaş · kaan-durmaz.cv-019@aday.example
+Tel: 05XX XXX XX XX
+Cloud-native çözümler ve her ölçekte altyapı mimarileri kurmakla ilgileniyorum.
+PROJELER VE UYGULAMA ÖRNEKLERI
+Sunucu Kurulumu
+Yerel bilgisayarımda bir konteyner ortamı kurdum ve örnek servis başlattım.
+Bulut Uygulaması
+Bulut üzerinde uygulama dağıtımı için araştırma yaptım.
+DENEYIM / STAJ
+Sistem Destek Stajyeri — SunuNet
+07.2023 – 08.2023
+Bilgisayarların kurulum ve envanterinde görev aldım.
+TEKNIK BECERILER
+• Python, Go, Rust, Java, Bash, SQL
+• Kubernetes, Docker, Helm, Terraform
+• AWS, GCP, Azure, Kafka, RabbitMQ,
+Prometheus, Grafana, Argo CD
+EĞITIM
+Karadeniz Teknik Üniversitesi
+Yazılım Mühendisliği · Mezuniyet: 2024
+· GNO: 2,83/4,00
+EĞITIM VE SERTIFIKALAR
+• Bulut Sistemleri Tanıtımı —
+katılım (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-019 / 040

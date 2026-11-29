@@ -1,0 +1,79 @@
+{
+  "interview_id": "INT-CV-022",
+  "candidate": "CV-022",
+  "name": "Büşra Aksoy",
+  "field": "Frontend",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba Büşra, görüşmeye hoş geldin. CV’ndeki okul yönetim paneli arayüzü çalışmasını gördüm. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "JavaScript nesnesiyle ürün kodunu eşleştirmeyi denerim. Listeyi baştan aramak yerine kodu doğrudan alan olarak kullanabiliriz. Bunun her koşulda ne kadar hızlı olduğunu bilmiyorum; karmaşıklık kavramlarını tekrar etmem gerekiyor.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "İki kullanıcıya da ekranda son ürün görünebilir. Satın al butonunu kapatmak tek başına yeterli olmaz, sunucunun durumu kontrol etmesi gerekiyor. Veritabanı transaction ayrıntısını açıklayamıyorum.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Tam olarak hangi noktada emin değilsin?",
+      "question_id": "q2_followup"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Eşzamanlı işlemlerin veritabanı seviyesinde nasıl güvenli tutulacağını uygulamalı göstermem gerekir.",
+      "question_id": "q2_followup"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Önce tarayıcının ağ sekmesinde isteğin ne kadar sürdüğüne bakarım. Sorun arayüzdeyse tekrar eden çağrıyı düzeltirim. Sunucu yavaşsa backend ekibine süreleri iletirim. Çözümü birkaç tarayıcıda test ederim ama yük testi yapmadım.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Kendi çalışmalarımda commit kullanıyorum. Ekipte dal açıp pull request gönderebilirim ama otomatik test yazma deneyimim sınırlı. Kod incelemesinde gelen yorumları takip edebilirim.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

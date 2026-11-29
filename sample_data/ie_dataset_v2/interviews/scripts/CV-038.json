@@ -1,0 +1,69 @@
+{
+  "interview_id": "INT-CV-038",
+  "candidate": "CV-038",
+  "name": "Gizem Taşkın",
+  "field": "Android mobil",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba Gizem, görüşmeye hoş geldin. CV’ndeki çevrimdışı kayıt ve kullanıcı testleriyle ilgili mobil projelerini gördüm. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ürün koduyla hızlı erişim için Kotlin tarafında bir map kullanabilirim. Hash tabanlıysa ortalama O bir erişim beklerim. Eğer kayıtlar cihazdaki Room veritabanındaysa doğrudan belleğe almak yerine ürün kodu alanına indeks eklemeyi seçebilirim. Bellek ve güncel veri gereksinimine göre karar veririm.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Stokun son kararını telefon uygulamasına bırakmam. Sunucuda transaction kullanılması ve stokun sıfırın altına düşmemesi gerekir. Mobil istemci yalnızca sunucudan gelen başarı ya da stok bitti sonucunu gösterir. İstek iki kez giderse siparişin yinelenmemesi için sunucu tarafında istek kimliği kullanılabilir.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Android’de önce sorunun cihazdan mı API’den mi geldiğini ayırırım. Ağ isteğinin süresini ölçer, sunucu ekibinden endpoint metriklerini isterim. Büyük JSON, gereksiz tekrar istekleri ya da arayüzde bloke olan işlemleri incelerim. Önce ve sonra aynı koşullarda karşılaştırma testi yaparım.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Bir dal açıp değişiklikleri küçük commitlerle gönderirim. Kritik mobil akışlara test eklerim, kod incelemesi isterim. Git çakışmalarını dosyanın amacını anlayarak çözerim; onay ve testlerden sonra birleştiririm. CI kuralları ekipte yoksa en azından otomatik test çalıştırmayı öneririm.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+YETKİNLİK PROFİLİ
+TEKNIK BECERILER
+• Python, SQL, TypeScript
+• FastAPI, PostgreSQL, Redis
+• pytest, Docker, Git, REST
+EĞITIM
+Kütahya Dumlupınar Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2025 · GNO: 3,12/4,00
+EĞITIM VE SERTIFIKALAR
+• SQL Uygulamaları — bitirme
+projesi (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+İlayda Bozkurt
+Junior Backend Developer
+Kütahya · 24 yaş · e-posta: ilayda-bozkurt.cv-036@aday.example
+Portfolyo: portfolyo.example/cv-036 · Tel: 05XX XXX XX XX
+HAKKIMDA
+Üretim verisini işleyen uygulamaları ve test altyapılarını kendim geliştirdim;
+yaptığım teknik katkıları belgeledim.
+SEÇILI PROJELER
+Üretim Hata Kayıt API’si
+Python · FastAPI · PostgreSQL
+Üretim hattı için olay kayıt API’si geliştirdim; 12 uç nokta, rol bazlı filtreleme ve 31
+otomatik test ekledim. 8.000 sentetik olayda sorgu darboğazını indeksle
+giderdim.
+Stok Alarm Paneli
+Redis · SQL · Docker
+Kritik stokları günlük hesaplayan servis yazdım; gecikme ve hataları kayıt altına
+aldım.
+DENEYIM / STAJ
+Backend Stajyeri — ÜretimSoft
+06.2024 – 09.2024
+Veritabanı raporları ve API hata senaryolarına katkıda bulundum.
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-036 / 040

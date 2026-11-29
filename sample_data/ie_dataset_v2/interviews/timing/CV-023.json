@@ -1,0 +1,107 @@
+{
+  "interview_id": "INT-CV-023",
+  "candidate": "CV-023",
+  "language": "tr",
+  "audio": "audio/CV-023.mp3",
+  "duration_sec": 133.328,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 12.284,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Tolga, görüşmeye hoş geldin. CV’nde bir kurum içi otomasyon projesi belirtilmiş. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 12.884,
+      "end_sec": 17.132,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 18.032,
+      "end_sec": 28.4,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 29.0,
+      "end_sec": 40.904,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Ürünlerin ekranda hızlı görünmesi için iyi bir arayüz hazırlamak gerekir. Aramanın veri yapısı tarafını bilmiyorum; bunun yerine kullanıcı deneyimine dikkat ederdim."
+    },
+    {
+      "start_sec": 41.804,
+      "end_sec": 51.764,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 52.364,
+      "end_sec": 66.404,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "İki kişi aynı anda alıyorsa müşteriye önce gelenin hakkı olduğu söylenebilir. Yazılımda bunu nasıl atomik uygulayacağımı bilmiyorum. Sıraya koyma yaklaşımı tek başına çözüm olur mu emin değilim."
+    },
+    {
+      "start_sec": 67.304,
+      "end_sec": 77.096,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 77.696,
+      "end_sec": 91.448,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Bilgisayarı yeniden başlatmak veya sunucuyu yeniden açmak bazen işe yarayabilir. Ama sorunun nedenini ölçmeden yaparsam tekrarlayabilir. Logları inceleme deneyimim yok."
+    },
+    {
+      "start_sec": 92.348,
+      "end_sec": 96.452,
+      "speaker": "interviewer",
+      "question_id": "q3_followup",
+      "text": "Ölçmeden bir değişiklik yapmanın riski ne olur?"
+    },
+    {
+      "start_sec": 97.052,
+      "end_sec": 102.044,
+      "speaker": "candidate",
+      "question_id": "q3_followup",
+      "text": "Sorunu çözmemiş olabilirim; hangi adımın işe yaradığını da bilemem."
+    },
+    {
+      "start_sec": 102.944,
+      "end_sec": 109.76,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 110.36,
+      "end_sec": 121.688,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Dosyaları ekip arkadaşlarımla paylaştım. Git’te sürüm takibini sınırlı kullandım; kod incelemesi ve CI hakkında net bir çalışma örneğim yok."
+    },
+    {
+      "start_sec": 122.588,
+      "end_sec": 128.66,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 129.26,
+      "end_sec": 132.428,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

@@ -12,6 +12,7 @@ Decision-support tool for screening **junior software developer** candidates. It
 | `backend/app/modules/interview_analyzer` | Timestamped transcript + evidence-linked comments with uncertainty flags |
 | `rubrics/` | Editable rubric/weights (IE team) |
 | `sample_data/` | Synthetic CVs and interview transcript |
+| `sample_data/ie_dataset_v2/` | IE team's 40 Turkish CVs, 12 matched interviews with synthetic recordings and ground-truth timing |
 
 ## Prerequisites
 Python 3.11+, Node 18+, Git, `ffmpeg` (interview pipeline). Optional: GitHub CLI `gh`.

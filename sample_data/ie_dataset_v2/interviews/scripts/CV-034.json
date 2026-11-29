@@ -1,0 +1,79 @@
+{
+  "interview_id": "INT-CV-034",
+  "candidate": "CV-034",
+  "name": "Asya Mercan",
+  "field": "Genel yazılım",
+  "language": "tr",
+  "turns": [
+    {
+      "speaker": "interviewer",
+      "text": "Merhaba Asya, görüşmeye hoş geldin. CV’ndeki not hesaplayıcı projesi ve Java derslerinden bahsetmek istiyorum. Bugün sana dört teknik soru soracağım.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Merhaba, teşekkür ederim. Hazırım.",
+      "question_id": null
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Java ile bir dizi kurup ürün kodlarını saklayabilirim. Arama için her kaydı karşılaştırabilirim. Bu O n olur; daha hızlı bir alternatif biliyorum ama şu anda doğru adını çıkaramıyorum.",
+      "question_id": "q1"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Önce iki kişinin de isteğini alır, sonra stoktan düşerim. İşlemleri sıraya koymak mümkün olabilir. Veritabanında transaction ve kilit mekanizmasını somut olarak anlatamıyorum.",
+      "question_id": "q2"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Derste kodun bazı kısımlarına süre yazdırmıştım. Burada da benzer şekilde bakardım. Ama API, veri tabanı veya ağ kaynaklı gecikmeleri nasıl ayıracağım konusunda eksiklerim var.",
+      "question_id": "q3"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ölçmeden bir değişiklik yapmanın riski ne olur?",
+      "question_id": "q3_followup"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Sorunu çözmemiş olabilirim; hangi adımın işe yaradığını da bilemem.",
+      "question_id": "q3_followup"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "candidate",
+      "text": "Git komutlarını sınıfta kullandım. Projenin teslim tarihi geldiğinde kodu ana dala gönderirdik. Otomatik test ve pull request üzerinden düzenli inceleme pratiğim olmadı.",
+      "question_id": "q4"
+    },
+    {
+      "speaker": "interviewer",
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.",
+      "question_id": null
+    },
+    {
+      "speaker": "candidate",
+      "text": "Ben teşekkür ederim, iyi günler.",
+      "question_id": null
+    }
+  ]
+}

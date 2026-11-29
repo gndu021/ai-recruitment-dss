@@ -1,0 +1,34 @@
+Arda Şahin
+Junior .NET Developer
+Eskişehir · 26 yaş · arda-sahin.cv-005@aday.example
+Portfolyo: portfolyo.example/cv-005 · Tel: 05XX XXX XX XX
+C# ve ilişkisel veritabanlarıyla iş uygulamaları geliştirdim; hata yönetimi ve veri bütünlüğü konularına ilgi
+duyuyorum.
+PROJELER VE UYGULAMA ÖRNEKLERI
+Stok ve Satış Yönetimi
+C# · ASP.NET Core · SQL Server
+Ürün, sipariş ve iade modüllerinin API katmanını oluşturdum; yetki seviyeleri ve 26 birim testi ekledim. Veri
+girişindeki tekrarları unique index ile engelledim.
+Randevu Planlama
+C# · EF Core
+Takvim çakışması için sunucu tarafı doğrulama ekledim; EF Core migration ve hata günlüğü mekanizmasını kurdum.
+DENEYIM / STAJ
+Junior Yazılım Geliştirici — SinerjiKod
+10.2024 – 08.2025
+İç yönetim panelinin API ve bakım işlerinde görev aldım; ekip içi pull request süreçlerini takip ettim.
+TEKNIK BECERILER
+• C#, SQL, JavaScript
+• .NET 8, ASP.NET Core, EF Core
+• SQL Server, xUnit, Git, Docker
+EĞITIM
+Eskişehir Osmangazi Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet:
+2023 · GNO: 3,08/4,00
+EĞITIM VE SERTIFIKALAR
+• C# ve .NET Temelleri —
+uygulamalı kurs (2023)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-005 / 040

@@ -1,0 +1,26 @@
+Cansu Tekin
+Junior Frontend Developer
+Eskişehir · 23 yaş · e-posta: cansu-tekin.cv-018@aday.example
+Portfolyo: portfolyo.example/cv-018 · Tel: 05XX XXX XX XX
+PROFIL
+Web, yapay zeka, siber güvenlik ve bulut platformlarına ilgi duyuyorum.
+EĞITIM
+Anadolu Üniversitesi
+Yönetim Bilişim Sistemleri · Mezuniyet: 2025 · GNO: 3,22/4,00
+TEKNIK BECERILER
+• HTML, CSS, JS, TypeScript, Python, SQL
+• React, Angular, Vue, Astro, Bootstrap
+• Figma, Docker, Terraform, AWS, Azure, Selenium, Cypress, Git
+SEÇILI PROJELER
+Etkinlik Sayfası
+Bir etkinlik duyuru sayfasının tasarımını hazırladım.
+İş Takip Uygulaması
+Arkadaşlarımla iş takip uygulaması çalışmasında yer aldım.
+EĞITIM VE SERTIFIKALAR
+• Web Tasarımına Giriş — katılım (2024)
+• UI/UX Semineri — katılım (2025)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B1
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-018 / 040

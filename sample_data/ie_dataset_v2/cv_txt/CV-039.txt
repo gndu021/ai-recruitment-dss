@@ -1,0 +1,33 @@
+Rıza Can Çelik
+Junior Data Developer
+Niğde · 26 yaş · e-posta: riza-can-celik.cv-039@aday.example
+Portfolyo: portfolyo.example/cv-039 · Tel: 05XX XXX XX XX
+PROFIL
+Veri hatlarının güvenilirliğine odaklandım; farklı veri kaynaklarından işlenebilir raporlar ürettim.
+EĞITIM
+Niğde Ömer Halisdemir Üniversitesi
+Bilgisayar Mühendisliği · Mezuniyet: 2023 · GNO: 3,08/4,00
+TEKNIK BECERILER
+• Python, SQL, Bash
+• Pandas, FastAPI, PostgreSQL
+• Airflow, pytest, Docker, Git
+SEÇILI PROJELER
+Belediye Açık Veri İşleme
+Python · SQL · Airflow
+4 veri kaynağından günlük alım ve doğrulama akışı kurdum; yinelenen kayıtları ayırıp 17 veri kalite kuralı
+tanımladım.
+Toplu Taşıma Yoğunluğu
+Pandas · PostgreSQL
+15.000 sentetik seyahat kaydıyla zaman dilimi karşılaştırması yaptım; analizi yeniden üretilebilir not defterinde
+sundum.
+DENEYIM / STAJ
+Veri Analisti Stajyeri — TabloMetrik
+06.2022 – 08.2022
+ETL kontrolleri ve raporların tutarlılık testlerine katkı verdim.
+EĞITIM VE SERTIFIKALAR
+• Veri Mühendisliği Temelleri — bitirme projesi (2024)
+DILLER
+• Türkçe: Ana dil
+• İngilizce: B2
+SENTETİK TEST VERİSİ · Bu CV ve kişisel bilgiler kurgusaldır.
+CV-039 / 040
