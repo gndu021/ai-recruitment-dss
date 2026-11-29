@@ -33,6 +33,19 @@ class CandidateRead(BaseModel):
     updated_at: datetime
 
 
+class CandidateSummary(CandidateRead):
+    """Row of the candidate list: latest evaluation summary and review signals, no candidate data."""
+    cv_score: float | None = None
+    interview_score: float | None = None
+    total_indicative_score: float | None = None
+    final_status: str | None = None          # None = not scored yet
+    model_version: str | None = None
+    has_cv: bool = False
+    has_interview: bool = False
+    warning_count: int = 0                   # CV extraction warnings
+    interview_checks: int = 0                # transcript segments flagged for review
+
+
 class CandidateDetail(CandidateRead):
     cv_text: str | None = None
     extracted_profile: ExtractedProfileRead | None = None

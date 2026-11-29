@@ -194,4 +194,4 @@ class RubricWeightsUpdate(BaseModel):
     """PUT /rubrics/active body (implemented in feat/scoring-rubric; IE/Admin role only)."""
     component_weights: dict[str, float] | None = None
     weights: dict[str, dict[str, float]] | None = None
-    reason: str = Field(min_length=5)
+    reason: str = Field(min_length=15)

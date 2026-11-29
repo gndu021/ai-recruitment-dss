@@ -35,8 +35,9 @@ STT_VOCABULARY_PROMPT = os.getenv("STT_VOCABULARY_PROMPT", (
 JWT_SECRET = os.getenv("JWT_SECRET")
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "480"))
 PASSWORD_HASH_ITERATIONS = int(os.getenv("PASSWORD_HASH_ITERATIONS", "600000"))
-# Read endpoints stay open until the login screen exists (feat/frontend-ui); set to true then.
-AUTH_REQUIRED_FOR_READS = os.getenv("AUTH_REQUIRED_FOR_READS", "false").lower() == "true"
+# Read endpoints require a token by default (the frontend has a login screen). "false" opens
+# them for local API experiments only.
+AUTH_REQUIRED_FOR_READS = os.getenv("AUTH_REQUIRED_FOR_READS", "true").lower() == "true"
 
 API_V1_PREFIX = "/api/v1"
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")

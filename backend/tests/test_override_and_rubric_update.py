@@ -51,7 +51,7 @@ def test_override_history_is_kept_per_criterion(client, anon):
     from conftest import login
     cid = _scored_candidate(client, {"cv": CV, "interview": INTERVIEW})
     client.patch(f"{API}/candidates/{cid}/override", json={
-        "component_id": "interview", "criterion_id": "problem_solving", "human_final_score": 60, "reason": "first check"})
+        "component_id": "interview", "criterion_id": "problem_solving", "human_final_score": 60, "reason": "first reviewer check"})
     second = anon.patch(f"{API}/candidates/{cid}/override", headers=login(anon, "reviewer2"), json={
         "component_id": "cv", "criterion_id": "education", "human_final_score": 80, "reason": "second reviewer"})
     body = second.json()
@@ -70,7 +70,7 @@ def test_override_to_not_verified_blocks_final_score(client):
 def test_override_on_cv_only_candidate_keeps_interview_missing(client):
     cid = _scored_candidate(client, {"cv": CV})
     body = client.patch(f"{API}/candidates/{cid}/override", json={
-        "component_id": "cv", "criterion_id": "projects", "human_final_score": 70, "reason": "re-checked"}).json()
+        "component_id": "cv", "criterion_id": "projects", "human_final_score": 70, "reason": "re-checked against the CV"}).json()
     assert body["final_status"] == "missing_component" and body["missing_components"] == ["interview"]
     assert _criterion(body, "cv", "projects")["human_final_score"] == 70
 
@@ -79,8 +79,8 @@ def test_override_on_cv_only_candidate_keeps_interview_missing(client):
     ({"component_id": "cv", "criterion_id": "gpa", "human_final_score": 50, "reason": "excluded criterion"}, 422),
     ({"component_id": "interview", "criterion_id": "projects", "human_final_score": 50, "reason": "wrong component"}, 422),
     ({"component_id": "cv", "criterion_id": "projects", "human_final_score": 150, "reason": "out of range"}, 422),
-    ({"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "x"}, 422),   # reason too short
-    ({"component_id": "cv", "criterion_id": "projects", "human_final_score": 90, "reason": "same value"}, 422),
+    ({"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "too short"}, 422),   # reason under 15 characters
+    ({"component_id": "cv", "criterion_id": "projects", "human_final_score": 90, "reason": "same value as before"}, 422),
 ])
 def test_override_validation(client, payload, status):
     cid = _scored_candidate(client, {"cv": CV, "interview": INTERVIEW})
@@ -90,7 +90,7 @@ def test_override_validation(client, payload, status):
 def test_override_requires_existing_evaluation(client):
     cid = client.post(f"{API}/candidates", json={"consent_verified": True}).json()["id"]
     r = client.patch(f"{API}/candidates/{cid}/override", json={
-        "component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "no score yet"})
+        "component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "no score exists yet"})
     assert r.status_code == 409
 
 
@@ -110,8 +110,8 @@ def _weights(rubric):
     {"weights": {"cv": {"technical_skills": 0.25, "projects": 0.30, "experience": 0.15, "education": 0.15,
                         "certificates": 0.10, "gpa": 0.05}}, "reason": "excluded criterion"},
     {"weights": {"coding_exercise": {"x": 1.0}}, "reason": "unknown component"},
-    {"component_weights": {"cv": 0.4, "interview": 0.6}, "reason": "unchanged"},
-    {"component_weights": {"cv": 0.5, "interview": 0.5}, "reason": "x"},
+    {"component_weights": {"cv": 0.4, "interview": 0.6}, "reason": "weights are unchanged"},
+    {"component_weights": {"cv": 0.5, "interview": 0.5}, "reason": "too short"},
 ])
 def test_rubric_update_validation(anon, admin_headers, body):
     assert anon.put(f"{API}/rubrics/active", json=body, headers=admin_headers).status_code == 422

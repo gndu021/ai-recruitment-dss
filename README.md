@@ -5,7 +5,7 @@ Decision-support tool for screening **junior software developer** candidates. It
 ## Structure
 | Path | Purpose |
 |---|---|
-| `frontend/` | React + Vite + Tailwind dashboard |
+| `frontend/` | React + Vite + Tailwind; login, TR/EN, role-based screens (design tokens in `tailwind.config.js`) |
 | `backend/` | FastAPI + SQLAlchemy API |
 | `backend/app/modules/cv_parser` | PDF/TXT → column-aware text → skills/projects/education/experience/certificates (English + Turkish) with source snippets; missing data = "not verified"; GPA, age, institution never extracted |
 | `backend/app/modules/scoring_engine` | Deterministic two-stage weighted sum (CV 40% + interview 60%) |
@@ -54,10 +54,10 @@ python -m app.users create alice --role hr_reviewer --full-name "Alice"   # asks
 python -m app.users create ie1 --role ie_admin
 python -m app.users list | set-password <user> | deactivate <user>
 ```
-Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Authorization: Bearer <token>`; in Swagger use **Authorize**. Set `JWT_SECRET` in `.env` (long random string). Read endpoints stay open until the frontend has a login screen (`AUTH_REQUIRED_FOR_READS=false`); every write endpoint already requires a token.
+Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Authorization: Bearer <token>`; in Swagger use **Authorize**. Set `JWT_SECRET` in `.env` (long random string). The frontend opens on a login screen; every endpoint except login requires a token (`AUTH_REQUIRED_FOR_READS=true`, default). Create at least one `hr_reviewer` and one `ie_admin` account before first use.
 
 ## API (`/api/v1`, see `project_guide.md` section 5)
-🔓 open read (until `AUTH_REQUIRED_FOR_READS=true`) · 👤 `hr_reviewer` · 🛠 `ie_admin` · 👥 either role
+🔓 any logged-in user · 👤 `hr_reviewer` · 🛠 `ie_admin` · 👥 either role
 
 | Method | Path | Status |
 |---|---|---|
