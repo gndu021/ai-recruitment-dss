@@ -32,3 +32,37 @@ export const getCandidates = () => request("/candidates");
 export const getCandidate = (id) => request(`/candidates/${id}`);
 export const simulateScore = (body) => request("/scoring/simulate", json("POST", body));
 export const scoreCandidate = (id, ratings) => request(`/candidates/${id}/score`, json("POST", { ratings }));
+
+export const createCandidate = () => request("/candidates", json("POST", { consent_verified: true }));
+
+/**
+ * multipart/form-data POST with upload progress (fetch cannot report it).
+ * onProgress(fraction 0..1) is called while the body is uploaded; afterwards the server works
+ * (CV parsing, ffmpeg + Whisper) until the response arrives.
+ */
+function upload(path, fields, onProgress) {
+  return new Promise((resolve, reject) => {
+    const form = new FormData();
+    Object.entries(fields).forEach(([k, v]) => { if (v != null && v !== "") form.append(k, v); });
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", BASE + path);
+    if (authToken) xhr.setRequestHeader("Authorization", `Bearer ${authToken}`);
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
+    xhr.upload.onload = () => onProgress && onProgress(1);
+    xhr.onload = () => {
+      let body = {};
+      try { body = JSON.parse(xhr.responseText); } catch { /* non-JSON error page */ }
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(body);
+      if (xhr.status === 401 && authToken) window.dispatchEvent(new Event("auth:expired"));
+      reject(new ApiError(typeof body.detail === "string" ? body.detail : `${path} failed: ${xhr.status}`, xhr.status));
+    };
+    xhr.onerror = () => reject(new ApiError("network", 0));
+    xhr.send(form);
+  });
+}
+
+export const parseCv = (id, { file, text, extractor }, onProgress) =>
+  upload(`/candidates/${id}/parse-cv`, { file, cv_text: text, extractor }, onProgress);
+
+export const analyzeInterview = (id, { file, text }, onProgress) =>
+  upload(`/candidates/${id}/analyze-interview`, { file, transcript_text: text }, onProgress);

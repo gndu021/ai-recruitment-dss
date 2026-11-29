@@ -12,7 +12,13 @@ from .audio import prepare_audio
 from .stt import transcribe_file
 from .turns import CANDIDATE, INTERVIEWER, whisper_to_segments
 
-LINE_RE = re.compile(r"^\[(\d{2}):(\d{2}):(\d{2})\]\s*([^:]+):\s*(.+)$")
+# "[HH:MM:SS] Speaker: text" or "[MM:SS] Speaker: text"
+LINE_RE = re.compile(r"^\[(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\]\s*([^:]+):\s*(.+)$")
+# Speaker names accepted in pasted transcripts (English and Turkish), mapped to canonical roles.
+SPEAKER_ALIASES = {
+    "interviewer": "interviewer", "görüşmeci": "interviewer", "mülakatçı": "interviewer", "mulakatci": "interviewer",
+    "candidate": "candidate", "aday": "candidate",
+}
 HEDGES = ("not sure", "i think", "um,", "maybe", "i guess", "don't know",
           "emin değilim", "sanırım", "galiba", "herhalde", "bilmiyorum", "tam hatırlamıyorum", "belki")
 
@@ -37,8 +43,10 @@ def parse_transcript(text: str) -> list[dict]:
         m = LINE_RE.match(line.strip())
         if m:
             h, mi, s, speaker, content = m.groups()
-            segments.append({"start_sec": float(int(h) * 3600 + int(mi) * 60 + int(s)), "end_sec": None,
-                             "speaker": speaker.strip(), "text": content.strip(), "asr_confidence": None,
+            name = speaker.strip()
+            speaker = SPEAKER_ALIASES.get(name.replace("İ", "i").lower(), name)
+            segments.append({"start_sec": float(int(h or 0) * 3600 + int(mi) * 60 + int(s)), "end_sec": None,
+                             "speaker": speaker, "text": content.strip(), "asr_confidence": None,
                              "speaker_source": "transcript", "uncertainty_reasons": []})
     for cur, nxt in zip(segments, segments[1:]):
         cur["end_sec"] = nxt["start_sec"]

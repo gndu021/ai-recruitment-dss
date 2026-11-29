@@ -30,3 +30,10 @@ def test_every_candidate_answer_has_an_observation():
     res = analyze_interview(TRANSCRIPT, rubric)
     answered = {s["start_sec"] for s in res["transcript_segments"] if s["speaker"].lower() == "candidate"}
     assert answered == {o["timestamp_start"] for o in res["rubric_observations"]}
+
+
+def test_turkish_speakers_and_short_timestamps():
+    from app.modules.interview_analyzer import parse_transcript
+    segs = parse_transcript("[00:05] Görüşmeci: Index nedir?\n[01:02:03] Aday: Aramayı hızlandırır.\n[00:09] Moderator: not")
+    assert [(s["start_sec"], s["speaker"]) for s in segs] == [(5.0, "interviewer"), (3723.0, "candidate"),
+                                                                 (9.0, "Moderator")]

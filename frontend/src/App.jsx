@@ -6,6 +6,7 @@ import CandidateDetail from "./pages/CandidateDetail.jsx";
 import Candidates from "./pages/Candidates.jsx";
 import ComingSoon from "./pages/ComingSoon.jsx";
 import Login from "./pages/Login.jsx";
+import NewCandidate from "./pages/NewCandidate.jsx";
 
 export default function App() {
   return (
@@ -17,7 +18,7 @@ export default function App() {
             <Route element={<RequireAuth><Layout /></RequireAuth>}>
               <Route index element={<Candidates />} />
               <Route path="candidates/:id" element={<CandidateDetail />} />
-              <Route path="new" element={<RequireAuth roles={["hr_reviewer"]}><ComingSoon titleKey="nav.new" /></RequireAuth>} />
+              <Route path="new" element={<RequireAuth roles={["hr_reviewer"]}><NewCandidate /></RequireAuth>} />
               <Route path="ie" element={<RequireAuth roles={["ie_admin"]}><ComingSoon titleKey="nav.ie" /></RequireAuth>} />
               <Route path="audit" element={<ComingSoon titleKey="nav.audit" />} />
             </Route>
