@@ -90,6 +90,7 @@ class ExtractedProfile(Base):
     projects: Mapped[list] = mapped_column(JSONType, default=list)
     education: Mapped[list] = mapped_column(JSONType, default=list)
     experience: Mapped[list] = mapped_column(JSONType, default=list)
+    certificates: Mapped[list] = mapped_column(JSONType, default=list)
     section_status: Mapped[dict] = mapped_column(JSONType, default=dict)
     unsupported_skills: Mapped[list] = mapped_column(JSONType, default=list)
     warnings: Mapped[list] = mapped_column(JSONType, default=list)

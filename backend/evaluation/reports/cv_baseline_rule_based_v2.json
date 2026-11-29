@@ -1,5 +1,5 @@
 {
-  "extractor": "rule_based_v1",
+  "extractor": "rule_based_v2",
   "cases": 40,
   "contract_failures": {},
   "grounding_failures": {},

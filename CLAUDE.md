@@ -6,7 +6,7 @@ Team: 4 Software Engineers (SWE) + 2 Industrial Engineers (IE). IE owns `/rubric
 ## 0. Authoritative project reference
 Read [project_guide.md](project_guide.md) before any non-trivial work. It defines Phase 1 scope vs. Phase 2 deferrals, the IE decision model (weighted-sum MCDM, sensitivity and counterfactual-invariance protocol), the target database schema, the target REST contract (`/api/v1/...`, consent gating, override + audit log), team roles, and the 10-week plan.
 - If this file and the guide disagree, the guide wins; flag the conflict to the team instead of silently choosing.
-- Phase 0 (foundation) is done: shared ORM schema, Pydantic contracts, `/api/v1` routes, consent gating, audit log helper, rubric validation. Endpoints still returning **501** are owned by feature branches: `parse-cv` (feat/cv-extraction), `override` and `PUT /rubrics/active` (feat/scoring-rubric). `analyze-interview` is implemented (recordings are stored under `STORAGE_PATH/candidates/<id>/interview/` via `app/storage.py`). Auth/RBAC is not implemented yet (feat/scoring-rubric).
+- Phase 0 (foundation) is done: shared ORM schema, Pydantic contracts, `/api/v1` routes, consent gating, audit log helper, rubric validation. Endpoints still returning **501** are owned by feature branches: `override` and `PUT /rubrics/active` (feat/scoring-rubric). `parse-cv` and `analyze-interview` are implemented (files are stored under `STORAGE_PATH/candidates/<id>/{cv,interview}/` via `app/storage.py`). Auth/RBAC is not implemented yet (feat/scoring-rubric).
 - Additional exclusion from the guide: natural-language fluency is not scored unless explicitly justified as a core job requirement.
 
 ## 0.1 Technology decisions (approved)

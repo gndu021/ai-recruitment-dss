@@ -4,7 +4,7 @@ Every item returned by any extractor (rule-based or LLM) must quote the raw CV t
 verbatim. Items that fail this check must be rejected or marked not_verified.
 """
 
-SECTIONS = ("skills", "projects", "education", "experience", "unsupported_skills")
+SECTIONS = ("skills", "projects", "education", "experience", "certificates", "unsupported_skills")
 
 
 def _refs(profile: dict):
