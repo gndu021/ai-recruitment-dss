@@ -38,19 +38,41 @@ npm run dev                 # http://localhost:5173
 ```
 API docs: http://localhost:8000/docs · Validate the scoring model: `python -m app.modules.scoring_engine ../rubrics/scoring_model.json`
 
+## Accounts and roles
+Two roles, no sign-up or password-reset screens (accounts are created by an administrator):
+
+| Role | Can |
+|---|---|
+| `hr_reviewer` | create candidates, upload CVs and interviews, score, override criterion scores (reason required) |
+| `ie_admin` | change scoring weights (`PUT /rubrics/active`, reason required) |
+
+Separation of duties: whoever sets the weights cannot change individual candidates' data or scores. Both roles can read the audit log.
+
+```bash
+cd backend
+python -m app.users create alice --role hr_reviewer --full-name "Alice"   # asks for a password
+python -m app.users create ie1 --role ie_admin
+python -m app.users list | set-password <user> | deactivate <user>
+```
+Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Authorization: Bearer <token>`; in Swagger use **Authorize**. Set `JWT_SECRET` in `.env` (long random string). Read endpoints stay open until the frontend has a login screen (`AUTH_REQUIRED_FOR_READS=false`); every write endpoint already requires a token.
+
 ## API (`/api/v1`, see `project_guide.md` section 5)
+🔓 open read (until `AUTH_REQUIRED_FOR_READS=true`) · 👤 `hr_reviewer` · 🛠 `ie_admin` · 👥 either role
+
 | Method | Path | Status |
 |---|---|---|
 | GET | `/health` | ✅ includes DB check |
-| GET | `/rubrics/active` | ✅ |
-| PUT | `/rubrics/active` | 501 → feat/scoring-rubric |
-| GET / POST | `/candidates` | ✅ POST requires `consent_verified: true` |
+| POST | `/auth/login` · GET `/auth/me` | ✅ JWT login, current user |
+| GET | `/rubrics/active` · `/rubrics` | ✅ 🔓 active model, version history |
+| PUT | `/rubrics/active` | ✅ 🛠 change component/criterion weights; creates version `<file version>+w<n>`, audit-logged with reason |
+| GET | `/audit-logs` | ✅ 👥 filter by `entity_type`, `entity_id`, `action`, `actor` |
+| GET / POST | `/candidates` | ✅ 🔓 / 👤 POST requires `consent_verified: true` |
 | GET | `/candidates/{id}` · `/candidates/{id}/evaluation` | ✅ |
-| POST | `/candidates/{id}/parse-cv` | ✅ multipart: `file` (PDF/TXT) **or** `cv_text`; local column-aware text extraction → rule-based parser (English + Turkish) → snippet verification |
-| POST | `/candidates/{id}/analyze-interview` | ✅ multipart: `file` (audio/video) **or** `transcript_text`; ffmpeg → Whisper → speaker turns → observations (≈30-60 s per recording, needs `OPENAI_API_KEY`) |
+| POST | `/candidates/{id}/parse-cv` | ✅ 👤 multipart: `file` (PDF/TXT) **or** `cv_text`; local column-aware text extraction → rule-based parser (English + Turkish) → snippet verification |
+| POST | `/candidates/{id}/analyze-interview` | ✅ 👤 multipart: `file` (audio/video) **or** `transcript_text`; ffmpeg → Whisper → speaker turns → observations (≈30-60 s per recording, needs `OPENAI_API_KEY`) |
 | GET | `/candidates/{id}/interview-media` | ✅ stored recording for playback (supports range requests) |
-| POST | `/candidates/{id}/score` | ✅ persists breakdown + audit log |
-| PATCH | `/candidates/{id}/override` | 501 → feat/scoring-rubric |
+| POST | `/candidates/{id}/score` | ✅ 👤 persists breakdown + audit log |
+| PATCH | `/candidates/{id}/override` | ✅ 👤 change one criterion score (or set it to not verified) with a reason; scores recomputed, previous value + reviewer stored |
 | POST | `/scoring/simulate` | ✅ stateless what-if for weight sliders |
 
 ## Database & migrations

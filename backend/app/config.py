@@ -27,5 +27,13 @@ STT_VOCABULARY_PROMPT = os.getenv("STT_VOCABULARY_PROMPT", (
     "transaction, index, cache, hash map, Git, branch, pull request, CI, unit test, Python, Java, "
     "JavaScript, React, Docker, endpoint, JSON, log, debug, O(1)."))
 
+# Auth (light JWT, two roles). JWT_SECRET must be set outside local development; without it a
+# random secret is generated per process (tokens then stop working after a restart).
+JWT_SECRET = os.getenv("JWT_SECRET")
+JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "480"))
+PASSWORD_HASH_ITERATIONS = int(os.getenv("PASSWORD_HASH_ITERATIONS", "600000"))
+# Read endpoints stay open until the login screen exists (feat/frontend-ui); set to true then.
+AUTH_REQUIRED_FOR_READS = os.getenv("AUTH_REQUIRED_FOR_READS", "false").lower() == "true"
+
 API_V1_PREFIX = "/api/v1"
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")

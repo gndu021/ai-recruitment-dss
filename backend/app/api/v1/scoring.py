@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from ...models import RubricConfig
+from ...auth import reader
+from ...models import RubricConfig, User
 from ...modules.scoring_engine import ScoringError, score_model
 from ...schemas.evaluation import EvaluationRead, SimulateRequest
 from ..deps import get_active_rubric, model_as_dict
@@ -37,7 +38,8 @@ def run_engine(rubric: RubricConfig, ratings: dict, weights=None, component_weig
 
 
 @router.post("/simulate", response_model=EvaluationRead)
-def simulate(body: SimulateRequest, rubric: RubricConfig = Depends(get_active_rubric)):
+def simulate(body: SimulateRequest, rubric: RubricConfig = Depends(get_active_rubric),
+             _: User | None = Depends(reader)):
     """Stateless what-if scoring for the live weight-sensitivity sliders. Nothing is persisted."""
     result = run_engine(rubric, body.ratings, body.weights, body.component_weights)
     return to_evaluation(result, component_payload(result), rubric_id=rubric.id)

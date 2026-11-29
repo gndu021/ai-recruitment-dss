@@ -11,15 +11,22 @@ from .modules.scoring_engine import flatten_criteria, load_scoring_model
 
 
 def sync_rubric_from_file(db: Session) -> RubricConfig:
-    """Activate the scoring model files' version if it is not already the active one.
+    """Activate the scoring model files' version the first time it is seen.
 
     /rubrics/scoring_model.json (+ its component rubrics) is the IE-owned source of truth;
     bumping its "version" creates and activates a new RubricConfig row (old rows are kept).
+    A version that is already stored is not re-activated, so weight changes made through
+    PUT /rubrics/active (versions "<file version>+w<n>") survive restarts.
     """
     definition = load_scoring_model(config.SCORING_MODEL_PATH)
     active = db.scalar(select(RubricConfig).where(RubricConfig.is_active.is_(True)))
-    if active and active.rubric_key == definition["model_id"] and active.version == definition["version"]:
-        return active
+    known = db.scalar(select(RubricConfig).where(RubricConfig.rubric_key == definition["model_id"],
+                                                 RubricConfig.version == definition["version"]))
+    if known is not None:
+        if active is None:
+            known.is_active = True
+            db.commit()
+        return active or known
 
     role = db.scalar(select(JobRole).where(JobRole.title == definition["role"]))
     if role is None:

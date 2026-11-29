@@ -1,20 +1,12 @@
 """POST /candidates/{id}/parse-cv."""
 import pytest
-from fastapi.testclient import TestClient
 
 from app import config
 from app.database import SessionLocal
-from app.main import app
 from app.models import AuditLog
 
 API = "/api/v1"
 V2 = config.SAMPLE_DATA / "ie_dataset_v2"
-
-
-@pytest.fixture(scope="module")
-def client():
-    with TestClient(app) as c:
-        yield c
 
 
 @pytest.fixture

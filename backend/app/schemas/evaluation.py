@@ -12,6 +12,15 @@ Rating = Annotated[float, Field(ge=0, le=100)]
 ComponentRatings = dict[str, dict[str, Rating | None]]
 
 
+class OverrideInfo(BaseModel):
+    """Last reviewer override of a criterion (full history is in the audit log)."""
+    previous_score: Rating | None
+    by: str
+    role: str
+    reason: str
+    at: datetime
+
+
 class CriterionScore(BaseModel):
     criterion_id: str
     component_id: str
@@ -21,6 +30,7 @@ class CriterionScore(BaseModel):
     weighted_contribution: float | None = None
     status: Literal["scored", "not_verified"]
     evidence: list[dict] = []
+    override: OverrideInfo | None = None
 
 
 class ComponentScore(BaseModel):
@@ -46,7 +56,7 @@ class SimulateRequest(BaseModel):
 
 
 class OverrideRequest(BaseModel):
-    """PATCH /candidates/{id}/override body (implemented in feat/scoring-rubric)."""
+    """PATCH /candidates/{id}/override body. human_final_score null = not_verified."""
     component_id: str
     criterion_id: str
     human_final_score: Rating | None
