@@ -47,7 +47,8 @@ API docs: http://localhost:8000/docs · Validate the scoring model: `python -m a
 | GET / POST | `/candidates` | ✅ POST requires `consent_verified: true` |
 | GET | `/candidates/{id}` · `/candidates/{id}/evaluation` | ✅ |
 | POST | `/candidates/{id}/parse-cv` | 501 → feat/cv-extraction |
-| POST | `/candidates/{id}/analyze-interview` | 501 → feat/interview-analysis |
+| POST | `/candidates/{id}/analyze-interview` | ✅ multipart: `file` (audio/video) **or** `transcript_text`; ffmpeg → Whisper → speaker turns → observations (≈30-60 s per recording, needs `OPENAI_API_KEY`) |
+| GET | `/candidates/{id}/interview-media` | ✅ stored recording for playback (supports range requests) |
 | POST | `/candidates/{id}/score` | ✅ persists breakdown + audit log |
 | PATCH | `/candidates/{id}/override` | 501 → feat/scoring-rubric |
 | POST | `/scoring/simulate` | ✅ stateless what-if for weight sliders |

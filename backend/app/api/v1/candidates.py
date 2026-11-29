@@ -1,10 +1,16 @@
-from fastapi import APIRouter, Depends, HTTPException
+import json
+import mimetypes
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ... import audit
+from ... import audit, config, storage
 from ...database import get_db
-from ...models import Candidate, CandidateStatus, EvaluationScore, RubricConfig
+from ...models import Candidate, CandidateStatus, EvaluationScore, InterviewAnalysis, RubricConfig
+from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
+                                           transcribe)
 from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead
 from ...schemas.evaluation import EvaluationRead, OverrideRequest, ScoreRequest
 from ..deps import get_active_rubric, get_candidate, not_implemented
@@ -81,10 +87,85 @@ def parse_cv_endpoint(candidate: Candidate = Depends(get_candidate)):
     not_implemented("feat/cv-extraction")
 
 
+def _run_stt(media_path) -> tuple[list[dict], dict]:
+    try:
+        return transcribe(media_path, api_key=config.OPENAI_API_KEY, model=config.OPENAI_STT_MODEL,
+                          language=config.STT_LANGUAGE, prompt=config.STT_VOCABULARY_PROMPT)
+    except AudioError as e:
+        raise HTTPException(422, f"Could not read the recording: {e}") from e
+    except SttError as e:
+        if not config.OPENAI_API_KEY:
+            raise HTTPException(503, "Speech-to-text is not configured (OPENAI_API_KEY missing)") from e
+        raise HTTPException(502, str(e)) from e
+
+
 @router.post("/{candidate_id}/analyze-interview", response_model=CandidateDetail)
-def analyze_interview_endpoint(candidate: Candidate = Depends(get_candidate)):
-    """Upload recording, ffmpeg -> Whisper, rubric observations with timestamps."""
-    not_implemented("feat/interview-analysis")
+def analyze_interview_endpoint(file: UploadFile | None = File(None), transcript_text: str | None = Form(None),
+                               candidate: Candidate = Depends(get_candidate),
+                               rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db)):
+    """multipart/form-data with either `file` (audio/video recording) or `transcript_text`
+    ('[HH:MM:SS] Speaker: text' lines). Recording: stored under STORAGE_PATH, ffmpeg -> 16 kHz mono
+    mp3 -> Whisper -> speaker turns -> rubric observations. Replaces any previous analysis."""
+    if (file is None) == (not transcript_text):
+        raise HTTPException(422, "Send exactly one of `file` (recording) or `transcript_text`")
+    if not candidate.consent_verified:
+        raise HTTPException(403, "consent_verified is required before processing interview media")
+    rubric_dict = {"criteria": rubric.criteria, "excluded_criteria": rubric.excluded_criteria}
+
+    media_sha256 = stt_model = None
+    if file is not None:
+        folder = storage.interview_dir(candidate.id)
+        tmp, media_sha256 = storage.save_upload(file, folder, "recording", storage.INTERVIEW_MEDIA_EXTENSIONS)
+        try:
+            segments, raw = _run_stt(tmp)
+        except HTTPException:
+            tmp.unlink(missing_ok=True)
+            raise
+        if not segments:
+            tmp.unlink(missing_ok=True)
+            raise HTTPException(422, "No speech was recognised in the recording")
+        final = storage.commit_upload(tmp, "recording")
+        (folder / "whisper_response.json").write_text(json.dumps(raw, ensure_ascii=False) + "\n", encoding="utf-8")
+        candidate.interview_media_path = storage.relative(final)
+        stt_model = raw.get("model")
+        analysis = analyze_segments(segments, rubric_dict)
+    else:
+        analysis = analyze_interview(transcript_text, rubric_dict)
+        if not analysis["transcript_segments"]:
+            raise HTTPException(422, "No '[HH:MM:SS] Speaker: text' lines found in transcript_text")
+
+    previous = candidate.interview_analysis
+    before = ({"segments": len(previous.transcript_segments), "observations": len(previous.rubric_observations)}
+              if previous else None)
+    if previous is None:
+        previous = candidate.interview_analysis = InterviewAnalysis()
+    previous.transcript_segments = analysis["transcript_segments"]
+    previous.rubric_observations = analysis["rubric_observations"]
+    db.flush()
+    segments = analysis["transcript_segments"]
+    audit.record(db, entity_type="interview_analysis", entity_id=previous.id, action="interview_analyzed",
+                 before=before, after={
+                     "source": "recording" if file is not None else "transcript", "media_sha256": media_sha256,
+                     "stt_model": stt_model, "segments": len(segments),
+                     "observations": len(analysis["rubric_observations"]),
+                     "segments_flagged": sum(bool(s.get("uncertainty_reasons")) for s in segments),
+                     "model_version": rubric.version})
+    db.commit()
+    db.refresh(candidate)
+    return get_candidate_detail(candidate)
+
+
+@router.get("/{candidate_id}/interview-media")
+def interview_media(candidate: Candidate = Depends(get_candidate)):
+    """Stored interview recording for playback (evidence timestamps seek into it)."""
+    if not candidate.interview_media_path:
+        raise HTTPException(404, "No interview recording stored for this candidate")
+    path = storage.resolve(candidate.interview_media_path)
+    if not path.is_file():
+        raise HTTPException(404, "Stored file not found")
+    media_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    return FileResponse(path, media_type=media_type, filename=f"{candidate.anonymized_code}{path.suffix}",
+                        content_disposition_type="inline")
 
 
 @router.post("/{candidate_id}/score", response_model=EvaluationRead)

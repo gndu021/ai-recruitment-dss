@@ -9,5 +9,6 @@ alembic>=1.13
 pdfplumber>=0.11
 pypdf>=5.0
 openai>=1.40
+python-multipart>=0.0.9
 # dataset tooling (sample_data/ie_dataset_v2/generator)
 edge-tts>=7.0

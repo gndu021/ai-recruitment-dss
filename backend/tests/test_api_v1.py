@@ -112,7 +112,7 @@ def test_unknown_candidate_404(client):
 
 
 @pytest.mark.parametrize("method,path", [
-    ("post", "/parse-cv"), ("post", "/analyze-interview"), ("patch", "/override")])
+    ("post", "/parse-cv"), ("patch", "/override")])
 def test_feature_branch_stubs_return_501(client, method, path):
     cid = client.get(f"{API}/candidates").json()[0]["id"]
     body = {"component_id": "cv", "criterion_id": "projects", "human_final_score": 50, "reason": "test reason"}
