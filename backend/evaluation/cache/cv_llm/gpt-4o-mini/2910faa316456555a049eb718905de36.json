@@ -1,0 +1,106 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 483,
+  "prompt_tokens": 1340,
+  "total_tokens": 1823,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Kotlin",
+    "quote": "• Kotlin"
+   },
+   {
+    "name": "Java",
+    "quote": "• Java"
+   },
+   {
+    "name": "SQL",
+    "quote": "• SQL"
+   },
+   {
+    "name": "Android",
+    "quote": "• Android"
+   },
+   {
+    "name": "Jetpack Compose",
+    "quote": "• Jetpack Compose"
+   },
+   {
+    "name": "Room",
+    "quote": "• Room"
+   },
+   {
+    "name": "Retrofit",
+    "quote": "• Retrofit"
+   },
+   {
+    "name": "Git",
+    "quote": "• Git"
+   },
+   {
+    "name": "Firebase",
+    "quote": "• Firebase"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Servis Bakım Takip",
+    "block_quote": "Servis Bakım Takip\nKotlin · Room · Compose\nAraç bakım hatırlatmaları, çoklu araç kaydı ve çevrimdışı veri saklamayı geliştirdim; 9 kritik akış için test planı hazırladım.",
+    "tech_stack": [
+     "Kotlin",
+     "Room",
+     "Compose"
+    ],
+    "role_quote": "geliştirdim",
+    "summary_quote": "Araç bakım hatırlatmaları, çoklu araç kaydı ve çevrimdışı veri saklamayı geliştirdim; 9 kritik akış için test planı hazırladım."
+   },
+   {
+    "title": "Yerel Etkinlik Haritası",
+    "block_quote": "Yerel Etkinlik Haritası\nKotlin · REST\nHarita filtrelerini ve ağ hatası durumlarını tasarladım; sahada 12 kullanıcıdan geri bildirim topladım.",
+    "tech_stack": [
+     "Kotlin",
+     "REST"
+    ],
+    "role_quote": "tasarladım",
+    "summary_quote": "Harita filtrelerini ve ağ hatası durumlarını tasarladım; sahada 12 kullanıcıdan geri bildirim topladım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Yazılım Mühendisliği",
+    "quote": "Yazılım Mühendisliği · Mezuniyet: 2025"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Mobil Stajyeri — CepYazılım",
+    "block_quote": "Mobil Stajyeri — CepYazılım\n07.2024 – 08.2024\nMobil ekran performansı ve hata izleme görevlerinde çalıştım.",
+    "summary_quote": "Mobil ekran performansı ve hata izleme görevlerinde çalıştım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Android Uygulama Atölyesi",
+    "quote": "• Android Uygulama Atölyesi —\nbitiş belgesi (2025)"
+   }
+  ]
+ }
+}

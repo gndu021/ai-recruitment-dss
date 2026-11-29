@@ -17,8 +17,11 @@ SEED_SAMPLE_DATA = os.getenv("SEED_SAMPLE_DATA", "true").lower() == "true"
 
 # Provider settings (OpenAI for LLM + Whisper STT). Used by feature branches.
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-OPENAI_LLM_MODEL = os.getenv("OPENAI_LLM_MODEL")
+OPENAI_LLM_MODEL = os.getenv("OPENAI_LLM_MODEL", "gpt-4o-mini")
 OPENAI_STT_MODEL = os.getenv("OPENAI_STT_MODEL", "whisper-1")
+# CV extractor used by POST /candidates/{id}/parse-cv: "rule_based" or "llm" (see
+# backend/evaluation/reports/cv_extractor_comparison.md before switching).
+CV_EXTRACTOR = os.getenv("CV_EXTRACTOR", "rule_based")
 STT_LANGUAGE = os.getenv("STT_LANGUAGE", "tr")
 # Generic software vocabulary passed to Whisper as a spelling hint (e.g. "SQL" instead of "sekule").
 # Deliberately NOT built from rubric keywords, so transcription is not biased towards scored terms.

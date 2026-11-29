@@ -68,7 +68,7 @@ Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Aut
 | GET | `/audit-logs` | ✅ 👥 filter by `entity_type`, `entity_id`, `action`, `actor` |
 | GET / POST | `/candidates` | ✅ 🔓 / 👤 POST requires `consent_verified: true` |
 | GET | `/candidates/{id}` · `/candidates/{id}/evaluation` | ✅ |
-| POST | `/candidates/{id}/parse-cv` | ✅ 👤 multipart: `file` (PDF/TXT) **or** `cv_text`; local column-aware text extraction → rule-based parser (English + Turkish) → snippet verification |
+| POST | `/candidates/{id}/parse-cv` | ✅ 👤 multipart: `file` (PDF/TXT) **or** `cv_text`; optional `extractor` (`rule_based` | `llm`, default `CV_EXTRACTOR`); local column-aware text extraction → extractor → snippet verification. The LLM only receives a minimised copy (e-mail, phone, URLs, age, GPA and injected instructions masked) and falls back to rule-based if the API is unavailable |
 | POST | `/candidates/{id}/analyze-interview` | ✅ 👤 multipart: `file` (audio/video) **or** `transcript_text`; ffmpeg → Whisper → speaker turns → observations (≈30-60 s per recording, needs `OPENAI_API_KEY`) |
 | GET | `/candidates/{id}/interview-media` | ✅ stored recording for playback (supports range requests) |
 | POST | `/candidates/{id}/score` | ✅ 👤 persists breakdown + audit log |
@@ -92,6 +92,12 @@ Measures section/field status accuracy, skill evidence recall, unsupported skill
 cd backend && python -m evaluation.stt_baseline                # offline, uses cached Whisper responses
 cd backend && python -m evaluation.stt_baseline --transcribe   # re-run ffmpeg + Whisper (needs OPENAI_API_KEY)
 ```
+```bash
+cd backend && python -m evaluation.cv_compare                  # rule-based vs LLM on both datasets (offline, cached)
+cd backend && python -m evaluation.cv_compare --call-api       # fill LLM cache misses (needs OPENAI_API_KEY)
+```
+Report: `evaluation/reports/cv_extractor_comparison.md` (v1 accuracy against answer keys; v2 coverage, grounding, rejected LLM items and disagreements for human review).
+
 Compares Whisper + speaker-turn detection on the 12 v2 recordings with the exact ground-truth timing: word error rate, speaker attribution, speaker-change precision/recall and turn start error. Report: `evaluation/reports/stt_baseline_whisper-1.md`.
 
 ## For Industrial Engineers

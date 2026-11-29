@@ -355,9 +355,23 @@ def parse_cv(text: str) -> dict:
     education = _education(text, sections.get("education", []))
     certificates = _certificates(text, sections.get("certificates", []))
 
-    usage_lines = project_lines + experience_lines
+    found = {"skills": skills, "projects": projects, "education": education, "experience": experience,
+             "certificates": certificates}
+    usage = [(ln.start, ln.end) for ln in project_lines + experience_lines]
+    return finalize_profile(text, found, usage, warnings, EXTRACTOR)
+
+
+def finalize_profile(text: str, found: dict, usage_spans: list[tuple[int, int]], warnings: list[dict],
+                     extractor: str, extraction_confidence: float | None = None) -> dict:
+    """Signals derived the same way for every extractor (rule-based or LLM): skill usage
+    evidence, unsupported skills / keyword stuffing, section status and not_verified gaps.
+
+    found: {skills, projects, education, experience, certificates} with grounded snippets.
+    usage_spans: (start, end) of project/experience lines where listed skills may be used.
+    """
+    skills, projects = found["skills"], found["projects"]
     for skill in skills:
-        skill["evidence"] = [_ref(text, ln.start, ln.end) for ln in usage_lines if _mentions(ln.text, [skill["name"]])]
+        skill["evidence"] = [_ref(text, s, e) for s, e in usage_spans if _mentions(text[s:e], [skill["name"]])]
     unsupported = [{"name": s["name"], **_ref(text, s["char_start"], s["char_end"])}
                    for s in skills if not s["evidence"]]
     if len(unsupported) >= STUFFING_MIN_UNSUPPORTED and len(unsupported) / len(skills) >= STUFFING_MIN_RATIO:
@@ -366,8 +380,6 @@ def parse_cv(text: str) -> dict:
                                  [{k: u[k] for k in ("source_snippet", "char_start", "char_end", "page_num")}
                                   for u in unsupported]))
 
-    found = {"skills": skills, "projects": projects, "education": education, "experience": experience,
-             "certificates": certificates}
     section_status = {k: "verified" if v else "not_verified" for k, v in found.items()}
     # Candidate-level gap: a project field that no project establishes (per-project status
     # is always available in field_status).
@@ -392,6 +404,6 @@ def parse_cv(text: str) -> dict:
         "section_status": section_status,
         "unsupported_skills": unsupported,
         "warnings": warnings,
-        "extraction_confidence": None,
-        "extractor": EXTRACTOR,
+        "extraction_confidence": extraction_confidence,
+        "extractor": extractor,
     }

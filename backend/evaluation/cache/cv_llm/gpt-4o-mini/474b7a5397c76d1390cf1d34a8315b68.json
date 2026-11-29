@@ -1,0 +1,106 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 506,
+  "prompt_tokens": 1352,
+  "total_tokens": 1858,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Express",
+    "quote": "Express"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Playwright",
+    "quote": "Playwright"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Atölye Sipariş Yönetimi",
+    "block_quote": "Atölye Sipariş Yönetimi\nReact · Express · PostgreSQL\nSipariş oluşturma, durum akışı ve stok eşleştirme modüllerini tek başıma geliştirdim; 22 e2e senaryosu yazdım ve 15 kullanıcıyla pilot test yaptım.",
+    "tech_stack": [
+     "React",
+     "Express",
+     "PostgreSQL"
+    ],
+    "role_quote": "Sipariş oluşturma, durum akışı ve stok eşleştirme modüllerini tek başıma geliştirdim;",
+    "summary_quote": "Sipariş oluşturma, durum akışı ve stok eşleştirme modüllerini tek başıma geliştirdim; 22 e2e senaryosu yazdım ve 15 kullanıcıyla pilot test yaptım."
+   },
+   {
+    "title": "Teklif Hesaplama Aracı",
+    "block_quote": "Teklif Hesaplama Aracı\nTypeScript · Jest\nFiyat hesaplama kurallarını test ederek yanlış indirim kombinasyonlarını engelledim.",
+    "tech_stack": [
+     "TypeScript",
+     "Jest"
+    ],
+    "role_quote": "Fiyat hesaplama kurallarını test ederek yanlış indirim kombinasyonlarını engelledim.",
+    "summary_quote": "Fiyat hesaplama kurallarını test ederek yanlış indirim kombinasyonlarını engelledim."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Bilgisayar Mühendisliği"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Web Geliştirme Stajyeri — KuzeyKod",
+    "block_quote": "Web Geliştirme Stajyeri — KuzeyKod\n07.2023 – 09.2023\nMüşteri panelindeki form ve rapor ekranları üzerinde çalıştım.",
+    "summary_quote": "Müşteri panelindeki form ve rapor ekranları üzerinde çalıştım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Web API Tasarımı",
+    "quote": "Web API Tasarımı — uygulamalı eğitim (2024)"
+   }
+  ]
+ }
+}

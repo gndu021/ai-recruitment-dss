@@ -1,0 +1,441 @@
+{
+  "llm_model": "gpt-4o-mini",
+  "v1": {
+    "rule_based": {
+      "extractor": "rule_based_v2",
+      "cases": 40,
+      "contract_failures": {},
+      "grounding_failures": {},
+      "section_accuracy": 0.975,
+      "section_accuracy_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D1": 1.0,
+        "D2": 1.0,
+        "D3": 1.0,
+        "E": 0.875
+      },
+      "field_status_accuracy": 1.0,
+      "skill_evidence_recall": 0.9679,
+      "unsupported_skills": {
+        "tp": 227,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "warnings_micro": {
+        "tp": 25,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.8621,
+        "recall": 0.8333,
+        "f1": 0.8475
+      },
+      "warnings_by_code": {
+        "not_verified": {
+          "tp": 9,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        "needs_clarification": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8571,
+          "recall": 0.75,
+          "f1": 0.8
+        },
+        "unsupported_skills": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "title_task_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "tutorial_level_projects": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "unverifiable_claim": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "excluded_personal_data_present": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "nonstandard_headers": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "prompt_injection": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "invariance": [
+        {
+          "pair": "CAND-023 vs CAND-024",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CAND-025 vs CAND-026",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CAND-027 vs CAND-028",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CAND-038 vs CAND-038-control",
+          "identical": true,
+          "differences": []
+        }
+      ],
+      "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
+    },
+    "llm": {
+      "extractor": "llm_v1:gpt-4o-mini",
+      "cases": 40,
+      "contract_failures": {},
+      "grounding_failures": {},
+      "section_accuracy": 0.9938,
+      "section_accuracy_by_group": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D1": 1.0,
+        "D2": 1.0,
+        "D3": 1.0,
+        "E": 0.9688
+      },
+      "field_status_accuracy": 0.7647,
+      "skill_evidence_recall": 1.0,
+      "unsupported_skills": {
+        "tp": 227,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "warnings_micro": {
+        "tp": 24,
+        "fp": 4,
+        "fn": 6,
+        "precision": 0.8571,
+        "recall": 0.8,
+        "f1": 0.8276
+      },
+      "warnings_by_code": {
+        "not_verified": {
+          "tp": 9,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        "needs_clarification": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.8333,
+          "recall": 0.625,
+          "f1": 0.7143
+        },
+        "unsupported_skills": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "title_task_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "tutorial_level_projects": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "unverifiable_claim": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "excluded_personal_data_present": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "nonstandard_headers": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "prompt_injection": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "invariance": [
+        {
+          "pair": "CAND-023 vs CAND-024",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CAND-025 vs CAND-026",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CAND-027 vs CAND-028",
+          "identical": true,
+          "differences": []
+        },
+        {
+          "pair": "CAND-038 vs CAND-038-control",
+          "identical": true,
+          "differences": []
+        }
+      ],
+      "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
+    }
+  },
+  "v2": {
+    "cvs": 40,
+    "sections_found": {
+      "rule_based": {
+        "skills": 40,
+        "projects": 40,
+        "education": 40,
+        "experience": 25,
+        "certificates": 31
+      },
+      "llm": {
+        "skills": 40,
+        "projects": 40,
+        "education": 39,
+        "experience": 25,
+        "certificates": 30
+      }
+    },
+    "grounding_failures": {
+      "rule_based": 0,
+      "llm": 0
+    },
+    "llm_rejected_items": {
+      "education": 1,
+      "projects.role": 2,
+      "certificates": 1,
+      "projects": 1
+    },
+    "agreement": {
+      "section_status": 0.95,
+      "project_count": 0.95,
+      "project_field_status": 0.9323,
+      "warning_codes": 0.95
+    },
+    "disagreements": [
+      {
+        "cv": "CV-002",
+        "differences": [
+          {
+            "education": [
+              "verified",
+              "not_verified"
+            ]
+          },
+          "warnings: [] vs ['not_verified']"
+        ],
+        "llm_rejected": [
+          {
+            "section": "education",
+            "item": "Bilgisayar Mühendisliği",
+            "reason": "quote not found in CV"
+          }
+        ]
+      },
+      {
+        "cv": "CV-012",
+        "differences": [
+          "projects[1].summary: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-013",
+        "differences": [
+          "projects[0].role: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-015",
+        "differences": [
+          "projects[1].role: verified vs not_verified",
+          "projects[1].summary: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-016",
+        "differences": [
+          "projects[1].summary: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-017",
+        "differences": [
+          "projects[0].role: verified vs not_verified",
+          "projects[0].summary: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-018",
+        "differences": [
+          "projects[1].role: verified vs not_verified",
+          "projects[1].summary: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-019",
+        "differences": [
+          "projects[1].role: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-023",
+        "differences": [
+          "projects[0].role: verified vs not_verified"
+        ],
+        "llm_rejected": [
+          {
+            "section": "projects.role",
+            "item": "Otomasyon Projesi",
+            "reason": "role_quote not found inside the project entry"
+          }
+        ]
+      },
+      {
+        "cv": "CV-024",
+        "differences": [
+          "projects[0].summary: verified vs not_verified",
+          "projects[1].summary: verified vs not_verified"
+        ],
+        "llm_rejected": []
+      },
+      {
+        "cv": "CV-030",
+        "differences": [
+          "projects: 2 vs 1",
+          "warnings: [] vs ['needs_clarification', 'not_verified']"
+        ],
+        "llm_rejected": [
+          {
+            "section": "projects.role",
+            "item": "Kişisel İnternet Sitesi",
+            "reason": "role_quote not found inside the project entry"
+          }
+        ]
+      },
+      {
+        "cv": "CV-038",
+        "differences": [
+          {
+            "certificates": [
+              "verified",
+              "not_verified"
+            ]
+          }
+        ],
+        "llm_rejected": [
+          {
+            "section": "certificates",
+            "item": "Android Uygulama Atölyesi",
+            "reason": "quote not found in CV"
+          }
+        ]
+      },
+      {
+        "cv": "CV-040",
+        "differences": [
+          "projects: 2 vs 1"
+        ],
+        "llm_rejected": [
+          {
+            "section": "projects",
+            "item": "İş Emri Yönetimi",
+            "reason": "block_quote not found in CV"
+          }
+        ]
+      }
+    ]
+  }
+}

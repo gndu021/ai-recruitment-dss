@@ -1,0 +1,79 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 234,
+  "prompt_tokens": 1111,
+  "total_tokens": 1345,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "HTML",
+    "quote": "HTML"
+   },
+   {
+    "name": "CSS",
+    "quote": "CSS"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Blog Website",
+    "block_quote": "Blog Website - I made a blog website with HTML and CSS.",
+    "tech_stack": [
+     "HTML",
+     "CSS"
+    ],
+    "role_quote": "I made a blog website",
+    "summary_quote": "I made a blog website with HTML and CSS."
+   },
+   {
+    "title": "Weather Widget",
+    "block_quote": "Weather Widget - I built a weather widget in JavaScript using a free API.",
+    "tech_stack": [
+     "JavaScript"
+    ],
+    "role_quote": "I built a weather widget",
+    "summary_quote": "I built a weather widget in JavaScript using a free API."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Information Systems",
+    "quote": "B.Sc. in Information Systems"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Cashier, Harbor Market (Jun 2023 – Present)",
+    "block_quote": "Cashier, Harbor Market (Jun 2023 – Present) - I served customers and handled payments.",
+    "summary_quote": "I served customers and handled payments."
+   }
+  ],
+  "certificates": []
+ }
+}

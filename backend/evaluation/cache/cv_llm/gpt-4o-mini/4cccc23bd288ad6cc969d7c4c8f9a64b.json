@@ -1,0 +1,78 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 189,
+  "prompt_tokens": 1115,
+  "total_tokens": 1304,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "HTML",
+    "quote": "HTML"
+   },
+   {
+    "name": "CSS",
+    "quote": "CSS"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Inventory Tracker",
+    "block_quote": "Inventory Tracker - A Django and PostgreSQL app developed by our team of four.",
+    "tech_stack": [
+     "Django",
+     "PostgreSQL"
+    ],
+    "role_quote": null,
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Library Assistant",
+    "block_quote": "Library Assistant, Riverside State College (Sep 2022 – May 2025) - I managed book returns and helped students find resources.",
+    "summary_quote": "I managed book returns and helped students find resources."
+   }
+  ],
+  "certificates": []
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 383,
+  "prompt_tokens": 1270,
+  "total_tokens": 1653,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "PHP",
+    "quote": "PHP"
+   },
+   {
+    "name": "Swift",
+    "quote": "Swift"
+   },
+   {
+    "name": "Kotlin",
+    "quote": "Kotlin"
+   },
+   {
+    "name": "Spring",
+    "quote": "Spring"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "Flask",
+    "quote": "Flask"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Angular",
+    "quote": "Angular"
+   },
+   {
+    "name": "Vue",
+    "quote": "Vue"
+   },
+   {
+    "name": "MySQL",
+    "quote": "MySQL"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "MongoDB",
+    "quote": "MongoDB"
+   },
+   {
+    "name": "Oracle",
+    "quote": "Oracle"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Blog Uygulaması",
+    "block_quote": "Blog Uygulaması\nBlog ana sayfası ve oturum açma ekranları tasarladım.",
+    "tech_stack": [],
+    "role_quote": "tasarladım",
+    "summary_quote": "Blog ana sayfası ve oturum açma ekranları tasarladım."
+   },
+   {
+    "title": "Sosyal Ağ Projesi",
+    "block_quote": "Sosyal Ağ Projesi\nÜç kişilik ekiple sosyal ağ projesi geliştirdik.",
+    "tech_stack": [],
+    "role_quote": null,
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "Bilgisayar Mühendisliği",
+    "field": null,
+    "quote": "Bilgisayar Mühendisliği"
+   }
+  ],
+  "experience": [],
+  "certificates": [
+   {
+    "name": "HTML/CSS Kursu",
+    "quote": "• HTML/CSS Kursu — katılım\n(2024)"
+   },
+   {
+    "name": "Yazılım Kariyer Günü",
+    "quote": "• Yazılım Kariyer Günü — katılım\n(2023)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 195,
+  "prompt_tokens": 1120,
+  "total_tokens": 1315,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "HTML",
+    "quote": "HTML"
+   },
+   {
+    "name": "CSS",
+    "quote": "CSS"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "PHP",
+    "quote": "PHP"
+   },
+   {
+    "name": "MySQL",
+    "quote": "MySQL"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "E-commerce Website",
+    "block_quote": "E-commerce Website - I built an online store for a small business.",
+    "tech_stack": [],
+    "role_quote": "I built",
+    "summary_quote": "I built an online store for a small business."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Part-time Sales Assistant",
+    "block_quote": "Part-time Sales Assistant, Maplewood Hardware (Sep 2022 – May 2024) - I helped customers in the store and updated product labels.",
+    "summary_quote": "I helped customers in the store and updated product labels."
+   }
+  ],
+  "certificates": []
+ }
+}

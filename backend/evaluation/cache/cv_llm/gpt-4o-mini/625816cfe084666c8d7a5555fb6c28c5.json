@@ -1,0 +1,104 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 452,
+  "prompt_tokens": 1229,
+  "total_tokens": 1681,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Express",
+    "quote": "Express"
+   },
+   {
+    "name": "MongoDB",
+    "quote": "MongoDB"
+   },
+   {
+    "name": "Jest",
+    "quote": "Jest"
+   },
+   {
+    "name": "JWT",
+    "quote": "JWT"
+   },
+   {
+    "name": "Netlify",
+    "quote": "Netlify"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Neighborhood Tool Library",
+    "block_quote": "Neighborhood Tool Library - I designed and built a full-stack JavaScript app with React, Node.js and Express where neighbours lend tools to each other. I modelled loans in MongoDB, added JWT login and wrote Jest tests for the API. About 60 households used it during a pilot.",
+    "tech_stack": [
+     "React",
+     "Node.js",
+     "Express",
+     "MongoDB",
+     "JWT",
+     "Jest"
+    ],
+    "role_quote": "I designed and built a full-stack JavaScript app with React, Node.js and Express where neighbours lend tools to each other.",
+    "summary_quote": "I modelled loans in MongoDB, added JWT login and wrote Jest tests for the API."
+   },
+   {
+    "title": "Bus Arrival Board",
+    "block_quote": "Bus Arrival Board - I created a TypeScript single-page app that polls a public transit API and shows arrivals for the nearest stops. I cached responses to stay within the rate limit and deployed it on Netlify.",
+    "tech_stack": [
+     "TypeScript",
+     "Netlify"
+    ],
+    "role_quote": "I created a TypeScript single-page app that polls a public transit API and shows arrivals for the nearest stops.",
+    "summary_quote": "I cached responses to stay within the rate limit and deployed it on Netlify."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Web Developer Intern, Lumenway Studio (Jun 2025 – Sep 2025)",
+    "block_quote": "Web Developer Intern, Lumenway Studio (Jun 2025 – Sep 2025) - I built reusable React components for a client dashboard and fixed accessibility issues found in an audit.",
+    "summary_quote": "I built reusable React components for a client dashboard and fixed accessibility issues found in an audit."
+   }
+  ],
+  "certificates": []
+ }
+}

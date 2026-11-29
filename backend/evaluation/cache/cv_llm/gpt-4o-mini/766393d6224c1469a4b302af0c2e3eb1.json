@@ -1,0 +1,82 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 357,
+  "prompt_tokens": 1132,
+  "total_tokens": 1489,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "Vue.js",
+    "quote": "Vue.js"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Express",
+    "quote": "Express"
+   },
+   {
+    "name": "MongoDB",
+    "quote": "MongoDB"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Gym Class Booking",
+    "block_quote": "Gym Class Booking - I built a Vue.js front end and an Express API with MongoDB so that members of a local gym can book classes; about 40 members used it in a trial.",
+    "tech_stack": [
+     "Vue.js",
+     "Express",
+     "MongoDB"
+    ],
+    "role_quote": "I built a Vue.js front end and an Express API with MongoDB so that members of a local gym can book classes; about 40 members used it in a trial.",
+    "summary_quote": "I built a Vue.js front end and an Express API with MongoDB so that members of a local gym can book classes; about 40 members used it in a trial."
+   },
+   {
+    "title": "Markdown Notes",
+    "block_quote": "Markdown Notes - I created a Node.js command-line tool that converts Markdown notes into a searchable HTML page.",
+    "tech_stack": [
+     "Node.js"
+    ],
+    "role_quote": "I created a Node.js command-line tool that converts Markdown notes into a searchable HTML page.",
+    "summary_quote": "I created a Node.js command-line tool that converts Markdown notes into a searchable HTML page."
+   }
+  ],
+  "education": [],
+  "experience": [
+   {
+    "title": "Freelance Web Developer (Jan 2025 – Present)",
+    "block_quote": "Freelance Web Developer (Jan 2025 – Present) - I build small websites for local businesses and manage the code in Git.",
+    "summary_quote": "I build small websites for local businesses and manage the code in Git."
+   }
+  ],
+  "certificates": []
+ }
+}

@@ -11,7 +11,7 @@ from ...auth import reader, reviewer
 from ...database import get_db
 from ...models import (Candidate, CandidateStatus, EvaluationScore, ExtractedProfile, InterviewAnalysis, RubricConfig,
                        User, utcnow)
-from ...modules.cv_parser import extract_pdf_text, parse_cv, verify_snippets
+from ...modules.cv_parser import LlmExtractionError, extract_cv_llm, extract_pdf_text, parse_cv, verify_snippets
 from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
                                            transcribe)
 from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead
@@ -100,15 +100,34 @@ def _cv_text_from_file(path) -> str:
         raise HTTPException(422, "Text CV must be UTF-8 encoded") from e
 
 
+def _extract(text: str, extractor: str) -> tuple[dict, dict]:
+    """Run the chosen extractor. The LLM extractor falls back to the rule-based one when the
+    API is unavailable; the reason is returned for the audit log."""
+    if extractor == "llm":
+        try:
+            profile, meta = extract_cv_llm(text, api_key=config.OPENAI_API_KEY, model=config.OPENAI_LLM_MODEL)
+            return profile, {"model": meta["model"], "prompt_version": meta["prompt_version"],
+                             "rejected_items": len(meta["rejected"]), "usage": meta.get("usage")}
+        except LlmExtractionError as e:
+            return parse_cv(text), {"fallback_from": "llm", "error": str(e)[:300]}
+    return parse_cv(text), {}
+
+
 @router.post("/{candidate_id}/parse-cv", response_model=CandidateDetail)
 def parse_cv_endpoint(file: UploadFile | None = File(None), cv_text: str | None = Form(None),
+                      extractor: str | None = Form(None),
                       candidate: Candidate = Depends(get_candidate), db: Session = Depends(get_db),
                       user: User = Depends(reviewer)):
-    """multipart/form-data with either `file` (PDF or UTF-8 TXT) or `cv_text`. Text is extracted
-    locally (column-aware for PDFs), parsed into ExtractedProfileData and every snippet is
-    verified against the raw text before anything is stored. Replaces any previous profile."""
+    """multipart/form-data with either `file` (PDF or UTF-8 TXT) or `cv_text`, optional
+    `extractor` ("rule_based" | "llm", default CV_EXTRACTOR). Text is extracted locally
+    (column-aware for PDFs); the LLM only sees a minimised copy (contact data, age, GPA masked).
+    Every snippet is verified against the raw text before anything is stored. Replaces any
+    previous profile."""
     if (file is None) == (not cv_text):
         raise HTTPException(422, "Send exactly one of `file` (PDF/TXT) or `cv_text`")
+    extractor = extractor or config.CV_EXTRACTOR
+    if extractor not in ("rule_based", "llm"):
+        raise HTTPException(422, "extractor must be 'rule_based' or 'llm'")
     if not candidate.consent_verified:
         raise HTTPException(403, "consent_verified is required before processing a CV")
 
@@ -127,7 +146,7 @@ def parse_cv_endpoint(file: UploadFile | None = File(None), cv_text: str | None 
             tmp.unlink(missing_ok=True)
         raise HTTPException(422, "No text found in the CV (scanned image PDFs need OCR, which is not supported)")
 
-    profile = parse_cv(text)
+    profile, extraction_meta = _extract(text, extractor)
     problems = verify_snippets(profile, text)
     if problems:   # never store ungrounded evidence (project_guide.md 2.2 rule 4)
         if tmp:
@@ -151,7 +170,8 @@ def parse_cv_endpoint(file: UploadFile | None = File(None), cv_text: str | None 
                  before=before, **_actor(user), after={
                      "source": "file" if file is not None else "text", "file_sha256": sha256,
                      "extractor": profile["extractor"], "section_status": profile["section_status"],
-                     "warnings": [w["code"] for w in profile["warnings"]], "characters": len(text)})
+                     "warnings": [w["code"] for w in profile["warnings"]], "characters": len(text),
+                     "requested_extractor": extractor, **extraction_meta})
     db.commit()
     db.refresh(candidate)
     return get_candidate_detail(candidate)

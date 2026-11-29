@@ -1,0 +1,107 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 590,
+  "prompt_tokens": 1382,
+  "total_tokens": 1972,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Kotlin",
+    "quote": "Kotlin"
+   },
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "Android SDK",
+    "quote": "Android SDK"
+   },
+   {
+    "name": "Jetpack Compose",
+    "quote": "Jetpack Compose"
+   },
+   {
+    "name": "Room",
+    "quote": "Room"
+   },
+   {
+    "name": "Retrofit",
+    "quote": "Retrofit"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "Firebase",
+    "quote": "Firebase"
+   }
+  ],
+  "projects": [
+   {
+    "title": "İlaç Hatırlatma Uygulaması",
+    "block_quote": "İlaç Hatırlatma Uygulaması\nKotlin · Room · Compose\nBildirim zamanlama, yerel veri saklama ve erişilebilir arayüzü geliştirdim; 6 farklı Android cihazda akış testleri gerçekleştirdim.",
+    "tech_stack": [
+     "Kotlin",
+     "Room",
+     "Compose"
+    ],
+    "role_quote": "Bildirim zamanlama, yerel veri saklama ve erişilebilir arayüzü geliştirdim; 6 farklı Android cihazda akış testleri gerçekleştirdim.",
+    "summary_quote": "Bildirim zamanlama, yerel veri saklama ve erişilebilir arayüzü geliştirdim; 6 farklı Android cihazda akış testleri gerçekleştirdim."
+   },
+   {
+    "title": "Kampüs Servis Takibi",
+    "block_quote": "Kampüs Servis Takibi\nKotlin · Retrofit · Maps SDK\nHarita üzerinde güzergâh ve tahmini varış ekranı hazırladım; bağlantı kesildiğinde son kayıtlı veriyi gösteren önbellek ekledim.",
+    "tech_stack": [
+     "Kotlin",
+     "Retrofit",
+     "Maps SDK"
+    ],
+    "role_quote": "Harita üzerinde güzergâh ve tahmini varış ekranı hazırladım; bağlantı kesildiğinde son kayıtlı veriyi gösteren önbellek ekledim.",
+    "summary_quote": "Harita üzerinde güzergâh ve tahmini varış ekranı hazırladım; bağlantı kesildiğinde son kayıtlı veriyi gösteren önbellek ekledim."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Bilgisayar Mühendisliği · Mezuniyet:"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Mobil Uygulama Stajyeri — Orbis Mobil",
+    "block_quote": "Mobil Uygulama Stajyeri — Orbis Mobil\n08.2024 – 09.2024\nAndroid hata kayıtlarını analiz ettim; ekran durum yönetimi ve küçük UI iyileştirmeleri yaptım.",
+    "summary_quote": "Android hata kayıtlarını analiz ettim; ekran durum yönetimi ve küçük UI iyileştirmeleri yaptım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Android Geliştirme Atölyesi",
+    "quote": "• Android Geliştirme Atölyesi —\nkatılım ve bitirme projesi (2024)"
+   }
+  ]
+ }
+}

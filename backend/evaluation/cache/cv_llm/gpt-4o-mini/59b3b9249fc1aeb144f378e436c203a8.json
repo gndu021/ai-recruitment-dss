@@ -1,0 +1,99 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 407,
+  "prompt_tokens": 1188,
+  "total_tokens": 1595,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "FastAPI",
+    "quote": "FastAPI"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "pytest",
+    "quote": "pytest"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Food Bank Inventory",
+    "block_quote": "Food Bank Inventory - I built a FastAPI and React system that tracks donations for a food bank serving 300 families. I designed the PostgreSQL tables, wrote 45 pytest tests and deployed it with Docker on AWS.",
+    "tech_stack": [
+     "FastAPI",
+     "React",
+     "PostgreSQL",
+     "pytest",
+     "Docker",
+     "AWS"
+    ],
+    "role_quote": "I built a FastAPI and React system that tracks donations for a food bank serving 300 families.",
+    "summary_quote": "I designed the PostgreSQL tables, wrote 45 pytest tests and deployed it with Docker on AWS."
+   },
+   {
+    "title": "Bus Delay Alerts",
+    "block_quote": "Bus Delay Alerts - I created a Python service that checks transit data every minute and sends SMS alerts; 90 students subscribed during the pilot.",
+    "tech_stack": [
+     "Python"
+    ],
+    "role_quote": "I created a Python service that checks transit data every minute and sends SMS alerts; 90 students subscribed during the pilot.",
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Software Developer Intern, Ridgeway Analytics (Jun 2024 – Sep 2024)",
+    "block_quote": "Software Developer Intern, Ridgeway Analytics (Jun 2024 – Sep 2024) - I optimised slow SQL queries, cutting a report's load time from 12 s to 2 s, and reviewed code in Git.",
+    "summary_quote": "I optimised slow SQL queries, cutting a report's load time from 12 s to 2 s, and reviewed code in Git."
+   }
+  ],
+  "certificates": []
+ }
+}

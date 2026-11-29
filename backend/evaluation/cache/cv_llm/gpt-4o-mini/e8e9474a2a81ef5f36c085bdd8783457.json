@@ -1,0 +1,112 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 598,
+  "prompt_tokens": 1239,
+  "total_tokens": 1837,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "FastAPI",
+    "quote": "FastAPI"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "SQLAlchemy",
+    "quote": "SQLAlchemy"
+   },
+   {
+    "name": "pytest",
+    "quote": "pytest"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "GitHub Actions",
+    "quote": "GitHub Actions"
+   },
+   {
+    "name": "REST APIs",
+    "quote": "REST APIs"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Task Tracker API",
+    "block_quote": "Task Tracker API - I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.",
+    "tech_stack": [
+     "FastAPI",
+     "PostgreSQL",
+     "SQLAlchemy",
+     "pytest",
+     "Docker"
+    ],
+    "role_quote": "I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render.",
+    "summary_quote": "I built a REST API with FastAPI and PostgreSQL, designed the database schema with SQLAlchemy, wrote 40 pytest tests and deployed it with Docker on Render."
+   },
+   {
+    "title": "Campus Lost & Found",
+    "block_quote": "Campus Lost & Found - I created a web app where students report lost items. I implemented search with PostgreSQL full-text indexes and set up GitHub Actions to run the tests on every push.",
+    "tech_stack": [
+     "PostgreSQL",
+     "GitHub Actions"
+    ],
+    "role_quote": "I created a web app where students report lost items. I implemented search with PostgreSQL full-text indexes and set up GitHub Actions to run the tests on every push.",
+    "summary_quote": "I created a web app where students report lost items. I implemented search with PostgreSQL full-text indexes and set up GitHub Actions to run the tests on every push."
+   },
+   {
+    "title": "Study Group Matcher",
+    "block_quote": "Study Group Matcher - I wrote a Python script that groups 120 students by schedule and course, documented the algorithm and replaced a manual process for the student union.",
+    "tech_stack": [
+     "Python"
+    ],
+    "role_quote": "I wrote a Python script that groups 120 students by schedule and course, documented the algorithm and replaced a manual process for the student union.",
+    "summary_quote": "I wrote a Python script that groups 120 students by schedule and course, documented the algorithm and replaced a manual process for the student union."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Backend Developer Intern, Brightlane Labs (Jun 2024 – Sep 2024)",
+    "block_quote": "Backend Developer Intern, Brightlane Labs (Jun 2024 – Sep 2024) - I added three REST APIs to the internal billing service, wrote unit tests and used Git for code reviews.",
+    "summary_quote": "I added three REST APIs to the internal billing service, wrote unit tests and used Git for code reviews."
+   }
+  ],
+  "certificates": []
+ }
+}

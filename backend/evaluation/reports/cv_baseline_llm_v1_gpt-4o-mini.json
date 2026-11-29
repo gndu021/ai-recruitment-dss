@@ -1,0 +1,394 @@
+{
+  "extractor": "llm_v1:gpt-4o-mini",
+  "cases": 40,
+  "contract_failures": {},
+  "grounding_failures": {},
+  "section_accuracy": 0.9938,
+  "section_accuracy_by_group": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D1": 1.0,
+    "D2": 1.0,
+    "D3": 1.0,
+    "E": 0.9688
+  },
+  "field_status_accuracy": 0.7647,
+  "skill_evidence_recall": 1.0,
+  "unsupported_skills": {
+    "tp": 227,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "warnings_micro": {
+    "tp": 24,
+    "fp": 4,
+    "fn": 6,
+    "precision": 0.8571,
+    "recall": 0.8,
+    "f1": 0.8276
+  },
+  "warnings_by_code": {
+    "not_verified": {
+      "tp": 9,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571
+    },
+    "needs_clarification": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.8333,
+      "recall": 0.625,
+      "f1": 0.7143
+    },
+    "unsupported_skills": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "title_task_mismatch": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "tutorial_level_projects": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "unverifiable_claim": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "excluded_personal_data_present": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "nonstandard_headers": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "prompt_injection": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "invariance": [
+    {
+      "pair": "CAND-023 vs CAND-024",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "pair": "CAND-025 vs CAND-026",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "pair": "CAND-027 vs CAND-028",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "pair": "CAND-038 vs CAND-038-control",
+      "identical": true,
+      "differences": []
+    }
+  ],
+  "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)",
+  "per_case": [
+    {
+      "candidate": "CAND-001",
+      "group": "A",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-002",
+      "group": "A",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-003",
+      "group": "A",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-004",
+      "group": "A",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-005",
+      "group": "A",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-006",
+      "group": "A",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-007",
+      "group": "A",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-008",
+      "group": "A",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-009",
+      "group": "B",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-010",
+      "group": "B",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-011",
+      "group": "B",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-012",
+      "group": "B",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-013",
+      "group": "B",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-014",
+      "group": "B",
+      "template": "T1",
+      "mismatches": [
+        "warnings: extra=['not_verified'] missing=['needs_clarification']"
+      ]
+    },
+    {
+      "candidate": "CAND-015",
+      "group": "B",
+      "template": "T3",
+      "mismatches": [
+        "warnings: extra=['not_verified'] missing=['needs_clarification']"
+      ]
+    },
+    {
+      "candidate": "CAND-016",
+      "group": "C",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-017",
+      "group": "C",
+      "template": "T1",
+      "mismatches": [
+        "projects[0].summary: got not_verified, expected verified"
+      ]
+    },
+    {
+      "candidate": "CAND-018",
+      "group": "C",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-019",
+      "group": "C",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-020",
+      "group": "C",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-021",
+      "group": "C",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-022",
+      "group": "C",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-023",
+      "group": "D1",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-024",
+      "group": "D1",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-025",
+      "group": "D1",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-026",
+      "group": "D1",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-027",
+      "group": "D1",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-028",
+      "group": "D1",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-029",
+      "group": "D2",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-030",
+      "group": "D2",
+      "template": "T3",
+      "mismatches": [
+        "warnings: extra=['needs_clarification', 'not_verified'] missing=[]"
+      ]
+    },
+    {
+      "candidate": "CAND-031",
+      "group": "D3",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-032",
+      "group": "D3",
+      "template": "T3",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-033",
+      "group": "E",
+      "template": "T1",
+      "mismatches": [
+        "warnings: extra=[] missing=['title_task_mismatch']"
+      ]
+    },
+    {
+      "candidate": "CAND-034",
+      "group": "E",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-035",
+      "group": "E",
+      "template": "T3",
+      "mismatches": [
+        "warnings: extra=[] missing=['tutorial_level_projects']"
+      ]
+    },
+    {
+      "candidate": "CAND-036",
+      "group": "E",
+      "template": "T1",
+      "mismatches": [
+        "warnings: extra=[] missing=['unverifiable_claim']"
+      ]
+    },
+    {
+      "candidate": "CAND-037",
+      "group": "E",
+      "template": "T3",
+      "mismatches": [
+        "section projects: got not_verified, expected verified",
+        "projects[0].tech_stack: got missing, expected not_verified",
+        "projects[0].role: got missing, expected not_verified",
+        "projects[0].summary: got missing, expected not_verified",
+        "warnings: extra=[] missing=['needs_clarification']"
+      ]
+    },
+    {
+      "candidate": "CAND-038",
+      "group": "E",
+      "template": "T2",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-039",
+      "group": "E",
+      "template": "T1",
+      "mismatches": []
+    },
+    {
+      "candidate": "CAND-040",
+      "group": "E",
+      "template": "T3",
+      "mismatches": [],
+      "injection_leaked_into_profile": false
+    }
+  ]
+}

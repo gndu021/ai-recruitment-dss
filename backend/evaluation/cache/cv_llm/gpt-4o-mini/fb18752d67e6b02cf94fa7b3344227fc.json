@@ -1,0 +1,136 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 398,
+  "prompt_tokens": 1280,
+  "total_tokens": 1678,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "C",
+    "quote": "C"
+   },
+   {
+    "name": "C++",
+    "quote": "C++"
+   },
+   {
+    "name": "C#",
+    "quote": "C#"
+   },
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "R",
+    "quote": "R"
+   },
+   {
+    "name": "Ruby",
+    "quote": "Ruby"
+   },
+   {
+    "name": "Go",
+    "quote": "Go"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": ".NET",
+    "quote": ".NET"
+   },
+   {
+    "name": "Spring",
+    "quote": "Spring"
+   },
+   {
+    "name": "Laravel",
+    "quote": "Laravel"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "SQL Server",
+    "quote": "SQL Server"
+   },
+   {
+    "name": "Oracle",
+    "quote": "Oracle"
+   },
+   {
+    "name": "MariaDB",
+    "quote": "MariaDB"
+   },
+   {
+    "name": "Redis",
+    "quote": "Redis"
+   },
+   {
+    "name": "RabbitMQ",
+    "quote": "RabbitMQ"
+   },
+   {
+    "name": "Hadoop",
+    "quote": "Hadoop"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Personel Takip",
+    "block_quote": "Personel Takip\nPersonel kayıtlarının tutulduğu bir yazılım çalışmasına katıldım.",
+    "tech_stack": [],
+    "role_quote": null,
+    "summary_quote": "Personel kayıtlarının tutulduğu bir yazılım çalışmasına katıldım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Yazılım Mühendisliği",
+    "quote": "Yazılım Mühendisliği · Mezuniyet: 2023"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Bilgi İşlem Stajyeri — AltınAdım",
+    "block_quote": "Bilgi İşlem Stajyeri — AltınAdım\n07.2022 – 08.2022\nOfis uygulamalarının kurulumunda destek verdim.",
+    "summary_quote": "Ofis uygulamalarının kurulumunda destek verdim."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Backend Geliştirici Yol Haritası",
+    "quote": "Backend Geliştirici Yol Haritası — katılım (2024)"
+   }
+  ]
+ }
+}

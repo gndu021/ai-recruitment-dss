@@ -1,0 +1,111 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 610,
+  "prompt_tokens": 1362,
+  "total_tokens": 1972,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Dart",
+    "quote": "• Dart"
+   },
+   {
+    "name": "Flutter",
+    "quote": "• Flutter"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "• JavaScript"
+   },
+   {
+    "name": "Firebase",
+    "quote": "• Firebase"
+   },
+   {
+    "name": "SQLite",
+    "quote": "• SQLite"
+   },
+   {
+    "name": "REST API",
+    "quote": "• REST API"
+   },
+   {
+    "name": "Riverpod",
+    "quote": "• Riverpod"
+   },
+   {
+    "name": "Git",
+    "quote": "• Git"
+   },
+   {
+    "name": "Postman",
+    "quote": "• Postman"
+   },
+   {
+    "name": "CI",
+    "quote": "• CI"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Afet Gönüllü Koordinasyon",
+    "block_quote": "Afet Gönüllü Koordinasyon\nFlutter · SQLite · Firebase\nGörev atama ve konum listeleme ekranlarını geliştirdim; çevrimdışı kayıt kuyruğu ekleyip 40 kişilik senaryo testinde senkronizasyon hatalarını azalttım.",
+    "tech_stack": [
+     "Flutter",
+     "SQLite",
+     "Firebase"
+    ],
+    "role_quote": "Görev atama ve konum listeleme ekranlarını geliştirdim; çevrimdışı kayıt kuyruğu ekleyip 40 kişilik senaryo testinde senkronizasyon hatalarını azalttım.",
+    "summary_quote": "Görev atama ve konum listeleme ekranlarını geliştirdim; çevrimdışı kayıt kuyruğu ekleyip 40 kişilik senaryo testinde senkronizasyon hatalarını azalttım."
+   },
+   {
+    "title": "Kampüs Yemekhane Uygulaması",
+    "block_quote": "Kampüs Yemekhane Uygulaması\nFlutter · Dart · REST\nMenü, favori ve bildirim modüllerini geliştirdim; widget testleri ve Android/iOS derleme kontrolü yaptım.",
+    "tech_stack": [
+     "Flutter",
+     "Dart",
+     "REST"
+    ],
+    "role_quote": "Menü, favori ve bildirim modüllerini geliştirdim; widget testleri ve Android/iOS derleme kontrolü yaptım.",
+    "summary_quote": "Menü, favori ve bildirim modüllerini geliştirdim; widget testleri ve Android/iOS derleme kontrolü yaptım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Yazılım Mühendisliği",
+    "quote": "Yazılım Mühendisliği · Mezuniyet: 2025"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Mobil Geliştirme Stajyeri — UygulaLab",
+    "block_quote": "Mobil Geliştirme Stajyeri — UygulaLab\n07.2024 – 09.2024\nUygulama yaşam döngüsü ve veri önbellekleme işlerinde ekip çalışmalarına katıldım.",
+    "summary_quote": "Uygulama yaşam döngüsü ve veri önbellekleme işlerinde ekip çalışmalarına katıldım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Flutter Uygulama Geliştirme",
+    "quote": "• Flutter Uygulama Geliştirme — bitirme projesi (2025)"
+   }
+  ]
+ }
+}

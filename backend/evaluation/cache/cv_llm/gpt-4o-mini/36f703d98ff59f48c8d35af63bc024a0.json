@@ -1,0 +1,67 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 151,
+  "prompt_tokens": 1094,
+  "total_tokens": 1245,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Data Project",
+    "block_quote": "Data Project - A project for my database course.",
+    "tech_stack": [],
+    "role_quote": null,
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Tutor",
+    "block_quote": "Tutor, Hillside Learning Center (Jan 2024 – Jun 2026) - I tutored high school students in mathematics.",
+    "summary_quote": "I tutored high school students in mathematics."
+   }
+  ],
+  "certificates": []
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 622,
+  "prompt_tokens": 1375,
+  "total_tokens": 1997,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "Express",
+    "quote": "Express"
+   },
+   {
+    "name": "MongoDB",
+    "quote": "MongoDB"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "Jest",
+    "quote": "Jest"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Gönüllü Eşleştirme Platformu",
+    "block_quote": "Gönüllü Eşleştirme Platformu\nReact · Node.js · PostgreSQL\nİlan oluşturma, başvuru ve moderasyon akışını uçtan uca geliştirdim; 14 bileşen için test yazdım, 35 kullanıcılı pilotta bildirim sorunlarını düzelttim.",
+    "tech_stack": [
+     "React",
+     "Node.js",
+     "PostgreSQL"
+    ],
+    "role_quote": "İlan oluşturma, başvuru ve moderasyon akışını uçtan uca geliştirdim; 14 bileşen için test yazdım, 35 kullanıcılı pilotta bildirim sorunlarını düzelttim.",
+    "summary_quote": "İlan oluşturma, başvuru ve moderasyon akışını uçtan uca geliştirdim; 14 bileşen için test yazdım, 35 kullanıcılı pilotta bildirim sorunlarını düzelttim."
+   },
+   {
+    "title": "Kişisel Finans Panosu",
+    "block_quote": "Kişisel Finans Panosu\nTypeScript · Express · Chart.js\nCSV aktarma ve aylık kategori grafiklerini hazırladım; kullanıcı hatalarını istemci ve sunucu tarafında doğruladım.",
+    "tech_stack": [
+     "TypeScript",
+     "Express",
+     "Chart.js"
+    ],
+    "role_quote": "CSV aktarma ve aylık kategori grafiklerini hazırladım; kullanıcı hatalarını istemci ve sunucu tarafında doğruladım.",
+    "summary_quote": "CSV aktarma ve aylık kategori grafiklerini hazırladım; kullanıcı hatalarını istemci ve sunucu tarafında doğruladım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Bilgisayar Mühendisliği",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Hacettepe Üniversitesi\nBilgisayar Mühendisliği · Mezuniyet: 2025 · **************"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Yazılım Geliştirme Stajyeri — NovaKare Teknoloji",
+    "block_quote": "Yazılım Geliştirme Stajyeri — NovaKare Teknoloji\n06.2024 – 08.2024\nBir müşteri panelinde form doğrulama ve API entegrasyonu görevlerini tamamladım.",
+    "summary_quote": "Bir müşteri panelinde form doğrulama ve API entegrasyonu görevlerini tamamladım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Modern JavaScript Uygulamaları",
+    "quote": "• Modern JavaScript Uygulamaları — proje tabanlı eğitim\n(2024)"
+   }
+  ]
+ }
+}

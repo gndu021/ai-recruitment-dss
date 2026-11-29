@@ -1,0 +1,82 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 311,
+  "prompt_tokens": 1148,
+  "total_tokens": 1459,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Spring Boot",
+    "quote": "Spring Boot"
+   },
+   {
+    "name": "MySQL",
+    "quote": "MySQL"
+   },
+   {
+    "name": "JUnit",
+    "quote": "JUnit"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Course Registration API",
+    "block_quote": "Course Registration API - I built a Spring Boot API for course sign-ups with MySQL and wrote JUnit tests for the main endpoints.",
+    "tech_stack": [
+     "Spring Boot",
+     "MySQL",
+     "JUnit"
+    ],
+    "role_quote": "I built a Spring Boot API for course sign-ups with MySQL and wrote JUnit tests for the main endpoints.",
+    "summary_quote": "I built a Spring Boot API for course sign-ups with MySQL and wrote JUnit tests for the main endpoints."
+   },
+   {
+    "title": "Book Club Website",
+    "block_quote": "Book Club Website - I made a simple website for my book club to list monthly picks.",
+    "tech_stack": [],
+    "role_quote": "I made a simple website for my book club to list monthly picks.",
+    "summary_quote": "I made a simple website for my book club to list monthly picks."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Teaching Assistant",
+    "block_quote": "Teaching Assistant, Pinecrest University (Jan 2025 – Jun 2025) - I helped students debug Java assignments in lab sessions and shared examples through Git.",
+    "summary_quote": "I helped students debug Java assignments in lab sessions and shared examples through Git."
+   }
+  ],
+  "certificates": []
+ }
+}

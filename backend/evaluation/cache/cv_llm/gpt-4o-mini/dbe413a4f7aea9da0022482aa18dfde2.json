@@ -1,0 +1,78 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 251,
+  "prompt_tokens": 1108,
+  "total_tokens": 1359,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "HTML",
+    "quote": "HTML"
+   },
+   {
+    "name": "CSS",
+    "quote": "CSS"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Calculator",
+    "block_quote": "Calculator - I made a calculator web page with HTML, CSS and JavaScript.",
+    "tech_stack": [
+     "HTML",
+     "CSS",
+     "JavaScript"
+    ],
+    "role_quote": "I made a calculator web page with HTML, CSS and JavaScript.",
+    "summary_quote": "I made a calculator web page with HTML, CSS and JavaScript."
+   },
+   {
+    "title": "Portfolio Page",
+    "block_quote": "Portfolio Page - I created a personal portfolio page from a template.",
+    "tech_stack": [],
+    "role_quote": "I created a personal portfolio page from a template.",
+    "summary_quote": "I created a personal portfolio page from a template."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Information Technology",
+    "quote": "B.Sc. in Information Technology"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Retail Associate, Prairie Mart (Jun 2022 – Present)",
+    "block_quote": "Retail Associate, Prairie Mart (Jun 2022 – Present) - I handled the cash register and stocked shelves.",
+    "summary_quote": "I handled the cash register and stocked shelves."
+   }
+  ],
+  "certificates": []
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 348,
+  "prompt_tokens": 1151,
+  "total_tokens": 1499,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "AWS",
+    "quote": "AWS"
+   },
+   {
+    "name": "Azure",
+    "quote": "Azure"
+   },
+   {
+    "name": "GCP",
+    "quote": "GCP"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Kubernetes",
+    "quote": "Kubernetes"
+   },
+   {
+    "name": "OpenShift",
+    "quote": "OpenShift"
+   },
+   {
+    "name": "Ansible",
+    "quote": "Ansible"
+   },
+   {
+    "name": "Terraform",
+    "quote": "Terraform"
+   },
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "C++",
+    "quote": "C++"
+   },
+   {
+    "name": "Embedded C",
+    "quote": "Embedded C"
+   },
+   {
+    "name": "Arduino",
+    "quote": "Arduino"
+   },
+   {
+    "name": "Raspberry Pi",
+    "quote": "Raspberry Pi"
+   },
+   {
+    "name": "IoT",
+    "quote": "IoT"
+   },
+   {
+    "name": "MQTT",
+    "quote": "MQTT"
+   },
+   {
+    "name": "TensorFlow",
+    "quote": "TensorFlow"
+   },
+   {
+    "name": "Keras",
+    "quote": "Keras"
+   },
+   {
+    "name": "Computer Vision",
+    "quote": "Computer Vision"
+   },
+   {
+    "name": "Cybersecurity",
+    "quote": "Cybersecurity"
+   },
+   {
+    "name": "Wireshark",
+    "quote": "Wireshark"
+   },
+   {
+    "name": "Kali Linux",
+    "quote": "Kali Linux"
+   },
+   {
+    "name": "Blockchain",
+    "quote": "Blockchain"
+   },
+   {
+    "name": "Hyperledger",
+    "quote": "Hyperledger"
+   },
+   {
+    "name": "Node.js",
+    "quote": "Node.js"
+   },
+   {
+    "name": "MongoDB",
+    "quote": "MongoDB"
+   }
+  ],
+  "projects": [],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Engineering",
+    "quote": "B.Sc. in Computer Engineering"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Technology Intern, Meridian Solutions (Feb 2025 – May 2025)",
+    "block_quote": "Technology Intern, Meridian Solutions (Feb 2025 – May 2025) - Helped the team with cloud and AI tasks using AWS.",
+    "summary_quote": "Helped the team with cloud and AI tasks using AWS."
+   }
+  ],
+  "certificates": []
+ }
+}

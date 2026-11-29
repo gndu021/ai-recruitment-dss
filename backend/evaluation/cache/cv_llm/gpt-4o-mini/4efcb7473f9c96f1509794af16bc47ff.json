@@ -1,0 +1,83 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 332,
+  "prompt_tokens": 1145,
+  "total_tokens": 1477,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Python",
+    "quote": "Python"
+   },
+   {
+    "name": "Django",
+    "quote": "Django"
+   },
+   {
+    "name": "PostgreSQL",
+    "quote": "PostgreSQL"
+   },
+   {
+    "name": "JavaScript",
+    "quote": "JavaScript"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Recipe Cost Calculator",
+    "block_quote": "Recipe Cost Calculator - I built a Django app that calculates meal costs from ingredient prices stored in PostgreSQL and deployed it for my family's catering business.",
+    "tech_stack": [
+     "Django",
+     "PostgreSQL"
+    ],
+    "role_quote": "I built a Django app that calculates meal costs from ingredient prices stored in PostgreSQL and deployed it for my family's catering business.",
+    "summary_quote": "I built a Django app that calculates meal costs from ingredient prices stored in PostgreSQL and deployed it for my family's catering business."
+   },
+   {
+    "title": "Bird Sighting Map",
+    "block_quote": "Bird Sighting Map - I created a JavaScript map where a local birdwatching group logs sightings.",
+    "tech_stack": [
+     "JavaScript"
+    ],
+    "role_quote": "I created a JavaScript map where a local birdwatching group logs sightings.",
+    "summary_quote": "I created a JavaScript map where a local birdwatching group logs sightings."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Science",
+    "quote": "B.Sc. in Computer Science"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Junior Developer Intern",
+    "block_quote": "Junior Developer Intern, Prairie Data Co. (Jun 2024 – Aug 2024) - I wrote Python scripts to clean customer data and reviewed changes in Git.",
+    "summary_quote": "I wrote Python scripts to clean customer data and reviewed changes in Git."
+   }
+  ],
+  "certificates": []
+ }
+}

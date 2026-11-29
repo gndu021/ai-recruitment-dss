@@ -1,0 +1,107 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 516,
+  "prompt_tokens": 1224,
+  "total_tokens": 1740,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Java",
+    "quote": "Java"
+   },
+   {
+    "name": "Spring Boot",
+    "quote": "Spring Boot"
+   },
+   {
+    "name": "MySQL",
+    "quote": "MySQL"
+   },
+   {
+    "name": "JUnit",
+    "quote": "JUnit"
+   },
+   {
+    "name": "Maven",
+    "quote": "Maven"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Library Booking System",
+    "block_quote": "Library Booking System - I developed a Spring Boot service for reserving study rooms, used MySQL for bookings and wrote 55 JUnit tests that run with Maven on every build.",
+    "tech_stack": [
+     "Spring Boot",
+     "MySQL",
+     "JUnit",
+     "Maven"
+    ],
+    "role_quote": "I developed a Spring Boot service for reserving study rooms",
+    "summary_quote": "I developed a Spring Boot service for reserving study rooms, used MySQL for bookings and wrote 55 JUnit tests that run with Maven on every build."
+   },
+   {
+    "title": "Clinic Queue Display",
+    "block_quote": "Clinic Queue Display - I built a React front end that shows live patient queue numbers and connected it to a Java backend; a local clinic used it for three months.",
+    "tech_stack": [
+     "React",
+     "Java"
+    ],
+    "role_quote": "I built a React front end that shows live patient queue numbers and connected it to a Java backend",
+    "summary_quote": "I built a React front end that shows live patient queue numbers and connected it to a Java backend; a local clinic used it for three months."
+   },
+   {
+    "title": "Expense Splitter",
+    "block_quote": "Expense Splitter - I implemented an algorithm that minimises the number of payments between friends and packaged the app with Docker.",
+    "tech_stack": [
+     "Docker"
+    ],
+    "role_quote": "I implemented an algorithm that minimises the number of payments between friends and packaged the app with Docker",
+    "summary_quote": "I implemented an algorithm that minimises the number of payments between friends and packaged the app with Docker."
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Software Engineering",
+    "quote": "B.Sc. in Software Engineering"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Software Developer Intern, Corvane Systems (Jan 2024 – Jun 2024)",
+    "block_quote": "Software Developer Intern, Corvane Systems (Jan 2024 – Jun 2024) - I fixed more than 20 backend bugs, reviewed pull requests in Git and sped up a slow MySQL query by adding an index.",
+    "summary_quote": "I fixed more than 20 backend bugs, reviewed pull requests in Git and sped up a slow MySQL query by adding an index."
+   }
+  ],
+  "certificates": []
+ }
+}

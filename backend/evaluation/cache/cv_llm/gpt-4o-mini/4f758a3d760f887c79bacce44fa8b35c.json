@@ -1,0 +1,111 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 586,
+  "prompt_tokens": 1361,
+  "total_tokens": 1947,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "C#",
+    "quote": "C#"
+   },
+   {
+    "name": "TypeScript",
+    "quote": "TypeScript"
+   },
+   {
+    "name": "SQL",
+    "quote": "SQL"
+   },
+   {
+    "name": ".NET 8",
+    "quote": ".NET 8"
+   },
+   {
+    "name": "ASP.NET Core",
+    "quote": "ASP.NET Core"
+   },
+   {
+    "name": "React",
+    "quote": "React"
+   },
+   {
+    "name": "SQL Server",
+    "quote": "SQL Server"
+   },
+   {
+    "name": "xUnit",
+    "quote": "xUnit"
+   },
+   {
+    "name": "Git",
+    "quote": "Git"
+   },
+   {
+    "name": "Docker",
+    "quote": "Docker"
+   }
+  ],
+  "projects": [
+   {
+    "title": "İş Emri Yönetimi",
+    "block_quote": "İş Emri Yönetimi\nC# · ASP.NET Core · SQL Server\nÇalışan atama ve öncelik kurallarını API katmanında geliştirdim; 28 xUnit testi, istisna yönetimi ve audit kayıtları oluşturdu.",
+    "tech_stack": [
+     "C#",
+     "ASP.NET Core",
+     "SQL Server"
+    ],
+    "role_quote": "Çalışan atama ve öncelik kurallarını API katmanında geliştirdim; 28 xUnit testi, istisna yönetimi ve audit kayıtları oluşturdu.",
+    "summary_quote": "Çalışan atama ve öncelik kurallarını API katmanında geliştirdim; 28 xUnit testi, istisna yönetimi ve audit kayıtları oluşturdu."
+   },
+   {
+    "title": "Bakım Takvimi",
+    "block_quote": "Bakım Takvimi\nReact · TypeScript · REST\nHaftalık bakım planında çakışan tarihleri kontrol eden arayüz ve servis geliştirdim; 11 kullanıcı senaryosu yazdım.",
+    "tech_stack": [
+     "React",
+     "TypeScript",
+     "REST"
+    ],
+    "role_quote": "Haftalık bakım planında çakışan tarihleri kontrol eden arayüz ve servis geliştirdim; 11 kullanıcı senaryosu yazdım.",
+    "summary_quote": "Haftalık bakım planında çakışan tarihleri kontrol eden arayüz ve servis geliştirdim; 11 kullanıcı senaryosu yazdım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Bilgisayar Mühendisliği",
+    "quote": "Bilgisayar Mühendisliği · Mezuniyet: 2025"
+   }
+  ],
+  "experience": [
+   {
+    "title": "Yazılım Geliştirme Stajyeri — BölgeTek",
+    "block_quote": "Yazılım Geliştirme Stajyeri — BölgeTek\n07.2024 – 09.2024\nERP eklentisi için veri doğrulama ve birim testleri hazırladım.",
+    "summary_quote": "ERP eklentisi için veri doğrulama ve birim testleri hazırladım."
+   }
+  ],
+  "certificates": [
+   {
+    "name": "C# Uygulama Geliştirme",
+    "quote": "C# Uygulama Geliştirme — proje tabanlı program (2025)"
+   }
+  ]
+ }
+}

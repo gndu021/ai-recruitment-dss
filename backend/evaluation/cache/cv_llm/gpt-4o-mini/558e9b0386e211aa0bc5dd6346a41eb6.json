@@ -1,0 +1,62 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 258,
+  "prompt_tokens": 1135,
+  "total_tokens": 1393,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [],
+  "projects": [
+   {
+    "title": "Parking Spot Finder",
+    "block_quote": "Parking Spot Finder - I built a Python and Flask API that shows free spots in a campus parking lot using data from a sensor feed. I wrote pytest tests and deployed it on a university server.",
+    "tech_stack": [
+     "Python",
+     "Flask"
+    ],
+    "role_quote": "I built a Python and Flask API that shows free spots in a campus parking lot using data from a sensor feed.",
+    "summary_quote": "I wrote pytest tests and deployed it on a university server."
+   },
+   {
+    "title": "Discord Study Bot",
+    "block_quote": "Discord Study Bot - I created a bot in JavaScript that reminds study groups about deadlines; three student clubs used it.",
+    "tech_stack": [
+     "JavaScript"
+    ],
+    "role_quote": "I created a bot in JavaScript that reminds study groups about deadlines; three student clubs used it.",
+    "summary_quote": null
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.Sc.",
+    "field": "Computer Engineering",
+    "quote": "B.Sc. in Computer Engineering"
+   }
+  ],
+  "experience": [
+   {
+    "title": "IT Intern, Summit County Office",
+    "block_quote": "IT Intern, Summit County Office (Jun 2024 – Aug 2024) - I automated weekly report emails with Python scripts.",
+    "summary_quote": "I automated weekly report emails with Python scripts."
+   }
+  ],
+  "certificates": []
+ }
+}

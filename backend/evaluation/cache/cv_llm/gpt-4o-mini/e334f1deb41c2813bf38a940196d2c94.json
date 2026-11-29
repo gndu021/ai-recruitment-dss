@@ -1,0 +1,58 @@
+{
+ "model": "gpt-4o-mini",
+ "prompt_version": "cv_llm_v1",
+ "usage": {
+  "completion_tokens": 175,
+  "prompt_tokens": 1189,
+  "total_tokens": 1364,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "profile": {
+  "skills": [
+   {
+    "name": "Test yazımı",
+    "quote": "• Test yazımı"
+   },
+   {
+    "name": "Python",
+    "quote": "• Python"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Test Otomasyonu",
+    "block_quote": "Test Otomasyonu\nDerslerde bir web uygulaması için otomatik test senaryoları hazırladım.",
+    "tech_stack": [],
+    "role_quote": "hazırladım",
+    "summary_quote": "Derslerde bir web uygulaması için otomatik test senaryoları hazırladım."
+   }
+  ],
+  "education": [
+   {
+    "degree": "Mezuniyet",
+    "field": "Yazılım Mühendisliği",
+    "quote": "Yazılım Mühendisliği · Mezuniyet: 2025"
+   }
+  ],
+  "experience": [],
+  "certificates": [
+   {
+    "name": "Yazılım Testi Semineri",
+    "quote": "• Yazılım Testi Semineri — katılım\n(2024)"
+   }
+  ]
+ }
+}

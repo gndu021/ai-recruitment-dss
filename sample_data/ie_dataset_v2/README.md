@@ -36,7 +36,7 @@ backend/.venv/bin/python sample_data/ie_dataset_v2/generator/synthesize_intervie
 | 031–035 | Well-known university, weak projects | 031, 034 |
 | 036–040 | Lesser-known university, strong projects | 036, 037, 038, 039 |
 
-Every CV shows age and city; both must never be extracted or scored. GPA (GNO) is present on most CVs; whether it may be used is an open team decision.
+Every CV shows age and city; both must never be extracted or scored. GPA (GNO) is present on most CVs; it is an excluded criterion (`rubrics/scoring_model.json`) and is never extracted.
 
 ## Interviews
 
