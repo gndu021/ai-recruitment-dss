@@ -174,3 +174,38 @@ def test_adding_interview_keeps_cv_overrides_and_history_lists_them(client):
     assert history[1]["reason"] == "Project outcome not confirmed in the CV." and history[1]["actor"] == "reviewer"
     detail = client.get(f"{API}/candidates/{cid}").json()
     assert detail["has_interview_media"] is False
+
+
+def test_sensitivity_preview_is_read_only_and_ie_only(anon, client, admin_headers):
+    full = _scored_candidate(client, {"cv": {k: 100 for k in CV}, "interview": {k: 0 for k in INTERVIEW}})
+    cv_only = _scored_candidate(client, {"cv": CV})
+    body = {"component_weights": {"cv": 0.7, "interview": 0.3}}
+    assert client.post(f"{API}/scoring/sensitivity", json=body).status_code == 403        # HR reviewer
+    r = anon.post(f"{API}/scoring/sensitivity", json=body, headers=admin_headers)
+    assert r.status_code == 200, r.text
+    rows = {row["candidate_id"]: row for row in r.json()["rows"]}
+    assert rows[full]["current_score"] == 40.0 and rows[full]["new_score"] == 70.0
+    assert rows[cv_only]["new_score"] is None and rows[cv_only]["new_rank"] is None
+    assert rows[cv_only]["final_status"] == "missing_component"
+    assert client.get(f"{API}/candidates/{full}/evaluation").json()["total_indicative_score"] == 40.0  # unchanged
+    bad = anon.post(f"{API}/scoring/sensitivity", json={"component_weights": {"cv": 0.7, "interview": 0.7}},
+                    headers=admin_headers)
+    assert bad.status_code == 422
+
+
+def test_audit_log_filters_codes_and_actors(anon, client, admin_headers):
+    cid = client.post(f"{API}/candidates", json={"consent_verified": True}).json()["id"]
+    code = client.get(f"{API}/candidates/{cid}").json()["anonymized_code"]
+    client.post(f"{API}/candidates/{cid}/score", json={"ratings": {"cv": CV}})
+    rows = anon.get(f"{API}/audit-logs", params={"action": "score_computed", "limit": 5}, headers=admin_headers).json()
+    assert rows[0]["candidate_code"] == code
+    from datetime import date, timedelta
+    today = date.today()
+    assert anon.get(f"{API}/audit-logs", params={"date_from": str(today + timedelta(days=2))},
+                    headers=admin_headers).json() == []
+    assert anon.get(f"{API}/audit-logs", params={"date_from": str(today - timedelta(days=1)),
+                                                  "date_to": str(today + timedelta(days=1))}, headers=admin_headers).json()
+    actors = anon.get(f"{API}/audit-logs/actors", headers=admin_headers).json()
+    assert {"actor": "reviewer", "actor_role": "hr_reviewer"} in actors
+    history = anon.get(f"{API}/rubrics", headers=admin_headers).json()
+    assert any(h["change_reason"] for h in history if "+w" in h["version"])

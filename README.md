@@ -65,7 +65,7 @@ Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Aut
 | POST | `/auth/login` · GET `/auth/me` | ✅ JWT login, current user |
 | GET | `/rubrics/active` · `/rubrics` | ✅ 🔓 active model, version history |
 | PUT | `/rubrics/active` | ✅ 🛠 change component/criterion weights; creates version `<file version>+w<n>`, audit-logged with reason |
-| GET | `/audit-logs` | ✅ 👥 filter by `entity_type`, `entity_id`, `action`, `actor` |
+| GET | `/audit-logs` · `/audit-logs/actors` | ✅ 👥 filter by `entity_type`, `entity_id`, `action`, `actor`, `date_from`, `date_to`; rows about a candidate carry its code |
 | GET / POST | `/candidates` | ✅ 🔓 / 👤 POST requires `consent_verified: true` |
 | GET | `/candidates/{id}` · `/candidates/{id}/evaluation` | ✅ |
 | POST | `/candidates/{id}/parse-cv` | ✅ 👤 multipart: `file` (PDF/TXT) **or** `cv_text`; optional `extractor` (`rule_based` | `llm`, default `CV_EXTRACTOR`); local column-aware text extraction → extractor → snippet verification. The LLM only receives a minimised copy (e-mail, phone, URLs, age, GPA and injected instructions masked) and falls back to rule-based if the API is unavailable |
@@ -75,6 +75,7 @@ Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Aut
 | POST | `/candidates/{id}/score` | ✅ 👤 persists breakdown + audit log |
 | PATCH | `/candidates/{id}/override` | ✅ 👤 change one criterion score (or set it to not verified) with a reason; scores recomputed, previous value + reviewer stored |
 | POST | `/scoring/simulate` | ✅ stateless what-if for weight sliders |
+| POST | `/scoring/sensitivity` | ✅ 🛠 re-run stored evaluations of the active model with candidate weights (old/new final and rank); nothing stored |
 
 ## Database & migrations
 Schema: `backend/app/models.py`; shared Pydantic contracts: `backend/app/schemas/`. Migrations (Alembic) run automatically at startup. After changing models:

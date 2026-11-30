@@ -17,3 +17,9 @@ class AuditLogRead(BaseModel):
     before: dict | None
     after: dict | None
     created_at: datetime
+    candidate_code: str | None = None       # CAND-xxx when the row is about a candidate
+
+
+class AuditActor(BaseModel):
+    actor: str
+    actor_role: str | None

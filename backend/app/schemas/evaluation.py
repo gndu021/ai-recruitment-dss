@@ -55,6 +55,29 @@ class SimulateRequest(BaseModel):
     component_weights: dict[str, float] | None = None
 
 
+class SensitivityRequest(BaseModel):
+    """Candidate weights for the IE what-if check (same shape as PUT /rubrics/active, no reason)."""
+    weights: dict[str, dict[str, float]] | None = None
+    component_weights: dict[str, float] | None = None
+
+
+class SensitivityRow(BaseModel):
+    candidate_id: UUID
+    anonymized_code: str
+    current_score: float | None
+    new_score: float | None
+    final_status: Literal["complete", "incomplete", "missing_component"]
+    current_rank: int | None
+    new_rank: int | None
+
+
+class SensitivityResult(BaseModel):
+    model_version: str
+    rows: list[SensitivityRow]
+    other_versions_exist: bool          # evaluations under older model versions are not included
+    decision_support_only: Literal[True] = True
+
+
 class OverrideRequest(BaseModel):
     """PATCH /candidates/{id}/override body. human_final_score null = not_verified."""
     component_id: str
