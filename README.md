@@ -100,6 +100,12 @@ cd backend && python -m evaluation.cv_compare --call-api       # fill LLM cache 
 ```
 Report: `evaluation/reports/cv_extractor_comparison.md` (v1 accuracy against answer keys; v2 accuracy against the **draft** answer keys awaiting IE review, coverage, grounding, rejected LLM items and disagreements). A single extractor on v2: `python -m evaluation.cv_baseline --dataset ../sample_data/ie_dataset_v2 [--extractor llm]`.
 
+```bash
+cd backend && python -m evaluation.sensitivity_oat               # OAT ±10/±20 % weight sensitivity (reference profiles)
+cd backend && python -m evaluation.sensitivity_oat --source db   # same on reviewer-confirmed scores in the database
+```
+Rank stability (Kendall τ, Spearman ρ, pairs whose order flips, largest score change) for every component and criterion weight (project_guide.md 3.4). Report: `evaluation/reports/sensitivity_oat_<source>.md`.
+
 Compares Whisper + speaker-turn detection on the 12 v2 recordings with the exact ground-truth timing: word error rate, speaker attribution, speaker-change precision/recall and turn start error. Report: `evaluation/reports/stt_baseline_whisper-1.md`.
 
 ## For Industrial Engineers
