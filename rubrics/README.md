@@ -17,6 +17,9 @@ Rules (enforced by the backend at load time and in CI):
 
 Validate: `cd backend && python -m app.modules.scoring_engine ../rubrics/scoring_model.json`
 
+## Open questions for the IE team
+- **Missing experience or certificates sections.** The rule "not verified is never counted as zero; no final score while a criterion is not verified" means a junior candidate whose CV has no experience (or certificates) section gets no final score unless the reviewer rates the criterion after asking in the interview. With the draft v2 answer keys, 5 of the 12 interviewed candidates and 20 of 40 CVs are affected (`backend/evaluation/reports/sensitivity_oat_reference.md`, treatment A vs B). Options: (1) keep the rule, so the reviewer confirms "no experience" in the interview and rates 0-20; (2) make experience/certificates optional (`required` per criterion) and renormalise the CV weights when they are not verified; (3) another rule. Please decide.
+
 ## Changing weights from the application
 An `ie_admin` user can change component and criterion weights with `PUT /api/v1/rubrics/active` (a reason is required). Criteria, bands, exclusions and governance cannot be changed this way; they only change through these files and an IE-reviewed PR.
 - Each change creates and activates a new version `<file version>+w<n>` (e.g. `2.0.0+w1`); old versions stay in `GET /api/v1/rubrics` and every change is in the audit log.
