@@ -66,3 +66,15 @@ export const parseCv = (id, { file, text, extractor }, onProgress) =>
 
 export const analyzeInterview = (id, { file, text }, onProgress) =>
   upload(`/candidates/${id}/analyze-interview`, { file, transcript_text: text }, onProgress);
+
+export const getHistory = (id) => request(`/candidates/${id}/history`);
+export const overrideScore = (id, body) => request(`/candidates/${id}/override`, json("PATCH", body));
+
+/** The recording needs the Authorization header, so it is fetched as a blob for <audio>/<video>. */
+export async function getInterviewMediaUrl(id) {
+  const res = await fetch(`${BASE}/candidates/${id}/interview-media`,
+    { headers: authToken ? { Authorization: `Bearer ${authToken}` } : {} });
+  if (!res.ok) throw new ApiError(`interview-media failed: ${res.status}`, res.status);
+  const blob = await res.blob();
+  return { url: URL.createObjectURL(blob), type: blob.type };
+}

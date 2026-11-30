@@ -70,6 +70,7 @@ Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Aut
 | GET | `/candidates/{id}` · `/candidates/{id}/evaluation` | ✅ |
 | POST | `/candidates/{id}/parse-cv` | ✅ 👤 multipart: `file` (PDF/TXT) **or** `cv_text`; optional `extractor` (`rule_based` | `llm`, default `CV_EXTRACTOR`); local column-aware text extraction → extractor → snippet verification. The LLM only receives a minimised copy (e-mail, phone, URLs, age, GPA and injected instructions masked) and falls back to rule-based if the API is unavailable |
 | POST | `/candidates/{id}/analyze-interview` | ✅ 👤 multipart: `file` (audio/video) **or** `transcript_text`; ffmpeg → Whisper → speaker turns → observations (≈30-60 s per recording, needs `OPENAI_API_KEY`) |
+| GET | `/candidates/{id}/history` | ✅ 🔓 audit rows about one candidate (record, CV, interview, scores, overrides) |
 | GET | `/candidates/{id}/interview-media` | ✅ stored recording for playback (supports range requests) |
 | POST | `/candidates/{id}/score` | ✅ 👤 persists breakdown + audit log |
 | PATCH | `/candidates/{id}/override` | ✅ 👤 change one criterion score (or set it to not verified) with a reason; scores recomputed, previous value + reviewer stored |

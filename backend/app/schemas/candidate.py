@@ -48,6 +48,7 @@ class CandidateSummary(CandidateRead):
 
 class CandidateDetail(CandidateRead):
     cv_text: str | None = None
+    has_interview_media: bool = False        # a recording can be played via /interview-media
     extracted_profile: ExtractedProfileRead | None = None
     interview_analysis: InterviewAnalysisRead | None = None
     evaluation: EvaluationRead | None = None
