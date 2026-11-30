@@ -9,11 +9,12 @@ from sqlalchemy.orm import Session
 from ... import audit, config, storage
 from ...auth import reader, reviewer
 from ...database import get_db
-from ...models import (Candidate, CandidateStatus, EvaluationScore, ExtractedProfile, InterviewAnalysis, RubricConfig,
+from ...models import (AuditLog, Candidate, CandidateStatus, EvaluationScore, ExtractedProfile, InterviewAnalysis, RubricConfig,
                        User, utcnow)
 from ...modules.cv_parser import LlmExtractionError, extract_cv_llm, extract_pdf_text, parse_cv, verify_snippets
 from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
                                            transcribe)
+from ...schemas.audit import AuditLogRead
 from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead, CandidateSummary
 from ...schemas.evaluation import EvaluationRead, OverrideRequest, ScoreRequest
 from ..deps import get_active_rubric, get_candidate
@@ -95,6 +96,7 @@ def create_candidate(body: CandidateCreate, db: Session = Depends(get_db), user:
 @router.get("/{candidate_id}", response_model=CandidateDetail)
 def get_candidate_detail(candidate: Candidate = Depends(get_candidate), _: User | None = Depends(reader)):
     detail = CandidateDetail.model_validate(candidate)
+    detail.has_interview_media = bool(candidate.interview_media_path)
     ev = _latest_evaluation(candidate)
     detail.evaluation = _evaluation_read(ev) if ev else None
     return detail
@@ -106,6 +108,20 @@ def get_evaluation(candidate: Candidate = Depends(get_candidate), _: User | None
     if ev is None:
         raise HTTPException(404, "Candidate has not been scored yet")
     return _evaluation_read(ev)
+
+
+@router.get("/{candidate_id}/history", response_model=list[AuditLogRead])
+def candidate_history(candidate: Candidate = Depends(get_candidate), db: Session = Depends(get_db),
+                      _: User | None = Depends(reader)):
+    """Audit rows about this candidate (record, CV, interview, scores, overrides), newest first."""
+    ids = {str(candidate.id)} | {str(e.id) for e in candidate.evaluations}
+    if candidate.extracted_profile:
+        ids.add(str(candidate.extracted_profile.id))
+    if candidate.interview_analysis:
+        ids.add(str(candidate.interview_analysis.id))
+    actions = ("candidate_created", "cv_parsed", "interview_analyzed", "score_computed", "score_overridden")
+    return db.scalars(select(AuditLog).where(AuditLog.entity_id.in_(ids), AuditLog.action.in_(actions))
+                      .order_by(AuditLog.created_at.desc())).all()
 
 
 def _cv_text_from_file(path) -> str:
@@ -289,10 +305,19 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
 
     ev = db.scalar(select(EvaluationScore).where(EvaluationScore.candidate_id == candidate.id,
                                                   EvaluationScore.rubric_id == rubric.id))
-    previous_ai = ({(c["component_id"], c["criterion_id"]): c.get("ai_suggested_score")
-                    for c in ev.criterion_scores} if ev else {})
+    previous = {(c["component_id"], c["criterion_id"]): c for c in ev.criterion_scores} if ev else {}
+    previous_ai = {k: c.get("ai_suggested_score") for k, c in previous.items()}
     before = {"total_indicative_score": ev.total_indicative_score} if ev else None
     components = component_payload(result, previous_ai)
+    # Keep the last override of a criterion whose score this request leaves unchanged (e.g. when
+    # interview ratings are added later); the full history stays in the audit log.
+    kept_override = False
+    for comp in components:
+        for c in comp["criterion_scores"]:
+            old = previous.get((c["component_id"], c["criterion_id"]))
+            if old and old.get("override") and old.get("human_final_score") == c["human_final_score"]:
+                c["override"] = old["override"]
+                kept_override = True
     if ev is None:
         ev = EvaluationScore(candidate_id=candidate.id, rubric_id=rubric.id)
         db.add(ev)
@@ -300,7 +325,7 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
     ev.component_scores = [{k: v for k, v in comp.items() if k != "criterion_scores"} for comp in components]
     ev.total_indicative_score = result["total_indicative_score"]
     ev.complete = result["complete"]
-    candidate.status = CandidateStatus.scored
+    candidate.status = CandidateStatus.reviewed if kept_override else CandidateStatus.scored
     db.flush()
     audit.record(db, entity_type="evaluation", entity_id=ev.id, action="score_computed", before=before,
                  **_actor(user),

@@ -156,3 +156,21 @@ def test_rubric_update_creates_new_version_and_survives_restart(anon, client, ad
     assert restored["version"].endswith("+w2") and _weights(restored) == (orig_cw, orig_w)
     with SessionLocal() as db:
         assert db.query(RubricConfig).filter_by(is_active=True).count() == 1
+
+
+def test_adding_interview_keeps_cv_overrides_and_history_lists_them(client):
+    cid = _scored_candidate(client, {"cv": CV})
+    client.patch(f"{API}/candidates/{cid}/override", json={
+        "component_id": "cv", "criterion_id": "projects", "human_final_score": 55,
+        "reason": "Project outcome not confirmed in the CV."})
+    cv_now = {**CV, "projects": 55}
+    body = client.post(f"{API}/candidates/{cid}/score", json={"ratings": {"cv": cv_now, "interview": INTERVIEW}}).json()
+    assert body["final_status"] == "complete"
+    assert _criterion(body, "cv", "projects")["override"]["previous_score"] == 90
+    assert client.get(f"{API}/candidates/{cid}").json()["status"] == "reviewed"
+    history = client.get(f"{API}/candidates/{cid}/history").json()
+    assert [h["action"] for h in history] == ["score_computed", "score_overridden", "score_computed",
+                                               "candidate_created"]
+    assert history[1]["reason"] == "Project outcome not confirmed in the CV." and history[1]["actor"] == "reviewer"
+    detail = client.get(f"{API}/candidates/{cid}").json()
+    assert detail["has_interview_media"] is False
