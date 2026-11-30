@@ -188,6 +188,7 @@ class RubricRead(BaseModel):
     approved_by: str
     is_active: bool
     created_at: datetime
+    change_reason: str | None = None        # reason given for a weight change (audit log)
 
 
 class RubricWeightsUpdate(BaseModel):

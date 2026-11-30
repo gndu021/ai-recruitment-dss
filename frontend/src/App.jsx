@@ -4,7 +4,8 @@ import Layout from "./components/Layout.jsx";
 import { LangProvider } from "./i18n.jsx";
 import CandidateDetail from "./pages/CandidateDetail.jsx";
 import Candidates from "./pages/Candidates.jsx";
-import ComingSoon from "./pages/ComingSoon.jsx";
+import AuditLog from "./pages/AuditLog.jsx";
+import IePanel from "./pages/IePanel.jsx";
 import Login from "./pages/Login.jsx";
 import NewCandidate from "./pages/NewCandidate.jsx";
 
@@ -19,8 +20,8 @@ export default function App() {
               <Route index element={<Candidates />} />
               <Route path="candidates/:id" element={<CandidateDetail />} />
               <Route path="new" element={<RequireAuth roles={["hr_reviewer"]}><NewCandidate /></RequireAuth>} />
-              <Route path="ie" element={<RequireAuth roles={["ie_admin"]}><ComingSoon titleKey="nav.ie" /></RequireAuth>} />
-              <Route path="audit" element={<ComingSoon titleKey="nav.audit" />} />
+              <Route path="ie" element={<RequireAuth roles={["ie_admin"]}><IePanel /></RequireAuth>} />
+              <Route path="audit" element={<AuditLog />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

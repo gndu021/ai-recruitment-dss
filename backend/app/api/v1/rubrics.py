@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from ... import audit
 from ...auth import ie_admin, reader
 from ...database import get_db
-from ...models import RubricConfig, User
+from ...models import AuditLog, RubricConfig, User
 from ...modules.scoring_engine import ScoringError, check_weights, flatten_criteria
 from ...schemas.rubric import RubricRead, RubricWeightsUpdate
 from ..deps import get_active_rubric
@@ -36,8 +36,12 @@ def get_active(rubric: RubricConfig = Depends(get_active_rubric), _: User | None
 
 @router.get("", response_model=list[RubricRead])
 def history(db: Session = Depends(get_db), _: User | None = Depends(reader)):
-    """Every scoring model version ever activated (newest first); old versions are kept for audit."""
-    return [to_read(r) for r in db.scalars(select(RubricConfig).order_by(RubricConfig.created_at.desc()))]
+    """Every scoring model version ever activated (newest first) with the reason for each weight
+    change; old versions are kept for audit."""
+    reasons = {row.entity_id: row.reason for row in db.scalars(
+        select(AuditLog).where(AuditLog.action == "rubric_weights_updated"))}
+    return [to_read(r).model_copy(update={"change_reason": reasons.get(str(r.id))})
+            for r in db.scalars(select(RubricConfig).order_by(RubricConfig.created_at.desc()))]
 
 
 @router.put("/active", response_model=RubricRead)

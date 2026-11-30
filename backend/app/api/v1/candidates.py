@@ -18,7 +18,7 @@ from ...schemas.audit import AuditLogRead
 from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead, CandidateSummary
 from ...schemas.evaluation import EvaluationRead, OverrideRequest, ScoreRequest
 from ..deps import get_active_rubric, get_candidate
-from .scoring import component_payload, run_engine
+from .scoring import component_payload, run_engine, stored_ratings
 
 router = APIRouter()
 
@@ -356,12 +356,7 @@ def override(body: OverrideRequest, candidate: Candidate = Depends(get_candidate
     if previous == body.human_final_score:
         raise HTTPException(422, "New score equals the current score; nothing to override")
 
-    status = {c["component_id"]: c["status"] for c in ev.component_scores}
-    ratings: dict[str, dict] = {}
-    for (comp, crit), c in stored.items():
-        if status.get(comp) == "missing" and comp != body.component_id:
-            continue                                   # component still not assessed
-        ratings.setdefault(comp, {})[crit] = {"score": c["human_final_score"], "evidence": c.get("evidence", [])}
+    ratings = stored_ratings(ev, include={body.component_id})
     ratings[body.component_id][body.criterion_id]["score"] = body.human_final_score
     result = run_engine(rubric, ratings)
 

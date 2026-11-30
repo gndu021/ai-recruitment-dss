@@ -78,3 +78,12 @@ export async function getInterviewMediaUrl(id) {
   const blob = await res.blob();
   return { url: URL.createObjectURL(blob), type: blob.type };
 }
+
+export const getRubricHistory = () => request("/rubrics");
+export const updateWeights = (body) => request("/rubrics/active", json("PUT", body));
+export const sensitivity = (body) => request("/scoring/sensitivity", json("POST", body));
+export const getAuditActors = () => request("/audit-logs/actors");
+export const getAuditLogs = (params) => {
+  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null && v !== "" && v !== "all"));
+  return request(`/audit-logs?${qs}`);
+};
