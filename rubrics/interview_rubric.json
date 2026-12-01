@@ -1,6 +1,6 @@
 {
   "rubric_id": "junior_developer_interview",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "component": "interview",
   "owner": "Industrial Engineering team",
   "description": "Technical interview evaluation (stage 2). Source: IE 'Mülakat Soru ve Değerlendirme Anahtarı'. Each dimension is rated 0-100 across the four fixed questions. Do not require exact keywords: justified, technically valid alternatives are accepted. CV information must not flow into the interview score.",
@@ -19,6 +19,8 @@
         "index",
         "indeks",
         "transaction",
+        "transaksiyon",
+        "transeksiyon",
         "atomic",
         "atomik",
         "lock",
@@ -27,6 +29,7 @@
         "because",
         "trade-off"
       ],
+      "note": "Keyword hints only (never a checklist). 'transaksiyon' and 'transeksiyon' are the Turkish spellings speech-to-text produces when 'transaction' is pronounced the Turkish way (voice counterfactual, backend/evaluation/reports/voice_swap_whisper-1.md). Added pending IE review.",
       "scoring_rules": [
         {
           "range": [0, 20],

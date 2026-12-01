@@ -1,7 +1,7 @@
 {
   "source": "reference",
   "date": "2026-12-01",
-  "model_version": "2.1.0",
+  "model_version": "2.2.0",
   "analyses": {
     "final_A": {
       "candidates": 7,

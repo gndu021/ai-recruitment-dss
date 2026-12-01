@@ -21,7 +21,7 @@ INTERVIEW_SCORE = 0.40 * 90 + 0.30 * 80 + 0.20 * 70 + 0.10 * 100                
 
 def test_active_rubric(client):
     r = client.get(f"{API}/rubrics/active").json()
-    assert r["is_active"] and r["version"] == "2.1.0" and r["model_key"] == "junior_developer_two_stage"
+    assert r["is_active"] and r["version"] == "2.2.0" and r["model_key"] == "junior_developer_two_stage"
     assert [(c["id"], c["weight"], len(c["criteria"])) for c in r["components"]] == [("cv", 0.4, 6),
                                                                                     ("interview", 0.6, 4)]
     assert r["job_role_title"] == "Junior Software Developer"

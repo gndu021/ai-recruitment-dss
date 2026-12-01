@@ -53,8 +53,42 @@ def parse_transcript(text: str) -> list[dict]:
     return segments
 
 
+WORD_RE = re.compile(r"\w+")
+EXTRA_TOKENS = 2          # a one-word keyword may be split into up to 3 words ("veritabanı" / "veri tabanı")
+
+
+def _fold(text: str) -> str:
+    """Case-fold for matching; Turkish dotted/dotless i are treated as the same letter."""
+    return text.replace("İ", "i").replace("I", "i").replace("ı", "i").lower()
+
+
 def _keyword_hits(text: str, keywords: list[str]) -> list[str]:
-    return [k for k in keywords if re.search(rf"(?<!\w){re.escape(k)}(?!\w)", text, re.IGNORECASE)]
+    """Rubric keywords found in the text, ignoring case, spaces, hyphens and punctuation inside the
+    keyword, but only on whole words: consecutive words of the text must join to exactly the
+    keyword. "veri tabanı" matches `veritabanı`, "O 1" and "o1" match `O(1)`, "tradeoff" matches
+    `trade-off`; "digit" never matches `git`. Speech-to-text spells compounds either way."""
+    tokens = [_fold(t) for t in WORD_RE.findall(text)]
+    hits = []
+    for k in keywords:
+        parts = [_fold(t) for t in WORD_RE.findall(k)]
+        if not parts:
+            continue
+        target, max_len = "".join(parts), len(parts) + EXTRA_TOKENS
+        found = False
+        for i in range(len(tokens)):
+            joined = ""
+            for j in range(i, min(i + max_len, len(tokens))):
+                joined += tokens[j]
+                if joined == target:
+                    found = True
+                    break
+                if not target.startswith(joined):
+                    break
+            if found:
+                break
+        if found:
+            hits.append(k)
+    return hits
 
 
 def _fallback_criterion(rubric: dict) -> str | None:

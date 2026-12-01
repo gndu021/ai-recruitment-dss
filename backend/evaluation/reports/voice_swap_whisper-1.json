@@ -24,8 +24,9 @@
       "speaker_word_accuracy": 0.957,
       "speaker_review_flag_share": 0.2215,
       "candidate_turns_flagged": 15,
-      "evidence_recall": 0.6702,
-      "evidence_extra": 6,
+      "evidence_recall": 0.9091,
+      "evidence_extra": 1,
+      "keyword_item_recall": 0.732,
       "handover_pause_median_sec": {
         "candidate->interviewer": 2.48,
         "interviewer->candidate": 1.96
@@ -41,8 +42,9 @@
       "speaker_word_accuracy": 0.957,
       "speaker_review_flag_share": 0.2215,
       "candidate_turns_flagged": 15,
-      "evidence_recall": 0.6702,
-      "evidence_extra": 6,
+      "evidence_recall": 0.9091,
+      "evidence_extra": 1,
+      "keyword_item_recall": 0.732,
       "handover_pause_median_sec": {
         "candidate->interviewer": 2.48,
         "interviewer->candidate": 1.96
@@ -58,8 +60,9 @@
       "speaker_word_accuracy": 0.9639,
       "speaker_review_flag_share": 0.366,
       "candidate_turns_flagged": 30,
-      "evidence_recall": 0.6277,
-      "evidence_extra": 3,
+      "evidence_recall": 0.8636,
+      "evidence_extra": 2,
+      "keyword_item_recall": 0.6495,
       "handover_pause_median_sec": {
         "candidate->interviewer": 2.11,
         "interviewer->candidate": 2.08
@@ -99,8 +102,8 @@
         "within_tolerance": true
       },
       "evidence_recall": {
-        "base": 0.6702,
-        "other": 0.6702,
+        "base": 0.9091,
+        "other": 0.9091,
         "gap": 0.0,
         "tolerance": 0.05,
         "sign_test": {
@@ -152,34 +155,36 @@
         "within_tolerance": true
       },
       "evidence_recall": {
-        "base": 0.6702,
-        "other": 0.6277,
-        "gap": -0.0425,
+        "base": 0.9091,
+        "other": 0.8636,
+        "gap": -0.0455,
         "tolerance": 0.05,
         "sign_test": {
-          "higher": 2,
-          "lower": 6,
-          "ties": 4,
-          "p_value": 0.2891
+          "higher": 0,
+          "lower": 1,
+          "ties": 11,
+          "p_value": 1.0
         },
         "within_tolerance": true
       }
     },
     "identical_transcripts": 0,
-    "evidence_agreement_mean": 0.8227,
-    "evidence_agreement_min": 0.6,
+    "evidence_agreement_mean": 0.8486,
+    "evidence_agreement_min": 0.5714,
     "evidence_lost": {
       "technical_accuracy:transaction": 6,
-      "software_fundamentals:veritabanı": 2,
       "technical_accuracy:index": 2,
       "software_fundamentals:karmaşıklık": 1,
+      "software_fundamentals:veritabanı": 1,
+      "technical_accuracy:transeksiyon": 1,
       "software_fundamentals:pull request": 1,
       "technical_accuracy:O bir": 1
     },
     "evidence_gained": {
-      "software_fundamentals:veritabanı": 3,
+      "technical_accuracy:transeksiyon": 6,
       "technical_accuracy:indeks": 2,
-      "software_fundamentals:git": 1
+      "software_fundamentals:git": 1,
+      "technical_accuracy:O(1)": 1
     },
     "speaker_review_flag_share": {
       "base": 0.2215,
@@ -210,18 +215,21 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 12,
-        "evidence_found": 7,
+        "evidence_reference": 7,
+        "evidence_found": 6,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "explanation_clarity:önce",
           "software_fundamentals:veritabanı",
           "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:hash map",
           "technical_accuracy:indeks",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 7,
+        "keyword_items_reference": 12,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -262,15 +270,18 @@
           "interviewer": 1
         },
         "evidence_reference": 5,
-        "evidence_found": 4,
-        "evidence_extra": 1,
+        "evidence_found": 5,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "problem_solving:regresyon",
           "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:indeks",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 5,
+        "keyword_items_reference": 6,
         "handover_pauses": {
           "candidate->interviewer": [
             2.46,
@@ -310,8 +321,8 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 8,
-        "evidence_found": 5,
+        "evidence_reference": 7,
+        "evidence_found": 7,
         "evidence_extra": 1,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -319,8 +330,13 @@
           "problem_solving:log",
           "software_fundamentals:git",
           "software_fundamentals:pull request",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 7,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -368,6 +384,8 @@
         "evidence_items": [
           "problem_solving:metrik"
         ],
+        "keyword_items_found": 1,
+        "keyword_items_reference": 1,
         "handover_pauses": {
           "candidate->interviewer": [
             1.72,
@@ -409,15 +427,20 @@
           "candidate": 2,
           "interviewer": 2
         },
-        "evidence_reference": 8,
-        "evidence_found": 4,
+        "evidence_reference": 7,
+        "evidence_found": 7,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:karmaşıklık",
           "software_fundamentals:test",
-          "software_fundamentals:test"
+          "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.44,
@@ -459,7 +482,7 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 5,
+        "evidence_reference": 4,
         "evidence_found": 3,
         "evidence_extra": 0,
         "evidence_items": [
@@ -467,6 +490,8 @@
           "software_fundamentals:veri yapısı",
           "technical_accuracy:atomik"
         ],
+        "keyword_items_found": 3,
+        "keyword_items_reference": 5,
         "handover_pauses": {
           "candidate->interviewer": [
             2.46,
@@ -508,18 +533,21 @@
           "candidate": 2,
           "interviewer": 2
         },
-        "evidence_reference": 12,
-        "evidence_found": 7,
+        "evidence_reference": 7,
+        "evidence_found": 6,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:git",
           "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
           "technical_accuracy:hash table",
           "technical_accuracy:indeks",
           "technical_accuracy:kilit",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 8,
+        "keyword_items_reference": 12,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -561,9 +589,9 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 7,
-        "evidence_found": 7,
-        "evidence_extra": 1,
+        "evidence_reference": 4,
+        "evidence_found": 4,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:api",
@@ -574,6 +602,8 @@
           "technical_accuracy:kilit",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 8,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -615,20 +645,24 @@
           "candidate": 2,
           "interviewer": 3
         },
-        "evidence_reference": 13,
+        "evidence_reference": 8,
         "evidence_found": 7,
-        "evidence_extra": 2,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "explanation_clarity:önce",
           "software_fundamentals:test",
           "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:atomik",
           "technical_accuracy:hash map",
           "technical_accuracy:index",
           "technical_accuracy:index",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 8,
+        "keyword_items_reference": 14,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -668,8 +702,8 @@
           "candidate": 2,
           "interviewer": 2
         },
-        "evidence_reference": 8,
-        "evidence_found": 7,
+        "evidence_reference": 6,
+        "evidence_found": 5,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -680,6 +714,8 @@
           "technical_accuracy:hash map",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 7,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -719,8 +755,8 @@
           "candidate": 1,
           "interviewer": 2
         },
-        "evidence_reference": 8,
-        "evidence_found": 6,
+        "evidence_reference": 5,
+        "evidence_found": 4,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -730,6 +766,8 @@
           "technical_accuracy:indeks",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -769,9 +807,9 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 7,
+        "evidence_reference": 5,
         "evidence_found": 5,
-        "evidence_extra": 1,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "problem_solving:regresyon",
@@ -780,6 +818,8 @@
           "technical_accuracy:hash map",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 5,
+        "keyword_items_reference": 7,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -821,18 +861,21 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 12,
-        "evidence_found": 7,
+        "evidence_reference": 7,
+        "evidence_found": 6,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "explanation_clarity:önce",
           "software_fundamentals:veritabanı",
           "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:hash map",
           "technical_accuracy:indeks",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 7,
+        "keyword_items_reference": 12,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -873,15 +916,18 @@
           "interviewer": 1
         },
         "evidence_reference": 5,
-        "evidence_found": 4,
-        "evidence_extra": 1,
+        "evidence_found": 5,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "problem_solving:regresyon",
           "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:indeks",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 5,
+        "keyword_items_reference": 6,
         "handover_pauses": {
           "candidate->interviewer": [
             2.46,
@@ -921,8 +967,8 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 8,
-        "evidence_found": 5,
+        "evidence_reference": 7,
+        "evidence_found": 7,
         "evidence_extra": 1,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -930,8 +976,13 @@
           "problem_solving:log",
           "software_fundamentals:git",
           "software_fundamentals:pull request",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 7,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -979,6 +1030,8 @@
         "evidence_items": [
           "problem_solving:metrik"
         ],
+        "keyword_items_found": 1,
+        "keyword_items_reference": 1,
         "handover_pauses": {
           "candidate->interviewer": [
             1.72,
@@ -1020,15 +1073,20 @@
           "candidate": 2,
           "interviewer": 2
         },
-        "evidence_reference": 8,
-        "evidence_found": 4,
+        "evidence_reference": 7,
+        "evidence_found": 7,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:karmaşıklık",
           "software_fundamentals:test",
-          "software_fundamentals:test"
+          "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.44,
@@ -1070,7 +1128,7 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 5,
+        "evidence_reference": 4,
         "evidence_found": 3,
         "evidence_extra": 0,
         "evidence_items": [
@@ -1078,6 +1136,8 @@
           "software_fundamentals:veri yapısı",
           "technical_accuracy:atomik"
         ],
+        "keyword_items_found": 3,
+        "keyword_items_reference": 5,
         "handover_pauses": {
           "candidate->interviewer": [
             2.46,
@@ -1119,18 +1179,21 @@
           "candidate": 2,
           "interviewer": 2
         },
-        "evidence_reference": 12,
-        "evidence_found": 7,
+        "evidence_reference": 7,
+        "evidence_found": 6,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:git",
           "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
           "technical_accuracy:hash table",
           "technical_accuracy:indeks",
           "technical_accuracy:kilit",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 8,
+        "keyword_items_reference": 12,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -1172,9 +1235,9 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 7,
-        "evidence_found": 7,
-        "evidence_extra": 1,
+        "evidence_reference": 4,
+        "evidence_found": 4,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:api",
@@ -1185,6 +1248,8 @@
           "technical_accuracy:kilit",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 8,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -1226,20 +1291,24 @@
           "candidate": 2,
           "interviewer": 3
         },
-        "evidence_reference": 13,
+        "evidence_reference": 8,
         "evidence_found": 7,
-        "evidence_extra": 2,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "explanation_clarity:önce",
           "software_fundamentals:test",
           "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:atomik",
           "technical_accuracy:hash map",
           "technical_accuracy:index",
           "technical_accuracy:index",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 8,
+        "keyword_items_reference": 14,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -1279,8 +1348,8 @@
           "candidate": 2,
           "interviewer": 2
         },
-        "evidence_reference": 8,
-        "evidence_found": 7,
+        "evidence_reference": 6,
+        "evidence_found": 5,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -1291,6 +1360,8 @@
           "technical_accuracy:hash map",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 7,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -1330,8 +1401,8 @@
           "candidate": 1,
           "interviewer": 2
         },
-        "evidence_reference": 8,
-        "evidence_found": 6,
+        "evidence_reference": 5,
+        "evidence_found": 4,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -1341,6 +1412,8 @@
           "technical_accuracy:indeks",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.5,
@@ -1380,9 +1453,9 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 7,
+        "evidence_reference": 5,
         "evidence_found": 5,
-        "evidence_extra": 1,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "problem_solving:regresyon",
@@ -1391,6 +1464,8 @@
           "technical_accuracy:hash map",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 5,
+        "keyword_items_reference": 7,
         "handover_pauses": {
           "candidate->interviewer": [
             2.48,
@@ -1432,7 +1507,7 @@
           "candidate": 2,
           "interviewer": 2
         },
-        "evidence_reference": 12,
+        "evidence_reference": 7,
         "evidence_found": 6,
         "evidence_extra": 0,
         "evidence_items": [
@@ -1440,9 +1515,13 @@
           "explanation_clarity:önce",
           "software_fundamentals:veritabanı",
           "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:hash map",
-          "technical_accuracy:indeks"
+          "technical_accuracy:indeks",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 12,
         "handover_pauses": {
           "candidate->interviewer": [
             2.26,
@@ -1483,14 +1562,19 @@
           "interviewer": 2
         },
         "evidence_reference": 5,
-        "evidence_found": 3,
+        "evidence_found": 5,
         "evidence_extra": 1,
         "evidence_items": [
           "explanation_clarity:önce",
           "problem_solving:regresyon",
           "software_fundamentals:git",
-          "technical_accuracy:indeks"
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 4,
+        "keyword_items_reference": 6,
         "handover_pauses": {
           "candidate->interviewer": [
             1.68,
@@ -1530,8 +1614,8 @@
           "candidate": 3,
           "interviewer": 3
         },
-        "evidence_reference": 8,
-        "evidence_found": 6,
+        "evidence_reference": 7,
+        "evidence_found": 7,
         "evidence_extra": 1,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -1540,8 +1624,12 @@
           "software_fundamentals:git",
           "software_fundamentals:pull request",
           "software_fundamentals:veritabanı",
-          "software_fundamentals:veritabanı"
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.24,
@@ -1589,6 +1677,8 @@
         "evidence_items": [
           "problem_solving:metrik"
         ],
+        "keyword_items_found": 1,
+        "keyword_items_reference": 1,
         "handover_pauses": {
           "candidate->interviewer": [
             2.04,
@@ -1630,14 +1720,17 @@
           "candidate": 3,
           "interviewer": 2
         },
-        "evidence_reference": 8,
-        "evidence_found": 3,
+        "evidence_reference": 7,
+        "evidence_found": 4,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:test",
-          "software_fundamentals:test"
+          "software_fundamentals:test",
+          "software_fundamentals:veritabanı"
         ],
+        "keyword_items_found": 4,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.08,
@@ -1679,7 +1772,7 @@
           "candidate": 3,
           "interviewer": 2
         },
-        "evidence_reference": 5,
+        "evidence_reference": 4,
         "evidence_found": 3,
         "evidence_extra": 0,
         "evidence_items": [
@@ -1687,6 +1780,8 @@
           "software_fundamentals:veri yapısı",
           "technical_accuracy:atomik"
         ],
+        "keyword_items_found": 3,
+        "keyword_items_reference": 5,
         "handover_pauses": {
           "candidate->interviewer": [
             2.08,
@@ -1728,8 +1823,8 @@
           "candidate": 3,
           "interviewer": 3
         },
-        "evidence_reference": 12,
-        "evidence_found": 7,
+        "evidence_reference": 7,
+        "evidence_found": 6,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
@@ -1738,8 +1833,11 @@
           "software_fundamentals:veritabanı",
           "technical_accuracy:hash table",
           "technical_accuracy:indeks",
-          "technical_accuracy:kilit"
+          "technical_accuracy:kilit",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 7,
+        "keyword_items_reference": 12,
         "handover_pauses": {
           "candidate->interviewer": [
             1.98,
@@ -1781,16 +1879,20 @@
           "candidate": 3,
           "interviewer": 3
         },
-        "evidence_reference": 7,
-        "evidence_found": 5,
+        "evidence_reference": 4,
+        "evidence_found": 4,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:api",
           "software_fundamentals:git",
           "software_fundamentals:test",
-          "technical_accuracy:kilit"
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:kilit",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             1.66,
@@ -1832,20 +1934,24 @@
           "candidate": 3,
           "interviewer": 3
         },
-        "evidence_reference": 13,
-        "evidence_found": 9,
+        "evidence_reference": 8,
+        "evidence_found": 7,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "explanation_clarity:önce",
           "software_fundamentals:test",
           "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:O(1)",
           "technical_accuracy:atomik",
           "technical_accuracy:hash map",
           "technical_accuracy:indeks",
           "technical_accuracy:indeks",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 10,
+        "keyword_items_reference": 14,
         "handover_pauses": {
           "candidate->interviewer": [
             2.08,
@@ -1885,17 +1991,20 @@
           "candidate": 3,
           "interviewer": 3
         },
-        "evidence_reference": 8,
-        "evidence_found": 6,
+        "evidence_reference": 6,
+        "evidence_found": 5,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "problem_solving:log",
           "software_fundamentals:test",
+          "technical_accuracy:O(1)",
           "technical_accuracy:atomik",
           "technical_accuracy:hash map",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 6,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             2.2,
@@ -1935,16 +2044,19 @@
           "candidate": 1,
           "interviewer": 1
         },
-        "evidence_reference": 8,
-        "evidence_found": 5,
+        "evidence_reference": 5,
+        "evidence_found": 4,
         "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "software_fundamentals:git",
           "software_fundamentals:test",
           "technical_accuracy:O bir",
-          "technical_accuracy:indeks"
+          "technical_accuracy:indeks",
+          "technical_accuracy:transeksiyon"
         ],
+        "keyword_items_found": 5,
+        "keyword_items_reference": 8,
         "handover_pauses": {
           "candidate->interviewer": [
             1.88,
@@ -1984,9 +2096,9 @@
           "candidate": 2,
           "interviewer": 1
         },
-        "evidence_reference": 7,
+        "evidence_reference": 5,
         "evidence_found": 5,
-        "evidence_extra": 1,
+        "evidence_extra": 0,
         "evidence_items": [
           "explanation_clarity:önce",
           "problem_solving:regresyon",
@@ -1995,6 +2107,8 @@
           "technical_accuracy:hash map",
           "technical_accuracy:transaction"
         ],
+        "keyword_items_found": 5,
+        "keyword_items_reference": 7,
         "handover_pauses": {
           "candidate->interviewer": [
             2.02,
