@@ -7,12 +7,13 @@ export const readerName = (extractor, t) =>
 
 export const AUDIT_ACTIONS = [
   "login", "login_failed", "candidate_created", "cv_parsed", "interview_analyzed", "score_computed",
-  "score_overridden", "rubric_weights_updated", "rubric_activated_from_file", "user_created",
+  "score_overridden", "absence_confirmed", "rubric_weights_updated", "rubric_activated_from_file", "user_created",
   "password_changed", "user_deactivated",
 ];
 
 export const ACTION_TONE = {
   score_overridden: "bg-brand-50 text-brand-dark",
+  absence_confirmed: "bg-brand-50 text-brand-dark",
   score_computed: "bg-info-bg text-info",
   cv_parsed: "bg-teal-bg text-teal",
   interview_analyzed: "bg-teal-bg text-teal",
@@ -43,10 +44,14 @@ function weightChanges(before, after, rubric, t, lang, locale) {
 /** Human-readable details of an audit row (shared by the candidate history and the audit log). */
 export function auditDetail(r, { t, lang, locale, rubric }) {
   const a = r.after || {};
-  const score = (v) => (v == null ? t("status.not_verified") : formatScore(v, locale));
+  const score = (v) => (v == null ? t("status.not_verified")
+    : v === "confirmed_absent" ? t("absence.label") : formatScore(v, locale));
   switch (r.action) {
     case "score_overridden":
       return `${critLabel(rubric, a.criterion, lang)}: ${score(r.before?.score)} → ${score(a.score)}`;
+    case "absence_confirmed":
+      return `${critLabel(rubric, a.criterion, lang)}: ${t("absence.audit", { score: formatScore(a.score, locale) })}`
+        + (a.rule_status === "pending_ie_approval" ? ` · ${t("absence.pending")}` : "");
     case "score_computed": {
       const cs = a.component_scores || {};
       return t("hist.scored", { cv: formatScore(cs.cv, locale), iv: formatScore(cs.interview, locale),

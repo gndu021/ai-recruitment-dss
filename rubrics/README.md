@@ -14,11 +14,19 @@ Rules (enforced by the backend at load time and in CI):
 3. A criterion may only use its own component's evidence (`cv` criteria use CV evidence, `interview` criteria use interview evidence).
 4. Excluded attributes can never be criteria and can never be removed: university prestige, GPA, hobbies, accent, inferred personality, emotional appearance, natural-language fluency, age, city.
 5. Criterion ids are unique across components.
+6. `absence_policy` (optional, CV-only criteria): `absent_score` within 0-20 and `status` `pending_ie_approval` or `ie_approved`.
 
 Validate: `cd backend && python -m app.modules.scoring_engine ../rubrics/scoring_model.json`
 
 ## Open questions for the IE team
-- **Missing experience or certificates sections.** The rule "not verified is never counted as zero; no final score while a criterion is not verified" means a junior candidate whose CV has no experience (or certificates) section gets no final score unless the reviewer rates the criterion after asking in the interview. With the draft v2 answer keys, 5 of the 12 interviewed candidates and 20 of 40 CVs are affected (`backend/evaluation/reports/sensitivity_oat_reference.md`, treatment A vs B). Options: (1) keep the rule, so the reviewer confirms "no experience" in the interview and rates 0-20; (2) make experience/certificates optional (`required` per criterion) and renormalise the CV weights when they are not verified; (3) another rule. Please decide.
+- **Missing experience or certificates sections: absence confirmation rule (implemented, pending your approval).** A candidate whose CV has no experience (or certificates) section used to get no final score, because "not verified" is never counted as zero (5 of the 12 interviewed candidates and 20 of 40 CVs with the draft v2 answer keys). Proposed rule, now in `cv_rubric.json` 1.1.0 as `absence_policy` on `experience` and `certificates`:
+  - The system never fills anything in. A reviewer who has checked the CV may mark the criterion "Not in CV"; it is then rated `absent_score` (default `0`, must be in the lowest band 0-20) instead of staying not verified.
+  - Only criteria that carry an `absence_policy` allow it, and only CV-only criteria may carry one. The interview score is not affected.
+  - Every confirmation is written to the audit log (`absence_confirmed`) with the reviewer, the time and the rule status. The UI shows "Rule pending IE approval" while `status` is `pending_ie_approval`.
+  - Basis: project_guide.md 2.1 rule 4 (missing data is never zero "without reviewer inspection").
+  - Rejected alternative: ignoring the criterion and redistributing its weight. The 0-20 band already means "no relevant experience" / "none".
+  - Effect on rank stability: `backend/evaluation/reports/sensitivity_oat_reference.md`, treatment B.
+  - **Please decide:** approve (set `"status": "ie_approved"`), change `absent_score`, or reject (remove `absence_policy`). Bump the versions in the same PR.
 
 ## Changing weights from the application
 An `ie_admin` user can change component and criterion weights with `PUT /api/v1/rubrics/active` (a reason is required). Criteria, bands, exclusions and governance cannot be changed this way; they only change through these files and an IE-reviewed PR.

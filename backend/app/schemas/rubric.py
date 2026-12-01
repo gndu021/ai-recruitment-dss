@@ -45,6 +45,21 @@ class ScoringRule(BaseModel):
     description: str
 
 
+LOWEST_BAND = STANDARD_BANDS[0]
+
+
+class AbsencePolicy(BaseModel):
+    """IE rule for a CV section that juniors often lack (project_guide.md 2.1 rule 4: missing data
+    is never zero "without reviewer inspection"). A reviewer who has checked the CV may confirm that
+    the section is absent; the criterion is then rated `absent_score` (lowest band) instead of
+    staying not_verified. Never applied automatically."""
+    model_config = ConfigDict(extra="forbid")
+
+    absent_score: float = Field(ge=LOWEST_BAND[0], le=LOWEST_BAND[1])
+    status: Literal["pending_ie_approval", "ie_approved"]
+    note: str | None = None
+
+
 class Criterion(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -56,6 +71,7 @@ class Criterion(BaseModel):
     keywords: list[str] = []
     scoring_rules: list[ScoringRule] = Field(min_length=1)
     missing_data_policy: str | None = None
+    absence_policy: AbsencePolicy | None = None
     note: str | None = None
 
     @field_validator("scoring_rules")
@@ -65,6 +81,13 @@ class Criterion(BaseModel):
         if tuple(r.range for r in ordered) != STANDARD_BANDS:
             raise ValueError(f"scoring_rules must use exactly the standard bands {list(STANDARD_BANDS)}")
         return ordered
+
+    @model_validator(mode="after")
+    def absence_only_for_cv(self) -> "Criterion":
+        # Absence can only be confirmed by looking at the CV; it never applies to interview evidence.
+        if self.absence_policy and self.evidence_sources != ["cv"]:
+            raise ValueError(f"Criterion '{self.id}': absence_policy is only allowed for CV-only criteria")
+        return self
 
 
 class ExcludedCriterion(BaseModel):

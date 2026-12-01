@@ -3,13 +3,15 @@ import { scoreCandidate, simulateScore } from "../../api.js";
 import { bandFor, componentName, criterionName } from "../../criteria.js";
 import { formatScore, formatWeight } from "../../format.js";
 import { useI18n } from "../../i18n.jsx";
-import OverrideModal from "./OverrideModal.jsx";
+import OverrideModal, { ABSENT, AbsenceHint } from "./OverrideModal.jsx";
 import ScoreInput from "./ScoreInput.jsx";
 
-const blank = () => ({ value: "", nv: false });
-const entryDone = (e) => e.nv || (e.value !== "" && Number(e.value) >= 0 && Number(e.value) <= 100);
-const entryTouched = (e) => e.nv || e.value !== "";
-const entryScore = (e) => (e.nv ? null : Number(e.value));
+const blank = () => ({ value: "", nv: false, absent: false });
+const entryDone = (e) => e.nv || e.absent || (e.value !== "" && Number(e.value) >= 0 && Number(e.value) <= 100);
+const entryTouched = (e) => e.nv || e.absent || e.value !== "";
+const entryScore = (e) => (e.absent ? ABSENT : e.nv ? null : Number(e.value));
+/** Reviewer input behind a stored criterion score: number, null or ABSENT. */
+const ratingValue = (cs) => (cs.status === "confirmed_absent" ? ABSENT : cs.human_final_score);
 
 /** Component score, or "incomplete" when a criterion is not verified (the partial sum would mislead). */
 function compScore(comp, t, locale) {
@@ -20,7 +22,8 @@ function compScore(comp, t, locale) {
 }
 
 function BandText({ criterion, componentId, score }) {
-  const { t, lang } = useI18n();
+  const { t, lang, locale } = useI18n();
+  if (score === ABSENT) return <AbsenceHint policy={criterion.absence_policy} t={t} locale={locale} />;
   if (score === null) return <span className="text-[13px] text-ink-700">{t("score.nvHint")}</span>;
   const band = bandFor(criterion, componentId, score, lang);
   if (!band) return <span className="text-[13px] text-ink-600">{t("score.enter")}</span>;
@@ -145,7 +148,8 @@ function ScoreForm({ candidate, rubric, locked, initial, onSaved, onEvidence, on
                         <td className="px-3 py-3.5 text-right tabular-nums">{formatWeight(c.weight, locale)}</td>
                         <td className="px-3 py-2">
                           <ScoreInput id={`s-${c.id}`} value={e.value} nv={e.nv} disabled={disabledComp} compact
-                            onValue={(v) => setEntry(comp.id, c.id, { value: v })} onNv={(nv) => setEntry(comp.id, c.id, { nv })} />
+                            onValue={(v) => setEntry(comp.id, c.id, { value: v })} onNv={(nv) => setEntry(comp.id, c.id, { nv })}
+                            absence={c.absence_policy} absent={e.absent} onAbsent={(absent) => setEntry(comp.id, c.id, { absent })} />
                         </td>
                         <td className="max-w-[320px] px-3 py-3.5">
                           {entryTouched(e) ? <BandText criterion={c} componentId={comp.id} score={entryScore(e)} />
@@ -214,13 +218,15 @@ function ScoreTable({ candidate, rubric, canOverride, onOverride, onEvidence }) 
                     {comp.criterion_scores.map((cs) => {
                       const crit = meta.criteria.find((c) => c.id === cs.criterion_id) || { id: cs.criterion_id, name: cs.criterion_id, scoring_rules: [] };
                       const nv = cs.human_final_score == null;
+                      const absent = cs.status === "confirmed_absent";
                       return (
                         <tr key={cs.criterion_id} className="border-t border-line-soft align-top">
                           <td className="px-6 py-3.5 font-semibold">
                             {criterionName(crit, lang)}
                             {cs.override && (
                               <span className="mt-1 block text-xs font-semibold text-brand-dark">
-                                {t("score.corrected", { prev: cs.override.previous_score ?? t("status.not_verified") })}
+                                {t("score.corrected", { prev: cs.override.previous_score === ABSENT ? t("absence.label")
+                                  : cs.override.previous_score ?? t("status.not_verified") })}
                               </span>
                             )}
                           </td>
@@ -229,11 +235,12 @@ function ScoreTable({ candidate, rubric, canOverride, onOverride, onEvidence }) 
                             {nv ? <span className="rounded-md border border-dashed border-ink-400 px-2 py-[3px] text-xs font-bold text-ink-700">{t("status.not_verified")}</span>
                               : <div className="flex items-center gap-2">
                                   <span className="font-bold tabular-nums">{cs.human_final_score}</span>
-                                  <span aria-hidden="true" className="h-1.5 w-16 overflow-hidden rounded bg-line-soft">
-                                    <span className="block h-full bg-brand" style={{ width: `${cs.human_final_score}%` }} /></span>
+                                  {absent ? <span className="whitespace-nowrap rounded-md bg-line-faint px-2 py-[3px] text-xs font-bold text-ink-700">{t("absence.label")}</span>
+                                    : <span aria-hidden="true" className="h-1.5 w-16 overflow-hidden rounded bg-line-soft">
+                                        <span className="block h-full bg-brand" style={{ width: `${cs.human_final_score}%` }} /></span>}
                                 </div>}
                           </td>
-                          <td className="max-w-[300px] px-3 py-3.5"><BandText criterion={crit} componentId={comp.component_id} score={cs.human_final_score} /></td>
+                          <td className="max-w-[300px] px-3 py-3.5"><BandText criterion={crit} componentId={comp.component_id} score={ratingValue(cs)} /></td>
                           <td className="px-3 py-3.5 text-right font-semibold tabular-nums">{formatScore(cs.weighted_contribution, locale)}</td>
                           <td className="px-3 py-3.5">
                             <button type="button" onClick={() => onEvidence(cs.criterion_id, comp.component_id)}
@@ -243,7 +250,7 @@ function ScoreTable({ candidate, rubric, canOverride, onOverride, onEvidence }) 
                           </td>
                           <td className="px-6 py-3.5 text-right">
                             {canOverride && (
-                              <button type="button" onClick={() => onOverride(meta, crit, cs.human_final_score)}
+                              <button type="button" onClick={() => onOverride(meta, crit, ratingValue(cs))}
                                 className="h-9 whitespace-nowrap rounded-lg border border-line-strong bg-white px-3.5 text-[13px] font-semibold hover:bg-line-faint">
                                 {t("ov.title")}
                               </button>
@@ -275,7 +282,10 @@ export default function ScoringTab({ candidate, rubric, isReviewer, onChanged, o
   const initial = () => Object.fromEntries(rubric.components.map((comp) => [comp.id, Object.fromEntries(comp.criteria.map((c) => {
     const old = ev?.components.find((x) => x.component_id === comp.id);
     const cs = old?.status !== "missing" ? old?.criterion_scores.find((x) => x.criterion_id === c.id) : null;
-    return [c.id, cs ? { value: cs.human_final_score == null ? "" : String(cs.human_final_score), nv: cs.human_final_score == null } : blank()];
+    if (!cs) return [c.id, blank()];
+    // A confirmation is carried over only if the active rubric still allows it for this criterion.
+    if (cs.status === "confirmed_absent") return [c.id, c.absence_policy ? { value: "", nv: false, absent: true } : blank()];
+    return [c.id, { value: cs.human_final_score == null ? "" : String(cs.human_final_score), nv: cs.human_final_score == null, absent: false }];
   }))]));
 
   const saved = () => { setAdding(false); setOverride(null); onChanged(); };

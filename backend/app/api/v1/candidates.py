@@ -18,7 +18,7 @@ from ...schemas.audit import AuditLogRead
 from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead, CandidateSummary
 from ...schemas.evaluation import EvaluationRead, OverrideRequest, ScoreRequest
 from ..deps import get_active_rubric, get_candidate
-from .scoring import component_payload, run_engine, stored_ratings
+from .scoring import component_payload, rating_value, run_engine, stored_ratings
 
 router = APIRouter()
 
@@ -45,6 +45,27 @@ def _evaluation_read(ev: EvaluationScore) -> EvaluationRead:
 
 def _actor(user: User) -> dict:
     return {"actor": user.username, "actor_role": user.role.value}
+
+
+def _record_absences(db: Session, ev: EvaluationScore, components: list[dict], previous: dict, user: User,
+                     model_version: str, reason: str | None = None) -> list[str]:
+    """One audit row per criterion newly confirmed absent by the reviewer. Returns all confirmed ids."""
+    confirmed = []
+    for comp in components:
+        for c in comp["criterion_scores"]:
+            if c["status"] != "confirmed_absent":
+                continue
+            path = f"{c['component_id']}.{c['criterion_id']}"
+            confirmed.append(path)
+            old = previous.get((c["component_id"], c["criterion_id"]))
+            if old and old.get("status") == "confirmed_absent":
+                continue
+            audit.record(db, entity_type="evaluation", entity_id=ev.id, action="absence_confirmed", reason=reason,
+                         before={"criterion": path, "score": rating_value(old) if old else None},
+                         after={"criterion": path, "score": c["human_final_score"],
+                                "rule_status": c.get("absence_rule_status"), "model_version": model_version},
+                         **_actor(user))
+    return confirmed
 
 
 def _latest_evaluation(candidate: Candidate) -> EvaluationScore | None:
@@ -119,7 +140,8 @@ def candidate_history(candidate: Candidate = Depends(get_candidate), db: Session
         ids.add(str(candidate.extracted_profile.id))
     if candidate.interview_analysis:
         ids.add(str(candidate.interview_analysis.id))
-    actions = ("candidate_created", "cv_parsed", "interview_analyzed", "score_computed", "score_overridden")
+    actions = ("candidate_created", "cv_parsed", "interview_analyzed", "score_computed", "score_overridden",
+               "absence_confirmed")
     return db.scalars(select(AuditLog).where(AuditLog.entity_id.in_(ids), AuditLog.action.in_(actions))
                       .order_by(AuditLog.created_at.desc())).all()
 
@@ -315,7 +337,7 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
     for comp in components:
         for c in comp["criterion_scores"]:
             old = previous.get((c["component_id"], c["criterion_id"]))
-            if old and old.get("override") and old.get("human_final_score") == c["human_final_score"]:
+            if old and old.get("override") and rating_value(old) == rating_value(c):
                 c["override"] = old["override"]
                 kept_override = True
     if ev is None:
@@ -327,11 +349,12 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
     ev.complete = result["complete"]
     candidate.status = CandidateStatus.reviewed if kept_override else CandidateStatus.scored
     db.flush()
+    confirmed = _record_absences(db, ev, components, previous, user, rubric.version)
     audit.record(db, entity_type="evaluation", entity_id=ev.id, action="score_computed", before=before,
                  **_actor(user),
                  after={"total_indicative_score": ev.total_indicative_score, "final_status": result["final_status"],
                         "component_scores": {c["component_id"]: c["score"] for c in components},
-                        "model_version": rubric.version})
+                        "confirmed_absent": confirmed, "model_version": rubric.version})
     db.commit()
     db.refresh(ev)
     return _evaluation_read(ev)
@@ -341,7 +364,8 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
 def override(body: OverrideRequest, candidate: Candidate = Depends(get_candidate),
              rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db),
              user: User = Depends(reviewer)):
-    """Reviewer changes one criterion score (null = not_verified) with a mandatory reason.
+    """Reviewer changes one criterion score (null = not_verified, "confirmed_absent" = section
+    confirmed absent in the CV where the rubric allows it) with a mandatory reason.
     The deterministic engine recomputes component and final scores; who, when, why and the
     previous value are stored on the criterion and in the audit log."""
     ev = db.scalar(select(EvaluationScore).where(EvaluationScore.candidate_id == candidate.id,
@@ -352,7 +376,7 @@ def override(body: OverrideRequest, candidate: Candidate = Depends(get_candidate
     key = (body.component_id, body.criterion_id)
     if key not in stored:
         raise HTTPException(422, f"Unknown criterion '{body.criterion_id}' for component '{body.component_id}'")
-    previous = stored[key]["human_final_score"]
+    previous = rating_value(stored[key])
     if previous == body.human_final_score:
         raise HTTPException(422, "New score equals the current score; nothing to override")
 
@@ -377,6 +401,7 @@ def override(body: OverrideRequest, candidate: Candidate = Depends(get_candidate
     ev.reviewer_override_reason = body.reason
     candidate.status = CandidateStatus.reviewed
     db.flush()
+    _record_absences(db, ev, components, stored, user, rubric.version, reason=body.reason)
     audit.record(db, entity_type="evaluation", entity_id=ev.id, action="score_overridden", reason=body.reason,
                  before=before, **_actor(user),
                  after={"criterion": before["criterion"], "score": body.human_final_score,
