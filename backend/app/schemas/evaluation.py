@@ -8,13 +8,17 @@ from pydantic import BaseModel, Field
 from .common import ADVISORY_NOTICE
 
 Rating = Annotated[float, Field(ge=0, le=100)]
+# "confirmed_absent": the reviewer checked the CV and the section is not there. Allowed only for
+# criteria with an absence_policy in the rubric; the engine then uses the rubric's absent_score.
+ConfirmedAbsent = Literal["confirmed_absent"]
+RatingInput = Rating | ConfirmedAbsent | None
 # component_id -> criterion_id -> rating (null = not_verified, never zero)
-ComponentRatings = dict[str, dict[str, Rating | None]]
+ComponentRatings = dict[str, dict[str, RatingInput]]
 
 
 class OverrideInfo(BaseModel):
     """Last reviewer override of a criterion (full history is in the audit log)."""
-    previous_score: Rating | None
+    previous_score: Rating | ConfirmedAbsent | None
     by: str
     role: str
     reason: str
@@ -28,7 +32,8 @@ class CriterionScore(BaseModel):
     ai_suggested_score: Rating | None = None
     human_final_score: Rating | None = None
     weighted_contribution: float | None = None
-    status: Literal["scored", "not_verified"]
+    status: Literal["scored", "not_verified", "confirmed_absent"]
+    absence_rule_status: Literal["pending_ie_approval", "ie_approved"] | None = None
     evidence: list[dict] = []
     override: OverrideInfo | None = None
 
@@ -79,10 +84,11 @@ class SensitivityResult(BaseModel):
 
 
 class OverrideRequest(BaseModel):
-    """PATCH /candidates/{id}/override body. human_final_score null = not_verified."""
+    """PATCH /candidates/{id}/override body. human_final_score null = not_verified,
+    "confirmed_absent" = section confirmed absent in the CV (criteria with an absence_policy only)."""
     component_id: str
     criterion_id: str
-    human_final_score: Rating | None
+    human_final_score: RatingInput
     reason: str = Field(min_length=15)
 
 

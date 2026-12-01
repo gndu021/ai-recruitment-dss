@@ -37,7 +37,7 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 - Every extracted fact or rating must carry evidence: CV → exact `source_snippet` + `char_start/char_end`; interview → `timestamp_start/timestamp_end` (seconds) + verbatim `evidence_quote`.
 - Every CV extractor's output must pass `cv_parser.verify_snippets()` against the raw CV text; ungrounded items are rejected or marked `not_verified`.
 - Never paraphrase in place of the source quote; paraphrase may be added alongside.
-- Missing data is `"not_verified"` — NEVER treated as absence or zero. Scores with unverified criteria are flagged `complete: false`.
+- Missing data is `"not_verified"` — NEVER treated as absence or zero by the system. Scores with unverified criteria are flagged `complete: false`. Only exception: a reviewer may explicitly confirm a CV section as absent (`"confirmed_absent"`) on criteria whose rubric entry has an `absence_policy` (project_guide.md 2.1 rule 4, "without reviewer inspection"); the engine then uses the rubric's `absent_score` and the confirmation is audit-logged.
 - Every score response includes per-criterion breakdown (weight, rating, contribution) and rubric version.
 - Uncertain AI output must carry an `uncertainty` flag with reasons.
 

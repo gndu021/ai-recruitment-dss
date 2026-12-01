@@ -19,8 +19,10 @@ Reference profiles are PROVISIONAL inputs until reviewer scores exist (team tria
 - Interview criteria: midpoint of the IE target range for all four dimensions (the IE answer key
   gives totals only), so interview criterion weights cannot change the order in this data.
 - Criteria the answer key marks not_verified (missing experience/certificates sections) are
-  treated two ways: A = production rule (candidate has no final score and is left out),
-  B = the gap was confirmed absent in the interview and is rated at the lowest band midpoint (10).
+  treated two ways: A = no reviewer confirmation (candidate has no final score and is left out),
+  B = the reviewer confirms the section is absent from the CV (absence rule): the engine rates the
+  criterion with the rubric's absent_score. Only criteria with an absence_policy can be confirmed;
+  any other not_verified criterion stays not_verified.
 """
 import argparse
 import json
@@ -28,14 +30,13 @@ from datetime import date
 from pathlib import Path
 
 from app import config
-from app.modules.scoring_engine import load_scoring_model, score_model
+from app.modules.scoring_engine import CONFIRMED_ABSENT, flatten_criteria, load_scoring_model, score_model
 
 ROOT = Path(__file__).resolve().parents[2]
 V2 = ROOT / "sample_data" / "ie_dataset_v2"
 OUT = Path(__file__).resolve().parent / "reports"
 DELTAS = (-0.20, -0.10, 0.10, 0.20)
 BAND_MID = {"0-20": 10.0, "21-50": 35.5, "51-80": 65.5, "81-100": 90.5}
-ABSENT = 10.0
 
 
 # --- statistics (no external dependency) ----------------------------------------------
@@ -157,12 +158,14 @@ def run(model, profiles, use_final: bool, components: list[str]) -> dict:
 
 # --- data sources -------------------------------------------------------------------------
 def reference_profiles(model, treatment: str) -> tuple[dict, dict]:
-    """treatment "A": not_verified stays None; "B": not_verified -> confirmed absent (10)."""
+    """treatment "A": not_verified stays None; "B": reviewer confirms absence where the rubric allows it."""
+    absence_allowed = {c["id"] for c in flatten_criteria(model) if c.get("absence_policy")}
     iv_ids = [k["id"] for k in next(c for c in model["components"] if c["id"] == "interview")["criteria"]]
     full, cv_only = {}, {}
     for path in sorted((V2 / "answer_keys").glob("CV-*.json")):
         key = json.loads(path.read_text(encoding="utf-8"))
-        cv = {c: (BAND_MID[b] if b in BAND_MID else (ABSENT if treatment == "B" else None))
+        cv = {c: (BAND_MID[b] if b in BAND_MID
+                  else CONFIRMED_ABSENT if treatment == "B" and c in absence_allowed else None)
               for c, b in key["expected_bands"].items()}
         cv_only[key["candidate"]] = {"cv": cv}
         if key["interview"]:
@@ -184,7 +187,8 @@ def db_profiles(model) -> tuple[dict, dict]:
             ratings: dict = {}
             for c in ev.criterion_scores:
                 if status.get(c["component_id"]) != "missing":
-                    ratings.setdefault(c["component_id"], {})[c["criterion_id"]] = c["human_final_score"]
+                    value = CONFIRMED_ABSENT if c.get("status") == "confirmed_absent" else c["human_final_score"]
+                    ratings.setdefault(c["component_id"], {})[c["criterion_id"]] = value
             code = ev.candidate.anonymized_code
             cv_only[code] = {"cv": ratings.get("cv", {})} if "cv" in ratings else None
             full[code] = ratings
@@ -246,8 +250,9 @@ def main() -> None:
     model = load_scoring_model(config.SCORING_MODEL_PATH)
     analyses = {}
     if args.source == "reference":
-        for treatment, label in (("A", "production rule: candidates with not-verified criteria have no final score"),
-                                 ("B", "missing experience/certificates confirmed absent in the interview (rated 10)")):
+        for treatment, label in (("A", "no reviewer confirmation: candidates with not-verified criteria have no final score"),
+                                 ("B", "reviewer confirms missing experience/certificates sections as absent (absence rule, "
+                                       "rubric absent_score)")):
             full, cv_only = reference_profiles(model, treatment)
             for scope, profiles, final, comps in (("final", full, True, ["cv", "interview"]), ("cv", cv_only, False, ["cv"])):
                 res = run(model, profiles, final, comps)

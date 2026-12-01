@@ -4,8 +4,11 @@
     S_i  = sum_k(W_k * S_ik)          final score, sum_k W_k = 1
 
 Criteria without a rating are 'not_verified': they are NOT counted as zero and their
-component is flagged incomplete. A final score is produced only when every required
-component is complete (otherwise e.g. a CV-only pre-evaluation is shown). Optional
+component is flagged incomplete. Only where the rubric gives a criterion an `absence_policy`
+may a reviewer rate it CONFIRMED_ABSENT ("checked the CV: this section is not there"); the
+engine then uses the rubric's `absent_score` and marks the criterion 'confirmed_absent'.
+A final score is produced only when every required component is complete (otherwise e.g. a
+CV-only pre-evaluation is shown). Optional
 components (required_for_final = false) count only when complete; the final score is then
 renormalised over the components present. Excluded (non job-related) criteria are rejected.
 """
@@ -16,6 +19,9 @@ from pydantic import ValidationError
 
 from ...schemas.rubric import (WEIGHT_TOLERANCE, ComponentRubric, ScoringModelDefinition,
                                ScoringModelFile)
+
+
+CONFIRMED_ABSENT = "confirmed_absent"
 
 
 class ScoringError(ValueError):
@@ -77,6 +83,7 @@ def score_component(component: dict, ratings: dict | None, excluded: set[str],
     """ratings None => component not assessed yet ('missing')."""
     cid = component["id"]
     known = [c["id"] for c in component["criteria"]]
+    policies = {c["id"]: c.get("absence_policy") for c in component["criteria"]}
     if weights is None:
         weights = {c["id"]: c["weight"] for c in component["criteria"]}
     if set(weights) != set(known):
@@ -92,17 +99,25 @@ def score_component(component: dict, ratings: dict | None, excluded: set[str],
     for crit in known:
         score, evidence = _unpack((ratings or {}).get(crit))
         w = weights[crit]
+        status, extra = "scored", {}
+        if score == CONFIRMED_ABSENT:
+            policy = policies[crit]
+            if not policy:
+                raise ScoringError(f"Criterion '{crit}' does not allow a confirmed absence (no absence_policy)")
+            score, status = policy["absent_score"], "confirmed_absent"
+            extra = {"absence_rule_status": policy["status"]}
         if score is None:
             unverified.append(crit)
             breakdown.append({"criterion_id": crit, "component_id": cid, "weight": w, "score": None,
                               "weighted_contribution": None, "status": "not_verified", "evidence": evidence})
             continue
-        if not 0 <= score <= 100:
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 100:
             raise ScoringError(f"Score for '{crit}' must be within 0-100 (got {score})")
         contribution = w * score
         total += contribution
         breakdown.append({"criterion_id": crit, "component_id": cid, "weight": w, "score": score,
-                          "weighted_contribution": round(contribution, 4), "status": "scored", "evidence": evidence})
+                          "weighted_contribution": round(contribution, 4), "status": status, "evidence": evidence,
+                          **extra})
     status = "missing" if ratings is None else ("complete" if not unverified else "incomplete")
     return {"component_id": cid, "required_for_final": component["required_for_final"],
             "score": None if ratings is None else round(total, 2), "status": status,

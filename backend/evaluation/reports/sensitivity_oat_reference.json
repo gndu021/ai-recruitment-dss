@@ -1,7 +1,7 @@
 {
   "source": "reference",
-  "date": "2026-11-30",
-  "model_version": "2.0.0",
+  "date": "2026-12-01",
+  "model_version": "2.1.0",
   "analyses": {
     "final_A": {
       "candidates": 7,
@@ -563,7 +563,7 @@
         "most_sensitive": "interview -20%"
       },
       "title": "Final score, 12 interviewed candidates · treatment A",
-      "note": "Treatment A: production rule: candidates with not-verified criteria have no final score."
+      "note": "Treatment A: no reviewer confirmation: candidates with not-verified criteria have no final score."
     },
     "cv_A": {
       "candidates": 20,
@@ -894,7 +894,7 @@
         "most_sensitive": "cv.projects -20%"
       },
       "title": "CV score, 40 CVs · treatment A",
-      "note": "Treatment A: production rule: candidates with not-verified criteria have no final score."
+      "note": "Treatment A: no reviewer confirmation: candidates with not-verified criteria have no final score."
     },
     "final_B": {
       "candidates": 12,
@@ -905,12 +905,12 @@
         "CV-037": 86.6,
         "CV-039": 83.6,
         "CV-038": 80.5,
-        "CV-031": 40.84,
+        "CV-031": 40.24,
         "CV-011": 38.35,
-        "CV-022": 35.86,
-        "CV-034": 31.3,
-        "CV-014": 25.75,
-        "CV-023": 22.84
+        "CV-022": 35.26,
+        "CV-034": 30.7,
+        "CV-014": 25.15,
+        "CV-023": 22.44
       },
       "baseline_ties": [
         [
@@ -928,7 +928,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 2.83
+          "max_score_change": 2.95
         },
         {
           "level": "component",
@@ -939,7 +939,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 1.42
+          "max_score_change": 1.48
         },
         {
           "level": "component",
@@ -950,7 +950,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 1.42
+          "max_score_change": 1.48
         },
         {
           "level": "component",
@@ -961,7 +961,7 @@
           "kendall_tau": 0.9619,
           "order_flips": 1,
           "max_rank_shift": 1.5,
-          "max_score_change": 2.83
+          "max_score_change": 2.95
         },
         {
           "level": "component",
@@ -972,7 +972,7 @@
           "kendall_tau": 0.9619,
           "order_flips": 1,
           "max_rank_shift": 1.5,
-          "max_score_change": 4.25
+          "max_score_change": 4.43
         },
         {
           "level": "component",
@@ -983,7 +983,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 2.12
+          "max_score_change": 2.21
         },
         {
           "level": "component",
@@ -994,7 +994,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 2.12
+          "max_score_change": 2.21
         },
         {
           "level": "component",
@@ -1005,7 +1005,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 4.25
+          "max_score_change": 4.43
         },
         {
           "level": "criterion",
@@ -1016,7 +1016,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.46
+          "max_score_change": 0.42
         },
         {
           "level": "criterion",
@@ -1027,7 +1027,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.23
+          "max_score_change": 0.21
         },
         {
           "level": "criterion",
@@ -1038,7 +1038,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.23
+          "max_score_change": 0.21
         },
         {
           "level": "criterion",
@@ -1049,7 +1049,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.46
+          "max_score_change": 0.42
         },
         {
           "level": "criterion",
@@ -1148,7 +1148,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.65
+          "max_score_change": 0.67
         },
         {
           "level": "criterion",
@@ -1159,7 +1159,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.32
+          "max_score_change": 0.34
         },
         {
           "level": "criterion",
@@ -1170,7 +1170,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.32
+          "max_score_change": 0.34
         },
         {
           "level": "criterion",
@@ -1181,7 +1181,7 @@
           "kendall_tau": 0.9924,
           "order_flips": 0,
           "max_rank_shift": 0.5,
-          "max_score_change": 0.65
+          "max_score_change": 0.67
         },
         {
           "level": "criterion",
@@ -1455,13 +1455,13 @@
         "min_spearman_20": 0.9877,
         "max_rank_shift_10": 0.5,
         "max_rank_shift_20": 1.5,
-        "max_score_change_20": 4.25,
+        "max_score_change_20": 4.43,
         "max_order_flips_10": 0,
         "max_order_flips_20": 1,
         "most_sensitive": "interview -20%"
       },
       "title": "Final score, 12 interviewed candidates · treatment B",
-      "note": "Treatment B: missing experience/certificates confirmed absent in the interview (rated 10)."
+      "note": "Treatment B: reviewer confirms missing experience/certificates sections as absent (absence rule, rubric absent_score)."
     },
     "cv_B": {
       "candidates": 40,
@@ -1481,31 +1481,31 @@
         "CV-039": 78.5,
         "CV-038": 72.25,
         "CV-009": 69.75,
-        "CV-026": 36.17,
-        "CV-030": 35.12,
-        "CV-020": 34.9,
-        "CV-028": 29.8,
-        "CV-021": 27.25,
-        "CV-027": 27.25,
-        "CV-029": 27.25,
-        "CV-034": 27.25,
-        "CV-022": 22.15,
+        "CV-026": 34.67,
+        "CV-020": 33.4,
+        "CV-030": 32.62,
+        "CV-028": 28.3,
+        "CV-029": 26.25,
+        "CV-034": 25.75,
+        "CV-021": 24.75,
+        "CV-027": 24.75,
         "CV-011": 20.88,
-        "CV-012": 20.88,
         "CV-013": 20.88,
-        "CV-014": 20.88,
         "CV-015": 20.88,
-        "CV-016": 20.88,
         "CV-017": 20.88,
         "CV-019": 20.88,
-        "CV-023": 19.6,
-        "CV-025": 19.6,
-        "CV-031": 19.6,
-        "CV-032": 19.6,
-        "CV-033": 19.6,
-        "CV-035": 19.6,
-        "CV-018": 16.38,
-        "CV-024": 15.1
+        "CV-022": 20.65,
+        "CV-012": 19.38,
+        "CV-014": 19.38,
+        "CV-016": 19.38,
+        "CV-023": 18.6,
+        "CV-025": 18.6,
+        "CV-032": 18.6,
+        "CV-035": 18.6,
+        "CV-031": 18.1,
+        "CV-033": 18.1,
+        "CV-018": 14.88,
+        "CV-024": 12.6
       },
       "baseline_ties": [
         [
@@ -1527,27 +1527,29 @@
         ],
         [
           "CV-011",
-          "CV-012",
           "CV-013",
-          "CV-014",
           "CV-015",
-          "CV-016",
           "CV-017",
           "CV-019"
         ],
         [
+          "CV-012",
+          "CV-014",
+          "CV-016"
+        ],
+        [
           "CV-021",
-          "CV-027",
-          "CV-029",
-          "CV-034"
+          "CV-027"
         ],
         [
           "CV-023",
           "CV-025",
-          "CV-031",
           "CV-032",
-          "CV-033",
           "CV-035"
+        ],
+        [
+          "CV-031",
+          "CV-033"
         ]
       ],
       "rows": [
@@ -1560,7 +1562,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 1.32
+          "max_score_change": 1.22
         },
         {
           "level": "criterion",
@@ -1571,7 +1573,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 0.66
+          "max_score_change": 0.61
         },
         {
           "level": "criterion",
@@ -1582,7 +1584,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 0.66
+          "max_score_change": 0.61
         },
         {
           "level": "criterion",
@@ -1593,7 +1595,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 1.32
+          "max_score_change": 1.22
         },
         {
           "level": "criterion",
@@ -1644,10 +1646,10 @@
           "component": "cv",
           "weight": "experience",
           "delta": -0.2,
-          "spearman": 1.0,
-          "kendall_tau": 1.0,
-          "order_flips": 0,
-          "max_rank_shift": 0.0,
+          "spearman": 0.9971,
+          "kendall_tau": 0.9859,
+          "order_flips": 5,
+          "max_rank_shift": 5.0,
           "max_score_change": 1.52
         },
         {
@@ -1692,7 +1694,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 1.62
+          "max_score_change": 1.67
         },
         {
           "level": "criterion",
@@ -1703,7 +1705,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 0.81
+          "max_score_change": 0.84
         },
         {
           "level": "criterion",
@@ -1714,7 +1716,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 0.81
+          "max_score_change": 0.84
         },
         {
           "level": "criterion",
@@ -1725,7 +1727,7 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 1.62
+          "max_score_change": 1.67
         },
         {
           "level": "criterion",
@@ -1733,10 +1735,10 @@
           "weight": "certificates",
           "delta": -0.2,
           "spearman": 1.0,
-          "kendall_tau": 1.0,
+          "kendall_tau": 0.9993,
           "order_flips": 0,
-          "max_rank_shift": 0.0,
-          "max_score_change": 0.56
+          "max_rank_shift": 0.5,
+          "max_score_change": 0.73
         },
         {
           "level": "criterion",
@@ -1747,51 +1749,51 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 0.28
+          "max_score_change": 0.37
         },
         {
           "level": "criterion",
           "component": "cv",
           "weight": "certificates",
           "delta": 0.1,
-          "spearman": 0.9998,
-          "kendall_tau": 0.9971,
-          "order_flips": 1,
-          "max_rank_shift": 1.0,
-          "max_score_change": 0.27
+          "spearman": 1.0,
+          "kendall_tau": 1.0,
+          "order_flips": 0,
+          "max_rank_shift": 0.0,
+          "max_score_change": 0.36
         },
         {
           "level": "criterion",
           "component": "cv",
           "weight": "certificates",
           "delta": 0.2,
-          "spearman": 0.9998,
-          "kendall_tau": 0.9971,
-          "order_flips": 1,
-          "max_rank_shift": 1.0,
-          "max_score_change": 0.55
+          "spearman": 1.0,
+          "kendall_tau": 1.0,
+          "order_flips": 0,
+          "max_rank_shift": 0.0,
+          "max_score_change": 0.72
         },
         {
           "level": "criterion",
           "component": "cv",
           "weight": "evidence_clarity",
           "delta": -0.2,
-          "spearman": 0.9998,
-          "kendall_tau": 0.9971,
-          "order_flips": 1,
-          "max_rank_shift": 1.0,
-          "max_score_change": 0.31
+          "spearman": 1.0,
+          "kendall_tau": 1.0,
+          "order_flips": 0,
+          "max_rank_shift": 0.0,
+          "max_score_change": 0.34
         },
         {
           "level": "criterion",
           "component": "cv",
           "weight": "evidence_clarity",
           "delta": -0.1,
-          "spearman": 0.9998,
-          "kendall_tau": 0.9971,
-          "order_flips": 1,
-          "max_rank_shift": 1.0,
-          "max_score_change": 0.15
+          "spearman": 1.0,
+          "kendall_tau": 1.0,
+          "order_flips": 0,
+          "max_rank_shift": 0.0,
+          "max_score_change": 0.17
         },
         {
           "level": "criterion",
@@ -1802,34 +1804,34 @@
           "kendall_tau": 1.0,
           "order_flips": 0,
           "max_rank_shift": 0.0,
-          "max_score_change": 0.16
+          "max_score_change": 0.18
         },
         {
           "level": "criterion",
           "component": "cv",
           "weight": "evidence_clarity",
           "delta": 0.2,
-          "spearman": 1.0,
-          "kendall_tau": 1.0,
-          "order_flips": 0,
-          "max_rank_shift": 0.0,
-          "max_score_change": 0.32
+          "spearman": 0.9971,
+          "kendall_tau": 0.9859,
+          "order_flips": 5,
+          "max_rank_shift": 5.0,
+          "max_score_change": 0.35
         }
       ],
       "summary": {
-        "min_kendall_10": 0.9971,
-        "min_kendall_20": 0.9971,
-        "min_spearman_10": 0.9998,
-        "min_spearman_20": 0.9998,
-        "max_rank_shift_10": 1.0,
-        "max_rank_shift_20": 1.0,
+        "min_kendall_10": 1.0,
+        "min_kendall_20": 0.9859,
+        "min_spearman_10": 1.0,
+        "min_spearman_20": 0.9971,
+        "max_rank_shift_10": 0.0,
+        "max_rank_shift_20": 5.0,
         "max_score_change_20": 1.78,
-        "max_order_flips_10": 1,
-        "max_order_flips_20": 1,
-        "most_sensitive": "cv.certificates +20%"
+        "max_order_flips_10": 0,
+        "max_order_flips_20": 5,
+        "most_sensitive": "cv.experience -20%"
       },
       "title": "CV score, 40 CVs · treatment B",
-      "note": "Treatment B: missing experience/certificates confirmed absent in the interview (rated 10)."
+      "note": "Treatment B: reviewer confirms missing experience/certificates sections as absent (absence rule, rubric absent_score)."
     }
   }
 }

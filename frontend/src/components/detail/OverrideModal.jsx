@@ -1,16 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 import { overrideScore } from "../../api.js";
 import { bandFor, criterionName } from "../../criteria.js";
+import { formatScore } from "../../format.js";
 import { useI18n } from "../../i18n.jsx";
 import ScoreInput from "./ScoreInput.jsx";
 
+export const ABSENT = "confirmed_absent";
+
 export const MIN_REASON = 15;
 
-/** Reviewer changes one criterion score with a mandatory reason (PATCH /override). */
+/** What a confirmed absence means (score from the rubric) and whether the IE team approved the rule. */
+export function AbsenceHint({ policy, t, locale }) {
+  return (
+    <span className="flex flex-col gap-1 text-[13px] leading-normal text-ink-700">
+      <span>{t("absence.hint", { score: formatScore(policy?.absent_score ?? 0, locale) })}</span>
+      {policy?.status === "pending_ie_approval" && (
+        <span className="w-fit rounded-md bg-warn-bg px-2 py-[2px] text-xs font-bold text-warn">{t("absence.pending")}</span>
+      )}
+    </span>
+  );
+}
+
+/** Reviewer changes one criterion score with a mandatory reason (PATCH /override).
+ *  `current` is a number, null (not verified) or ABSENT (confirmed not in CV). */
 export default function OverrideModal({ candidateId, component, criterion, current, onClose, onSaved }) {
-  const { t, lang } = useI18n();
-  const [value, setValue] = useState(current == null ? "" : String(current));
+  const { t, lang, locale } = useI18n();
+  const policy = criterion.absence_policy;
+  const [value, setValue] = useState(current == null || current === ABSENT ? "" : String(current));
   const [nv, setNv] = useState(current == null);
+  const [absent, setAbsent] = useState(current === ABSENT);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -24,8 +42,9 @@ export default function OverrideModal({ candidateId, component, criterion, curre
   }, [onClose]);
 
   const score = nv ? null : value === "" ? undefined : Number(value);
-  const validScore = nv || (score !== undefined && score >= 0 && score <= 100);
-  const changed = (nv ? null : score) !== current;
+  const validScore = nv || absent || (score !== undefined && score >= 0 && score <= 100);
+  const next = absent ? ABSENT : nv ? null : score;
+  const changed = next !== current;
   const reasonOk = reason.trim().length >= MIN_REASON;
   const canSave = validScore && changed && reasonOk && !busy;
   const band = bandFor(criterion, component.id, score, lang);
@@ -34,7 +53,7 @@ export default function OverrideModal({ candidateId, component, criterion, curre
     setBusy(true); setError(null);
     try {
       await overrideScore(candidateId, { component_id: component.id, criterion_id: criterion.id,
-        human_final_score: nv ? null : score, reason: reason.trim() });
+        human_final_score: next, reason: reason.trim() });
       onSaved();
     } catch (err) {
       setError(err.message); setBusy(false);
@@ -50,7 +69,7 @@ export default function OverrideModal({ candidateId, component, criterion, curre
           <div className="flex flex-col gap-1">
             <h2 id="ov-title" className="font-display text-[22px] font-semibold">{t("ov.title")}</h2>
             <span className="text-sm text-ink-600">
-              {criterionName(criterion, lang)} · {t("ov.current")}: {current == null ? t("status.not_verified") : current}
+              {criterionName(criterion, lang)} · {t("ov.current")}: {current == null ? t("status.not_verified") : current === ABSENT ? t("absence.label") : current}
             </span>
           </div>
           <button type="button" onClick={onClose} aria-label={t("ov.close")}
@@ -61,8 +80,10 @@ export default function OverrideModal({ candidateId, component, criterion, curre
         </div>
         <fieldset className="flex flex-col gap-2.5">
           <legend className="pb-2.5 text-sm font-semibold">{t("ov.newScore")}</legend>
-          <ScoreInput id="ov-score" value={value} nv={nv} onValue={setValue} onNv={setNv} />
-          {band && !nv && <span className="text-[13px] leading-normal text-ink-700"><strong>{band.label}:</strong> {band.description}</span>}
+          <ScoreInput id="ov-score" value={value} nv={nv} onValue={setValue} onNv={setNv}
+            absence={policy} absent={absent} onAbsent={setAbsent} />
+          {absent && <AbsenceHint policy={policy} t={t} locale={locale} />}
+          {band && !nv && !absent && <span className="text-[13px] leading-normal text-ink-700"><strong>{band.label}:</strong> {band.description}</span>}
           {nv && <span className="text-[13px] leading-normal text-ink-700">{t("score.nvHint")}</span>}
         </fieldset>
         <div className="flex flex-col gap-1.5">
