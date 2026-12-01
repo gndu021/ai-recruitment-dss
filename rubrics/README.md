@@ -27,6 +27,7 @@ Validate: `cd backend && python -m app.modules.scoring_engine ../rubrics/scoring
   - Rejected alternative: ignoring the criterion and redistributing its weight. The 0-20 band already means "no relevant experience" / "none".
   - Effect on rank stability: `backend/evaluation/reports/sensitivity_oat_reference.md`, treatment B.
   - **Please decide:** approve (set `"status": "ie_approved"`), change `absent_score`, or reject (remove `absence_policy`). Bump the versions in the same PR.
+- **Turkish spellings of English keywords (added, pending your review).** Speech-to-text writes `transaction` as `transeksiyon` when it is pronounced the Turkish way (voice counterfactual, `backend/evaluation/reports/voice_swap_whisper-1.md`). `interview_rubric.json` 1.1.0 therefore lists `transaksiyon` and `transeksiyon` under `technical_accuracy`. Keywords only produce hints for the reviewer, never scores. Spaces, hyphens and case no longer matter (`veri tabanı` = `veritabanı`). Please confirm or edit the list, and add other variants you expect.
 
 ## Changing weights from the application
 An `ie_admin` user can change component and criterion weights with `PUT /api/v1/rubrics/active` (a reason is required). Criteria, bands, exclusions and governance cannot be changed this way; they only change through these files and an IE-reviewed PR.

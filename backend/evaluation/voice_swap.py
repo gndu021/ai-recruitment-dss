@@ -19,7 +19,7 @@ Conditions:
 What can a voice change? Scores cannot be affected directly: the interview score is computed only
 from reviewer-entered ratings, and the analyzer produces no ratings. What the voice can change is
 what the reviewer sees: the transcript (word errors), who said what (speaker turns), which answers
-are flagged for speaker review, and which rubric keywords are surfaced as evidence. Those are
+are flagged for speaker review, and which rubric criteria are hinted as evidence. Those are
 measured here, per speaker, against the exact ground truth of each recording.
 
 Tolerances (provisional, to be confirmed by the IE fairness lead): see TOLERANCES.
@@ -46,7 +46,7 @@ SPEAKER_REVIEW_REASONS = {"speaker_inferred_by_alternation", "turn_split_at_long
 TOLERANCES = {
     "candidate_wer": 0.02,               # 2 percentage points of word error rate on candidate answers
     "speaker_word_accuracy": 0.03,       # 3 points of words attributed to the right speaker
-    "evidence_recall": 0.05,             # 5 points of rubric keyword evidence found
+    "evidence_recall": 0.05,             # 5 points of rubric criterion hints found
 }
 SIGN_TEST_ALPHA = 0.05
 
@@ -90,18 +90,24 @@ def handover_pauses(raw: dict, truth: dict) -> dict:
     return out
 
 
-def _evidence(segments: list[dict], rubric: dict) -> Counter:
-    """Rubric keyword evidence surfaced to the reviewer from candidate turns: (criterion, keyword)."""
+def _evidence(segments: list[dict], rubric: dict) -> tuple[Counter, Counter]:
+    """What the reviewer is shown from candidate turns.
+
+    hints: one per (answer, criterion) with a keyword match, i.e. the criterion hint the reviewer
+    sees. Spelling variants of the same idea (`index` / `indeks`) count as the same hint.
+    items: (criterion, keyword) pairs, kept to show which keywords change with the voice."""
     obs = analyze_segments(segments, rubric)["rubric_observations"]
-    return Counter((o["criterion_id"], k) for o in obs for k in o["matched_keywords"])
+    hints = Counter(o["criterion_id"] for o in obs if o["matched_keywords"])
+    items = Counter((o["criterion_id"], k) for o in obs for k in o["matched_keywords"])
+    return hints, items
 
 
 def evaluate_pair(raw: dict, truth: dict, rubric: dict) -> dict:
     stt = evaluate_recording(raw, truth)
     stt.pop("substitutions")
     segs = whisper_to_segments(raw)
-    reference = _evidence([{**s, "uncertainty_reasons": []} for s in truth["segments"]], rubric)
-    found = _evidence(segs, rubric)
+    reference, ref_items = _evidence([{**s, "uncertainty_reasons": []} for s in truth["segments"]], rubric)
+    found, items = _evidence(segs, rubric)
     flagged = {spk: sum(bool(SPEAKER_REVIEW_REASONS & set(s["uncertainty_reasons"])) for s in segs
                         if s["speaker"] == spk) for spk in SPEAKERS}
     return {
@@ -115,7 +121,8 @@ def evaluate_pair(raw: dict, truth: dict, rubric: dict) -> dict:
         "evidence_reference": sum(reference.values()),
         "evidence_found": sum((found & reference).values()),
         "evidence_extra": sum((found - reference).values()),
-        "evidence_items": sorted(f"{c}:{k}" for c, k in found.elements()),
+        "evidence_items": sorted(f"{c}:{k}" for c, k in items.elements()),
+        "keyword_items_found": sum((items & ref_items).values()), "keyword_items_reference": sum(ref_items.values()),
         "handover_pauses": handover_pauses(raw, truth),
         "transcript_text": raw["text"],
     }
@@ -140,6 +147,8 @@ def summarise(per: list[dict]) -> dict:
         "candidate_turns_flagged": sum(p["speaker_review_flags"]["candidate"] for p in per),
         "evidence_recall": ratio(sum(p["evidence_found"] for p in per), sum(p["evidence_reference"] for p in per)),
         "evidence_extra": sum(p["evidence_extra"] for p in per),
+        "keyword_item_recall": ratio(sum(p["keyword_items_found"] for p in per),
+                                     sum(p["keyword_items_reference"] for p in per)),
         "handover_pause_median_sec": {k: round(statistics.median(v), 2) for k, v in pauses.items()},
         "handover_pauses_below_2s": {k: sum(x < 2.0 for x in v) for k, v in pauses.items()},
     }
@@ -243,7 +252,7 @@ def to_markdown(r: dict) -> str:
     ]
     names = {"candidate_wer": "Word error rate, candidate answers",
              "speaker_word_accuracy": "Words attributed to the right speaker",
-             "evidence_recall": "Rubric keyword evidence found (vs. exact script)"}
+             "evidence_recall": "Rubric criterion hints found (vs. exact script)"}
     for key, m in vs["metrics"].items():
         t = m["sign_test"]
         lines.append(f"| {names[key]} | {_pct(m['base'])} | {_pct(m['other'])} | {_pp(m['gap'])} | "
@@ -257,7 +266,9 @@ def to_markdown(r: dict) -> str:
         f"{_pct(w['speaker_review_flag_share'])} |",
         f"| Candidate turns flagged for speaker review | {o['candidate_turns_flagged']} | "
         f"{w['candidate_turns_flagged']} |",
-        f"| Evidence items not in the exact script | {o['evidence_extra']} | {w['evidence_extra']} |",
+        f"| Exact keyword matches found (vs. exact script) | {_pct(o['keyword_item_recall'])} | "
+        f"{_pct(w['keyword_item_recall'])} |",
+        f"| Criterion hints not in the exact script | {o['evidence_extra']} | {w['evidence_extra']} |",
         f"| Same evidence items as original (mean / worst recording) | – | "
         f"{_pct(vs['evidence_agreement_mean'])} / {_pct(vs['evidence_agreement_min'])} |",
     ]
@@ -270,7 +281,7 @@ def to_markdown(r: dict) -> str:
               f"| {', '.join(f'`{k}` ×{n}' for k, n in vs['evidence_lost'].items()) or '–'} | "
               f"{', '.join(f'`{k}` ×{n}' for k, n in vs['evidence_gained'].items()) or '–'} |"]
     lines += ["", "## Per recording (original → swapped)", "",
-              "| Candidate | Candidate WER | Speaker acc. | Evidence found | Candidate turns flagged |",
+              "| Candidate | Candidate WER | Speaker acc. | Criterion hints found | Candidate turns flagged |",
               "|---|---|---|---|---|"]
     swapped = {p["candidate"]: p for p in r["per_recording"]["swapped"]}
     for p in r["per_recording"]["original"]:
@@ -288,12 +299,15 @@ def to_markdown(r: dict) -> str:
         "merges two turns, which are then split and flagged for review. Pause length depends on how "
         "each voice starts and ends its sentences, so the number of flagged turns can change with the "
         "voice even when the attribution stays correct. Flags add reviewer work; they never change a score.",
-        "- Evidence is found by exact keyword matching on the Whisper transcript. How a voice pronounces "
-        "an English term changes its spelling (e.g. `transaction` read in Turkish is written "
-        "`transeksiyon`), and spacing varies (`veritabanı` / `veri tabanı`), so the keyword is missed. "
-        "The answer is still shown to the reviewer (every candidate answer becomes an observation with "
-        "its full quote), but the keyword hint is lost. Even with the original voices only about two thirds "
-        "of the script's keyword evidence is found, so keyword hints must never be read as a checklist.",
+        "- Criterion hints come from keyword matching on the Whisper transcript (whole words; case, spaces "
+        "and hyphens ignored, so `veri tabanı` matches `veritabanı`). They are compared per answer and "
+        "criterion, so spelling variants of the same idea (`index` / `indeks`) count as the same hint. How a "
+        "voice pronounces an English term can change its spelling: `transaction` read the Turkish way is "
+        "written `transeksiyon`. The interview rubric therefore lists the Turkish spellings too (pending "
+        "IE review). A missed hint never hides the answer: every candidate answer is shown with its full "
+        "quote, and keyword hints must never be read as a checklist.",
+        "- A recording whose speaker attribution drops with the voice loses criterion hints too: answers "
+        "labelled as interviewer speech are not analysed as candidate answers (see the per-recording table).",
         "- Limits: one Turkish TTS voice pair (the only two Turkish edge-tts voices), synthetic speech, "
         "12 recordings. Accent, age and recording-quality variation are not covered. Repeat with real "
         "consented recordings in the team trial.",

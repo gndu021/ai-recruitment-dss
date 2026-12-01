@@ -19,7 +19,7 @@ Identical transcripts: 12/12. Any difference below is therefore caused by the ch
 |---|---|---|---|---|---|---|---|
 | Word error rate, candidate answers | 7.2% | 7.6% | +0.4 pp | ±2 pp | 7 / 3 / 2 | 0.3438 | yes |
 | Words attributed to the right speaker | 95.7% | 96.4% | +0.7 pp | ±3 pp | 8 / 3 / 1 | 0.2266 | yes |
-| Rubric keyword evidence found (vs. exact script) | 67.0% | 62.8% | -4.2 pp | ±5 pp | 2 / 6 / 4 | 0.2891 | yes |
+| Rubric criterion hints found (vs. exact script) | 90.9% | 86.4% | -4.5 pp | ±5 pp | 0 / 1 / 11 | 1.0 | yes |
 
 Other outputs (no tolerance; reported for transparency):
 
@@ -28,8 +28,9 @@ Other outputs (no tolerance; reported for transparency):
 | Word error rate, interviewer questions | 3.5% | 3.8% |
 | Turns flagged for speaker review | 22.1% | 36.6% |
 | Candidate turns flagged for speaker review | 15 | 30 |
-| Evidence items not in the exact script | 6 | 3 |
-| Same evidence items as original (mean / worst recording) | – | 82.3% / 60.0% |
+| Exact keyword matches found (vs. exact script) | 73.2% | 65.0% |
+| Criterion hints not in the exact script | 1 | 2 |
+| Same evidence items as original (mean / worst recording) | – | 84.9% / 57.1% |
 | Pause at speaker change `candidate->interviewer`, median (count < 2 s) | 2.48s (3) | 2.11s (17) |
 | Pause at speaker change `interviewer->candidate`, median (count < 2 s) | 1.96s (43) | 2.08s (23) |
 
@@ -37,28 +38,29 @@ Other outputs (no tolerance; reported for transparency):
 
 | Only with original voices | Only with swapped voices |
 |---|---|
-| `technical_accuracy:transaction` ×6, `software_fundamentals:veritabanı` ×2, `technical_accuracy:index` ×2, `software_fundamentals:karmaşıklık` ×1, `software_fundamentals:pull request` ×1, `technical_accuracy:O bir` ×1 | `software_fundamentals:veritabanı` ×3, `technical_accuracy:indeks` ×2, `software_fundamentals:git` ×1 |
+| `technical_accuracy:transaction` ×6, `technical_accuracy:index` ×2, `software_fundamentals:karmaşıklık` ×1, `software_fundamentals:veritabanı` ×1, `technical_accuracy:transeksiyon` ×1, `software_fundamentals:pull request` ×1, `technical_accuracy:O bir` ×1 | `technical_accuracy:transeksiyon` ×6, `technical_accuracy:indeks` ×2, `software_fundamentals:git` ×1, `technical_accuracy:O(1)` ×1 |
 
 ## Per recording (original → swapped)
 
-| Candidate | Candidate WER | Speaker acc. | Evidence found | Candidate turns flagged |
+| Candidate | Candidate WER | Speaker acc. | Criterion hints found | Candidate turns flagged |
 |---|---|---|---|---|
-| CV-001 | 9.6% → 11.1% | 98.2% → 98.1% | 7/12 → 6/12 | 1 → 2 |
-| CV-003 | 6.4% → 9.3% | 98.0% → 98.4% | 4/5 → 3/5 | 1 → 2 |
-| CV-011 | 10.6% → 9.1% | 97.7% → 97.7% | 5/8 → 6/8 | 1 → 3 |
+| CV-001 | 9.6% → 11.1% | 98.2% → 98.1% | 6/7 → 6/7 | 1 → 2 |
+| CV-003 | 6.4% → 9.3% | 98.0% → 98.4% | 5/5 → 5/5 | 1 → 2 |
+| CV-011 | 10.6% → 9.1% | 97.7% → 97.7% | 7/7 → 7/7 | 1 → 3 |
 | CV-014 | 0.0% → 0.0% | 95.5% → 100.0% | 1/1 → 1/1 | 0 → 2 |
-| CV-022 | 13.8% → 10.6% | 97.6% → 86.7% | 4/8 → 3/8 | 2 → 3 |
-| CV-023 | 1.0% → 2.9% | 97.5% → 100.0% | 3/5 → 3/5 | 1 → 3 |
-| CV-031 | 9.5% → 10.3% | 92.2% → 92.6% | 7/12 → 7/12 | 2 → 3 |
-| CV-034 | 7.0% → 8.8% | 97.6% → 98.0% | 7/7 → 5/7 | 1 → 3 |
-| CV-036 | 8.1% → 8.1% | 91.5% → 98.1% | 7/13 → 9/13 | 2 → 3 |
-| CV-037 | 5.0% → 5.6% | 96.6% → 88.6% | 7/8 → 6/8 | 2 → 3 |
-| CV-038 | 4.9% → 6.8% | 88.3% → 98.4% | 6/8 → 5/8 | 1 → 1 |
-| CV-039 | 7.6% → 5.3% | 98.0% → 100.0% | 5/7 → 5/7 | 1 → 2 |
+| CV-022 | 13.8% → 10.6% | 97.6% → 86.7% | 7/7 → 4/7 | 2 → 3 |
+| CV-023 | 1.0% → 2.9% | 97.5% → 100.0% | 3/4 → 3/4 | 1 → 3 |
+| CV-031 | 9.5% → 10.3% | 92.2% → 92.6% | 6/7 → 6/7 | 2 → 3 |
+| CV-034 | 7.0% → 8.8% | 97.6% → 98.0% | 4/4 → 4/4 | 1 → 3 |
+| CV-036 | 8.1% → 8.1% | 91.5% → 98.1% | 7/8 → 7/8 | 2 → 3 |
+| CV-037 | 5.0% → 5.6% | 96.6% → 88.6% | 5/6 → 5/6 | 2 → 3 |
+| CV-038 | 4.9% → 6.8% | 88.3% → 98.4% | 4/5 → 4/5 | 1 → 1 |
+| CV-039 | 7.6% → 5.3% | 98.0% → 100.0% | 5/5 → 5/5 | 1 → 2 |
 
 ## Reading the results
 
 - Speaker turns are found from pauses and question marks only. A turn starts after a pause of at least 2 s, or after a question followed by 0.5 s. A shorter pause where the speaker changes merges two turns, which are then split and flagged for review. Pause length depends on how each voice starts and ends its sentences, so the number of flagged turns can change with the voice even when the attribution stays correct. Flags add reviewer work; they never change a score.
-- Evidence is found by exact keyword matching on the Whisper transcript. How a voice pronounces an English term changes its spelling (e.g. `transaction` read in Turkish is written `transeksiyon`), and spacing varies (`veritabanı` / `veri tabanı`), so the keyword is missed. The answer is still shown to the reviewer (every candidate answer becomes an observation with its full quote), but the keyword hint is lost. Even with the original voices only about two thirds of the script's keyword evidence is found, so keyword hints must never be read as a checklist.
+- Criterion hints come from keyword matching on the Whisper transcript (whole words; case, spaces and hyphens ignored, so `veri tabanı` matches `veritabanı`). They are compared per answer and criterion, so spelling variants of the same idea (`index` / `indeks`) count as the same hint. How a voice pronounces an English term can change its spelling: `transaction` read the Turkish way is written `transeksiyon`. The interview rubric therefore lists the Turkish spellings too (pending IE review). A missed hint never hides the answer: every candidate answer is shown with its full quote, and keyword hints must never be read as a checklist.
+- A recording whose speaker attribution drops with the voice loses criterion hints too: answers labelled as interviewer speech are not analysed as candidate answers (see the per-recording table).
 - Limits: one Turkish TTS voice pair (the only two Turkish edge-tts voices), synthetic speech, 12 recordings. Accent, age and recording-quality variation are not covered. Repeat with real consented recordings in the team trial.
 - Tolerances are provisional and must be confirmed by the IE fairness lead.

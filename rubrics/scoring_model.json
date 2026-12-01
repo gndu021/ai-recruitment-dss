@@ -1,6 +1,6 @@
 {
   "model_id": "junior_developer_two_stage",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "role": "Junior Software Developer",
   "owner": "Industrial Engineering team",
   "description": "Two-stage weighted-sum model (IE documents). Final S_i = sum_k W_k * S_ik with S_ik = sum_j w_kj * r_ikj; r in 0-100; component weights W_k and criterion weights w_kj each sum to 1. Every criterion uses the bands 0-20, 21-50, 51-80, 81-100.",
