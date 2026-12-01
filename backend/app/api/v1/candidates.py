@@ -15,9 +15,10 @@ from ...modules.cv_parser import LlmExtractionError, extract_cv_llm, extract_pdf
 from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
                                            transcribe)
 from ...schemas.audit import AuditLogRead
-from ...schemas.candidate import CandidateCreate, CandidateDetail, CandidateRead, CandidateSummary
+from ...schemas.candidate import (CandidateCreate, CandidateDetail, CandidateErase, CandidateRead, CandidateSummary,
+                                  ErasureReceipt)
 from ...schemas.evaluation import EvaluationRead, OverrideRequest, ScoreRequest
-from ..deps import get_active_rubric, get_candidate
+from ..deps import get_active_rubric, get_candidate, get_writable_candidate
 from .scoring import component_payload, rating_value, run_engine, stored_ratings
 
 router = APIRouter()
@@ -134,16 +135,77 @@ def get_evaluation(candidate: Candidate = Depends(get_candidate), _: User | None
 @router.get("/{candidate_id}/history", response_model=list[AuditLogRead])
 def candidate_history(candidate: Candidate = Depends(get_candidate), db: Session = Depends(get_db),
                       _: User | None = Depends(reader)):
-    """Audit rows about this candidate (record, CV, interview, scores, overrides), newest first."""
+    """Audit rows about this candidate (record, CV, interview, scores, overrides), newest first.
+    Also works after erasure: the erasure row lists the ids of the deleted records."""
+    ids = _entity_ids(db, candidate)
+    actions = ("candidate_created", "cv_parsed", "interview_analyzed", "score_computed", "score_overridden",
+               "absence_confirmed", "candidate_erased")
+    return db.scalars(select(AuditLog).where(AuditLog.entity_id.in_(ids), AuditLog.action.in_(actions))
+                      .order_by(AuditLog.created_at.desc())).all()
+
+
+def _entity_ids(db: Session, candidate: Candidate) -> set[str]:
+    """Ids of every record that is or was about this candidate (current rows plus erased ones)."""
     ids = {str(candidate.id)} | {str(e.id) for e in candidate.evaluations}
     if candidate.extracted_profile:
         ids.add(str(candidate.extracted_profile.id))
     if candidate.interview_analysis:
         ids.add(str(candidate.interview_analysis.id))
-    actions = ("candidate_created", "cv_parsed", "interview_analyzed", "score_computed", "score_overridden",
-               "absence_confirmed")
-    return db.scalars(select(AuditLog).where(AuditLog.entity_id.in_(ids), AuditLog.action.in_(actions))
-                      .order_by(AuditLog.created_at.desc())).all()
+    for row in db.scalars(select(AuditLog).where(AuditLog.entity_id == str(candidate.id),
+                                                 AuditLog.action == "candidate_erased")):
+        ids |= set((row.after or {}).get("erased_entity_ids", []))
+    return ids
+
+
+KEPT_AFTER_ERASURE = [
+    "anonymized_code (so the code is never reused)",
+    "audit log rows (actions, actors, times, reasons, scores; no CV or interview content)",
+]
+
+
+@router.delete("/{candidate_id}", response_model=ErasureReceipt)
+def erase_candidate(body: CandidateErase, candidate: Candidate = Depends(get_candidate),
+                    db: Session = Depends(get_db), user: User = Depends(reviewer)):
+    """Erase a candidate's personal data on request (KVKK art. 7). Irreversible.
+
+    Deletes the stored CV and recording files, the CV text, the extracted profile, the interview
+    analysis and all evaluations. The candidate row stays as a tombstone (status `erased`) so the
+    anonymised code is never reused and the audit trail stays linked. Requires typing the code
+    again and a reason; writes a `candidate_erased` audit row."""
+    if candidate.status == CandidateStatus.erased:
+        raise HTTPException(410, f"Candidate {candidate.anonymized_code} was already erased")
+    if body.anonymized_code != candidate.anonymized_code:
+        raise HTTPException(422, "anonymized_code does not match this candidate; erasure not confirmed")
+
+    entity_ids = sorted(_entity_ids(db, candidate) - {str(candidate.id)})
+    removed = {
+        "cv_text_characters": len(candidate.cv_text or ""),
+        "extracted_profiles": int(candidate.extracted_profile is not None),
+        "interview_analyses": int(candidate.interview_analysis is not None),
+        "evaluations": len(candidate.evaluations),
+    }
+    try:
+        removed["files"] = storage.erase_candidate_files(candidate.id)
+    except OSError as e:
+        raise HTTPException(500, f"Erasure stopped: {e}. Database records were not changed; some files may "
+                                 "already be deleted. Try again.")
+
+    before_status = candidate.status.value
+    candidate.extracted_profile = None
+    candidate.interview_analysis = None
+    candidate.evaluations.clear()
+    candidate.cv_text = None
+    candidate.cv_file_path = None
+    candidate.interview_media_path = None
+    candidate.status = CandidateStatus.erased
+    candidate.erased_at = utcnow()
+    audit.record(db, entity_type="candidate", entity_id=candidate.id, action="candidate_erased", reason=body.reason,
+                 before={"status": before_status}, **_actor(user),
+                 after={"anonymized_code": candidate.anonymized_code, "erased_at": candidate.erased_at.isoformat(),
+                        "removed": removed, "erased_entity_ids": entity_ids})
+    db.commit()
+    return ErasureReceipt(anonymized_code=candidate.anonymized_code, erased_at=candidate.erased_at,
+                          removed=removed, kept=KEPT_AFTER_ERASURE)
 
 
 def _cv_text_from_file(path) -> str:
@@ -174,7 +236,7 @@ def _extract(text: str, extractor: str) -> tuple[dict, dict]:
 @router.post("/{candidate_id}/parse-cv", response_model=CandidateDetail)
 def parse_cv_endpoint(file: UploadFile | None = File(None), cv_text: str | None = Form(None),
                       extractor: str | None = Form(None),
-                      candidate: Candidate = Depends(get_candidate), db: Session = Depends(get_db),
+                      candidate: Candidate = Depends(get_writable_candidate), db: Session = Depends(get_db),
                       user: User = Depends(reviewer)):
     """multipart/form-data with either `file` (PDF or UTF-8 TXT) or `cv_text`, optional
     `extractor` ("rule_based" | "llm", default CV_EXTRACTOR). Text is extracted locally
@@ -249,7 +311,7 @@ def _run_stt(media_path) -> tuple[list[dict], dict]:
 
 @router.post("/{candidate_id}/analyze-interview", response_model=CandidateDetail)
 def analyze_interview_endpoint(file: UploadFile | None = File(None), transcript_text: str | None = Form(None),
-                               candidate: Candidate = Depends(get_candidate),
+                               candidate: Candidate = Depends(get_writable_candidate),
                                rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db),
                                user: User = Depends(reviewer)):
     """multipart/form-data with either `file` (audio/video recording) or `transcript_text`
@@ -305,7 +367,7 @@ def analyze_interview_endpoint(file: UploadFile | None = File(None), transcript_
 
 
 @router.get("/{candidate_id}/interview-media")
-def interview_media(candidate: Candidate = Depends(get_candidate), _: User | None = Depends(reader)):
+def interview_media(candidate: Candidate = Depends(get_writable_candidate), _: User | None = Depends(reader)):
     """Stored interview recording for playback (evidence timestamps seek into it)."""
     if not candidate.interview_media_path:
         raise HTTPException(404, "No interview recording stored for this candidate")
@@ -318,7 +380,7 @@ def interview_media(candidate: Candidate = Depends(get_candidate), _: User | Non
 
 
 @router.post("/{candidate_id}/score", response_model=EvaluationRead)
-def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
+def score(body: ScoreRequest, candidate: Candidate = Depends(get_writable_candidate),
           rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db),
           user: User = Depends(reviewer)):
     """Run the deterministic two-stage engine on reviewer-confirmed ratings and persist the breakdown.
@@ -361,7 +423,7 @@ def score(body: ScoreRequest, candidate: Candidate = Depends(get_candidate),
 
 
 @router.patch("/{candidate_id}/override", response_model=EvaluationRead)
-def override(body: OverrideRequest, candidate: Candidate = Depends(get_candidate),
+def override(body: OverrideRequest, candidate: Candidate = Depends(get_writable_candidate),
              rubric: RubricConfig = Depends(get_active_rubric), db: Session = Depends(get_db),
              user: User = Depends(reviewer)):
     """Reviewer changes one criterion score (null = not_verified, "confirmed_absent" = section

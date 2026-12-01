@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..models import Candidate, RubricConfig
+from ..models import Candidate, CandidateStatus, RubricConfig
 
 
 def get_active_rubric(db: Session = Depends(get_db)) -> RubricConfig:
@@ -19,6 +19,13 @@ def get_candidate(candidate_id: UUID, db: Session = Depends(get_db)) -> Candidat
     candidate = db.get(Candidate, candidate_id)
     if candidate is None:
         raise HTTPException(404, "Candidate not found")
+    return candidate
+
+
+def get_writable_candidate(candidate: Candidate = Depends(get_candidate)) -> Candidate:
+    """Candidate whose data still exists. Erased candidates (KVKK) are read-only tombstones: 410."""
+    if candidate.status == CandidateStatus.erased:
+        raise HTTPException(410, f"Candidate {candidate.anonymized_code} data was erased; nothing can be added")
     return candidate
 
 

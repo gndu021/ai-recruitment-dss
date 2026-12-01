@@ -69,6 +69,8 @@ export const analyzeInterview = (id, { file, text }, onProgress) =>
 
 export const getHistory = (id) => request(`/candidates/${id}/history`);
 export const overrideScore = (id, body) => request(`/candidates/${id}/override`, json("PATCH", body));
+/** KVKK erasure: body { anonymized_code (typed again to confirm), reason }. Irreversible. */
+export const eraseCandidate = (id, body) => request(`/candidates/${id}`, json("DELETE", body));
 
 /** The recording needs the Authorization header, so it is fetched as a blob for <audio>/<video>. */
 export async function getInterviewMediaUrl(id) {

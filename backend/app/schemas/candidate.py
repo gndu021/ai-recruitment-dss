@@ -31,6 +31,7 @@ class CandidateRead(BaseModel):
     status: CandidateStatus
     created_at: datetime
     updated_at: datetime
+    erased_at: datetime | None = None
 
 
 class CandidateSummary(CandidateRead):
@@ -52,3 +53,16 @@ class CandidateDetail(CandidateRead):
     extracted_profile: ExtractedProfileRead | None = None
     interview_analysis: InterviewAnalysisRead | None = None
     evaluation: EvaluationRead | None = None
+
+
+class CandidateErase(BaseModel):
+    """DELETE /candidates/{id} body. Typing the code again confirms the irreversible erasure."""
+    anonymized_code: str
+    reason: str = Field(min_length=15)
+
+
+class ErasureReceipt(BaseModel):
+    anonymized_code: str
+    erased_at: datetime
+    removed: dict[str, int]
+    kept: list[str]

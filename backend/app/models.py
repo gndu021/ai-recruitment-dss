@@ -25,6 +25,7 @@ class CandidateStatus(str, enum.Enum):
     parsed = "parsed"
     scored = "scored"
     reviewed = "reviewed"
+    erased = "erased"          # candidate data deleted on request (KVKK); tombstone keeps the code
 
 
 class UserRole(str, enum.Enum):
@@ -90,6 +91,7 @@ class Candidate(Base):
     interview_media_path: Mapped[str | None] = mapped_column(String(500))
     status: Mapped[CandidateStatus] = mapped_column(
         Enum(CandidateStatus, native_enum=False, length=20), default=CandidateStatus.uploaded)
+    erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 

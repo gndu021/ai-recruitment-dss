@@ -12,7 +12,9 @@ const STATUS_TONE = {
   parsed: "bg-teal-bg text-teal",
   scored: "bg-brand-50 text-brand-dark",
   reviewed: "bg-info-bg text-info",
+  erased: "bg-line-faint text-ink-600",
 };
+const FILTERS = [...STATUSES, "erased"];
 
 export function StatusPill({ status }) {
   const { t } = useI18n();
@@ -20,6 +22,7 @@ export function StatusPill({ status }) {
 }
 
 function StatusSteps({ status }) {
+  if (status === "erased") return null;
   const idx = STATUSES.indexOf(status);
   return (
     <div aria-hidden="true" className="flex gap-[3px]">
@@ -89,7 +92,7 @@ export default function Candidates() {
   if (!rows || !rubric) return <p className="text-ink-600">{t("common.loading")}</p>;
 
   const weight = (id) => rubric.components.find((c) => c.id === id)?.weight ?? 0;
-  const counts = Object.fromEntries(STATUSES.map((s) => [s, rows.filter((c) => c.status === s).length]));
+  const counts = Object.fromEntries(FILTERS.map((s) => [s, rows.filter((c) => c.status === s).length]));
 
   return (
     <>
@@ -120,7 +123,7 @@ export default function Candidates() {
         </div>
 
         <div role="group" aria-label={t("list.filter")} className="flex flex-wrap gap-2 px-6 pb-1 pt-4">
-          {[["all", t("list.all"), rows.length], ...STATUSES.map((s) => [s, t(`status.${s}`), counts[s]])].map(([id, label, n]) => {
+          {[["all", t("list.all"), rows.length], ...FILTERS.filter((s) => s !== "erased" || counts.erased > 0).map((s) => [s, t(`status.${s}`), counts[s]])].map(([id, label, n]) => {
             const on = status === id;
             return (
               <button key={id} type="button" aria-pressed={on} onClick={() => setStatus(id)}

@@ -57,6 +57,7 @@ Read [project_guide.md](project_guide.md) before any non-trivial work. It define
 ## 6. Privacy
 - Candidate files/recordings go under `STORAGE_PATH` (gitignored). Only synthetic data in `/sample_data`. Never commit real PII.
 - Do not send candidate PII to external services without explicit team approval.
+- Erasure (KVKK): `DELETE /api/v1/candidates/{id}` removes every stored file and all candidate content (CV text, profile, interview analysis, evaluations) and keeps a tombstone plus the audit log. Any new table or file that holds candidate data must be removed there too (extend `tests/test_candidate_erasure.py`). Audit rows must never contain CV or interview content.
 
 ## 7. Workflow
 - English for code, comments, commits, docs. Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`).

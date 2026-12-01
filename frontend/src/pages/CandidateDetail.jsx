@@ -3,12 +3,13 @@ import { Link, useParams } from "react-router-dom";
 import { getActiveRubric, getCandidate } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import CvTab from "../components/detail/CvTab.jsx";
+import EraseModal from "../components/detail/EraseModal.jsx";
 import HistoryTab from "../components/detail/HistoryTab.jsx";
 import InterviewTab from "../components/detail/InterviewTab.jsx";
 import ScoringTab from "../components/detail/ScoringTab.jsx";
 import { readerName } from "../components/detail/labels.js";
 import { CV_EVIDENCE_SECTION } from "../criteria.js";
-import { formatScore } from "../format.js";
+import { formatDateTime, formatScore } from "../format.js";
 import { useI18n } from "../i18n.jsx";
 import { StatusPill } from "./Candidates.jsx";
 
@@ -34,6 +35,7 @@ export default function CandidateDetail() {
   const [focusSection, setFocusSection] = useState(null);
   const [jump, setJump] = useState(null);              // {time, n} request to seek the recording
   const [historyKey, setHistoryKey] = useState(0);
+  const [erasing, setErasing] = useState(false);
 
   const load = useCallback(() => Promise.all([getCandidate(id), getActiveRubric()])
     .then(([c, r]) => { setCandidate(c); setRubric(r); setHistoryKey((k) => k + 1); })
@@ -45,6 +47,23 @@ export default function CandidateDetail() {
   if (!candidate || !rubric) return <p className="text-ink-600">{t("detail.loading")}</p>;
 
   const isReviewer = user.role === "hr_reviewer";
+
+  // Erased (KVKK): only the code and the audit trail remain.
+  if (candidate.status === "erased") {
+    return (
+      <>
+        <Link to="/" className="self-start text-sm font-semibold text-ink-600 no-underline">{t("common.back")}</Link>
+        <section className="card flex flex-col gap-3 p-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-[30px] font-semibold tracking-[-0.01em]">{candidate.anonymized_code}</h1>
+            <StatusPill status={candidate.status} />
+          </div>
+          <p className="text-sm text-ink-700">{t("erase.done", { date: formatDateTime(candidate.erased_at, locale) })}</p>
+        </section>
+        <HistoryTab candidateId={candidate.id} rubric={rubric} refreshKey={historyKey} />
+      </>
+    );
+  }
   const profile = candidate.extracted_profile;
   const analysis = candidate.interview_analysis;
   const ev = candidate.evaluation;
@@ -126,7 +145,16 @@ export default function CandidateDetail() {
         {tab === "history" && <HistoryTab candidateId={candidate.id} rubric={rubric} refreshKey={historyKey} />}
       </div>
 
-      <p className="text-xs text-ink-600">{t("app.advisory")}</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-ink-600">{t("app.advisory")}</p>
+        {isReviewer && (
+          <button type="button" onClick={() => setErasing(true)}
+            className="inline-flex h-9 items-center rounded-lg border border-warn-line bg-white px-3.5 text-[13px] font-semibold text-warn hover:bg-warn-soft">
+            {t("erase.button")}
+          </button>
+        )}
+      </div>
+      {erasing && <EraseModal candidate={candidate} onClose={() => setErasing(false)} onErased={() => { setErasing(false); load(); }} />}
     </>
   );
 }
