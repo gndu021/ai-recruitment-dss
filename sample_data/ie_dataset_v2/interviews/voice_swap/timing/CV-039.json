@@ -1,0 +1,93 @@
+{
+  "interview_id": "INT-CV-039",
+  "candidate": "CV-039",
+  "language": "tr",
+  "audio": "audio/CV-039.mp3",
+  "duration_sec": 158.204,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 13.052,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Rıza, görüşmeye hoş geldin. CV’ndeki açık veri işleme hattı ve SQL çalışmalarıyla ilgili örnekler gördüm. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 13.652,
+      "end_sec": 18.428,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 19.328,
+      "end_sec": 29.12,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 29.72,
+      "end_sec": 52.088,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Bu ürünler veritabanındaysa hepsini uygulama belleğine taşımam. Ürün kodunu benzersiz yapan bir B-tree indeksle sorgularım; yaklaşık logaritmik arama sağlar. Sadece RAM içinde sık tekrar eden arama için hash map daha hızlı olabilir. Yani doğru cevap veri nerede ve nasıl kullanılıyor sorusuna bağlı."
+    },
+    {
+      "start_sec": 52.988,
+      "end_sec": 62.252,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 62.852,
+      "end_sec": 84.788,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Stok sıfırdan büyükse azaltan tek bir atomik SQL güncellemesi kurarım. Güncellenen satır sayısı birse satış devam eder; sıfırsa stok bitti derim. Sipariş yazılmasıyla birlikte transaction kullanırım. Ayrıca tekrarlanan ödeme çağrıları için benzersiz istek anahtarı isterim."
+    },
+    {
+      "start_sec": 85.688,
+      "end_sec": 94.952,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 95.552,
+      "end_sec": 116.6,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Önce hangi veri kaynağında veya sorguda gecikme olduğunu süre ölçümleriyle bulurum. Veri miktarı artmış mı, yanlış bir join mi var, aynı sorgu tekrar mı çağrılıyor diye bakarım. Plan ve logları karşılaştırır, düzeltmeden sonra önceki veri hacminde ve daha yüksek hacimde regresyon testleri yaparım."
+    },
+    {
+      "start_sec": 117.5,
+      "end_sec": 123.98,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 124.58,
+      "end_sec": 146.732,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Uzun yaşayan dallar yerine sık birleştirilen küçük değişiklikleri seçerim. Pull requestte değişen veri modeli ve beklenen hata senaryolarını açıklarım. CI ile birim test, veri doğrulama testi ve gerektiğinde örnek entegrasyon testi çalıştırırım. Geri alma ve veri göçü planını da gözden geçiririm."
+    },
+    {
+      "start_sec": 147.632,
+      "end_sec": 153.272,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 153.872,
+      "end_sec": 157.304,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

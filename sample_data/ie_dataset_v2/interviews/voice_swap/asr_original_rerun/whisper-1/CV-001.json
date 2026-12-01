@@ -1,0 +1,2704 @@
+{
+ "duration": 170.35000610351562,
+ "language": "turkish",
+ "text": "Merhaba Deniz, görüşmeye hoş geldin. CV'indeki kütüphane apısı ve veritabanı iyileştirmesini gördüm. Bugün sana dört teknik soru soracağım. Merhaba, teşekkür ederim. Hazırım. Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden? Ürün kodu benzersizse bellekte bir hash map kullanırım. Ortalama erişim maliyeti sabit zamandır, yani O1. Listeyi baştan aramak ise kayıt sayısı arttıkça doğrusal gider. Çakışmalar ve bellek kullanımı gibi istisnalar var. Kayıtlar postresiste ise ayrıca ürün koduna uygun bir indeks kullanırım. Uygulamadaki hash map ile veritabanı indeksine aynı şey sanmam. Bire ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin? Önce işlemi tek bir veritabanı transaction içinde yönetirim. Stok satırını kilitleyerek ya da stok pozitifse azaltan koşullu bir güncelleme yaparak yalnızca bir isteğin başarılı olmasını sağlarım. Başarısız olana stok tükendi cevabı dönerim. Ödeme tekrarları için istek kimliği ile idam potenci kontrolü eklerim. Paralel isteklerle entegrasyon testi yaparım. Geliştirdiğim bir apo uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin? İlk önce sorunu aynı istekle tekrar üretirim, gecikme metriğini ve logları incelerim. Yavaşlığın veritabanında mı, dış serviste mi yoksa uygulama kodunda mı olduğunu ayırırım. Sorgu planına bakıp gereksiz sorguları, ne artı bir problemini ve eksik indeksleri kontrol ederim. Değişiklikten önce ve sonra aynı veri kümesiyle, yüzde doksan beşlik gecikmeyi ve hata oranını ölçerim. Ekipte yeni bir özellik geliştirirken git, kod incelemesi ve otomatik testleri nasıl kullanırsın? Küçük bir filtre branş açarım, işe anlamlı kommitlere bölerim. Birim ve entegrasyon testleri ekler, pull revue esti ile inceleme isterim. CA üzerinde testler ve statik kontroller geçmeden birleştirmem. Sorun çıkarsa hangi değişiklikte geldiğini bulmak için geçmişi inceler, gerekirse geri alma planına uygularım. Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor. Ben teşekkür ederim, iyi günler.",
+ "segments": [
+  {
+   "id": 0,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 3.299999952316284,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 1.0,
+   "temperature": 0.0,
+   "text": " Merhaba Deniz, görüşmeye hoş geldin.",
+   "tokens": [
+    50414,
+    6124,
+    42016,
+    6458,
+    590,
+    11,
+    38488,
+    18631,
+    37063,
+    4087,
+    17557,
+    13,
+    50514
+   ]
+  },
+  {
+   "id": 1,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 8.0,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 4.679999828338623,
+   "temperature": 0.0,
+   "text": " CV'indeki kütüphane apısı ve veritabanı iyileştirmesini gördüm.",
+   "tokens": [
+    50564,
+    22995,
+    6,
+    471,
+    14753,
+    350,
+    7695,
+    774,
+    950,
+    1929,
+    1882,
+    28495,
+    1241,
+    1306,
+    270,
+    18165,
+    699,
+    29861,
+    794,
+    1165,
+    83,
+    3692,
+    279,
+    3812,
+    27407,
+    8966,
+    13,
+    50764
+   ]
+  },
+  {
+   "id": 2,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 11.920000076293945,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 9.979999542236328,
+   "temperature": 0.0,
+   "text": " Bugün sana dört teknik soru soracağım.",
+   "tokens": [
+    50814,
+    48017,
+    15490,
+    274,
+    11454,
+    32533,
+    1035,
+    9359,
+    84,
+    9359,
+    16763,
+    13,
+    50964
+   ]
+  },
+  {
+   "id": 3,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 15.300000190734863,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 14.079999923706055,
+   "temperature": 0.0,
+   "text": " Merhaba, teşekkür ederim.",
+   "tokens": [
+    51014,
+    6124,
+    42016,
+    11,
+    44002,
+    37749,
+    13,
+    51114
+   ]
+  },
+  {
+   "id": 4,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 16.920000076293945,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 16.559999465942383,
+   "temperature": 0.0,
+   "text": " Hazırım.",
+   "tokens": [
+    51164,
+    15852,
+    36053,
+    13,
+    51214
+   ]
+  },
+  {
+   "id": 5,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 20.959999084472656,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 19.420000076293945,
+   "temperature": 0.0,
+   "text": " Elimizde on bin ürün kaydı var.",
+   "tokens": [
+    51314,
+    2699,
+    12526,
+    1479,
+    322,
+    5171,
+    3304,
+    81,
+    3412,
+    12446,
+    26608,
+    1374,
+    13,
+    51414
+   ]
+  },
+  {
+   "id": 6,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 24.559999465942383,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 22.520000457763672,
+   "temperature": 0.0,
+   "text": " Ürün koduna göre çok sık arama yapacağız.",
+   "tokens": [
+    51464,
+    10713,
+    81,
+    3412,
+    350,
+    378,
+    5051,
+    21032,
+    7343,
+    30046,
+    594,
+    2404,
+    6143,
+    20800,
+    13,
+    51564
+   ]
+  },
+  {
+   "id": 7,
+   "avg_logprob": -0.1880514770746231,
+   "compression_ratio": 1.3717948198318481,
+   "end": 28.079999923706055,
+   "no_speech_prob": 0.03257465362548828,
+   "seek": 0,
+   "start": 26.18000030517578,
+   "temperature": 0.0,
+   "text": " Hangi veri yapısını seçersin ve neden?",
+   "tokens": [
+    51614,
+    14070,
+    72,
+    1306,
+    72,
+    6143,
+    12871,
+    7760,
+    43065,
+    433,
+    259,
+    1241,
+    34828,
+    30,
+    51764
+   ]
+  },
+  {
+   "id": 8,
+   "avg_logprob": -0.15139329433441162,
+   "compression_ratio": 1.52173912525177,
+   "end": 32.779998779296875,
+   "no_speech_prob": 0.01912003383040428,
+   "seek": 3000,
+   "start": 30.0,
+   "temperature": 0.0,
+   "text": " Ürün kodu benzersizse bellekte bir hash map kullanırım.",
+   "tokens": [
+    50364,
+    10713,
+    81,
+    3412,
+    350,
+    34873,
+    3271,
+    41698,
+    590,
+    405,
+    4549,
+    916,
+    975,
+    1904,
+    22019,
+    4471,
+    27443,
+    36053,
+    13,
+    50514
+   ]
+  },
+  {
+   "id": 9,
+   "avg_logprob": -0.15139329433441162,
+   "compression_ratio": 1.52173912525177,
+   "end": 37.15999984741211,
+   "no_speech_prob": 0.01912003383040428,
+   "seek": 3000,
+   "start": 34.13999938964844,
+   "temperature": 0.0,
+   "text": " Ortalama erişim maliyeti sabit zamandır, yani O1.",
+   "tokens": [
+    50564,
+    22921,
+    304,
+    2404,
+    1189,
+    9496,
+    332,
+    2806,
+    4727,
+    24566,
+    5560,
+    270,
+    19876,
+    49428,
+    11,
+    11654,
+    422,
+    16,
+    13,
+    50714
+   ]
+  },
+  {
+   "id": 10,
+   "avg_logprob": -0.15139329433441162,
+   "compression_ratio": 1.52173912525177,
+   "end": 41.79999923706055,
+   "no_speech_prob": 0.01912003383040428,
+   "seek": 3000,
+   "start": 38.5,
+   "temperature": 0.0,
+   "text": " Listeyi baştan aramak ise kayıt sayısı arttıkça doğrusal gider.",
+   "tokens": [
+    50764,
+    17668,
+    2030,
+    72,
+    8694,
+    20356,
+    594,
+    335,
+    514,
+    40912,
+    12446,
+    44610,
+    584,
+    28495,
+    1523,
+    83,
+    4157,
+    5297,
+    18557,
+    13783,
+    304,
+    42291,
+    13,
+    50964
+   ]
+  },
+  {
+   "id": 11,
+   "avg_logprob": -0.15139329433441162,
+   "compression_ratio": 1.52173912525177,
+   "end": 45.79999923706055,
+   "no_speech_prob": 0.01912003383040428,
+   "seek": 3000,
+   "start": 43.18000030517578,
+   "temperature": 0.0,
+   "text": " Çakışmalar ve bellek kullanımı gibi istisnalar var.",
+   "tokens": [
+    51014,
+    6256,
+    514,
+    4951,
+    5579,
+    289,
+    1241,
+    4549,
+    916,
+    27443,
+    22569,
+    11033,
+    1418,
+    271,
+    4660,
+    289,
+    1374,
+    13,
+    51164
+   ]
+  },
+  {
+   "id": 12,
+   "avg_logprob": -0.15139329433441162,
+   "compression_ratio": 1.52173912525177,
+   "end": 50.900001525878906,
+   "no_speech_prob": 0.01912003383040428,
+   "seek": 3000,
+   "start": 47.099998474121094,
+   "temperature": 0.0,
+   "text": " Kayıtlar postresiste ise ayrıca ürün koduna uygun bir indeks kullanırım.",
+   "tokens": [
+    51214,
+    14179,
+    44610,
+    2200,
+    2183,
+    495,
+    8375,
+    40912,
+    35767,
+    699,
+    496,
+    3304,
+    81,
+    3412,
+    350,
+    378,
+    5051,
+    28266,
+    7414,
+    1904,
+    1016,
+    24785,
+    27443,
+    36053,
+    13,
+    51414
+   ]
+  },
+  {
+   "id": 13,
+   "avg_logprob": -0.15139329433441162,
+   "compression_ratio": 1.52173912525177,
+   "end": 54.439998626708984,
+   "no_speech_prob": 0.01912003383040428,
+   "seek": 3000,
+   "start": 51.34000015258789,
+   "temperature": 0.0,
+   "text": " Uygulamadaki hash map ile veritabanı indeksine aynı şey sanmam.",
+   "tokens": [
+    51414,
+    624,
+    18103,
+    425,
+    335,
+    48457,
+    22019,
+    4471,
+    15465,
+    1306,
+    270,
+    18165,
+    699,
+    1016,
+    24785,
+    533,
+    30281,
+    6517,
+    6645,
+    23678,
+    13,
+    51614
+   ]
+  },
+  {
+   "id": 14,
+   "avg_logprob": -0.1359049528837204,
+   "compression_ratio": 1.5169811248779297,
+   "end": 62.5,
+   "no_speech_prob": 0.016400959342718124,
+   "seek": 5444,
+   "start": 56.540000915527344,
+   "temperature": 0.0,
+   "text": " Bire ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor.",
+   "tokens": [
+    50414,
+    363,
+    621,
+    256,
+    299,
+    11298,
+    45758,
+    8274,
+    1872,
+    1904,
+    342,
+    453,
+    3304,
+    81,
+    29598,
+    20739,
+    27443,
+    699,
+    31803,
+    30281,
+    21851,
+    3227,
+    2263,
+    18667,
+    4427,
+    18107,
+    7618,
+    13,
+    50714
+   ]
+  },
+  {
+   "id": 15,
+   "avg_logprob": -0.1359049528837204,
+   "compression_ratio": 1.5169811248779297,
+   "end": 65.5199966430664,
+   "no_speech_prob": 0.016400959342718124,
+   "seek": 5444,
+   "start": 63.720001220703125,
+   "temperature": 0.0,
+   "text": " Stok hatasını nasıl önlersin?",
+   "tokens": [
+    50764,
+    745,
+    453,
+    2385,
+    296,
+    7760,
+    16963,
+    12253,
+    11977,
+    259,
+    30,
+    50914
+   ]
+  },
+  {
+   "id": 16,
+   "avg_logprob": -0.1359049528837204,
+   "compression_ratio": 1.5169811248779297,
+   "end": 70.5199966430664,
+   "no_speech_prob": 0.016400959342718124,
+   "seek": 5444,
+   "start": 67.55999755859375,
+   "temperature": 0.0,
+   "text": " Önce işlemi tek bir veritabanı transaction içinde yönetirim.",
+   "tokens": [
+    50964,
+    9158,
+    77,
+    384,
+    8690,
+    306,
+    3057,
+    16624,
+    1904,
+    1306,
+    270,
+    18165,
+    699,
+    14425,
+    34283,
+    42315,
+    302,
+    37465,
+    13,
+    51164
+   ]
+  },
+  {
+   "id": 17,
+   "avg_logprob": -0.1359049528837204,
+   "compression_ratio": 1.5169811248779297,
+   "end": 78.80000305175781,
+   "no_speech_prob": 0.016400959342718124,
+   "seek": 5444,
+   "start": 71.94000244140625,
+   "temperature": 0.0,
+   "text": " Stok satırını kilitleyerek ya da stok pozitifse azaltan koşullu bir güncelleme yaparak yalnızca bir isteğin başarılı olmasını sağlarım.",
+   "tokens": [
+    51214,
+    745,
+    453,
+    3227,
+    3702,
+    7760,
+    5128,
+    270,
+    3420,
+    11746,
+    2478,
+    1120,
+    342,
+    453,
+    21281,
+    270,
+    351,
+    405,
+    7883,
+    3198,
+    282,
+    49251,
+    858,
+    84,
+    1904,
+    14472,
+    4164,
+    5729,
+    6143,
+    23346,
+    288,
+    42751,
+    496,
+    1904,
+    49920,
+    31955,
+    8694,
+    289,
+    41039,
+    40307,
+    7760,
+    30318,
+    2200,
+    2648,
+    13,
+    51564
+   ]
+  },
+  {
+   "id": 18,
+   "avg_logprob": -0.1359049528837204,
+   "compression_ratio": 1.5169811248779297,
+   "end": 82.36000061035156,
+   "no_speech_prob": 0.016400959342718124,
+   "seek": 5444,
+   "start": 80.05999755859375,
+   "temperature": 0.0,
+   "text": " Başarısız olana stok tükendi cevabı dönerim.",
+   "tokens": [
+    51614,
+    28942,
+    289,
+    12871,
+    4041,
+    2545,
+    2095,
+    342,
+    453,
+    256,
+    8370,
+    13021,
+    43266,
+    455,
+    699,
+    26089,
+    1193,
+    332,
+    13,
+    51764
+   ]
+  },
+  {
+   "id": 19,
+   "avg_logprob": -0.14229971170425415,
+   "compression_ratio": 1.4937759637832642,
+   "end": 87.19999694824219,
+   "no_speech_prob": 0.0007672631181776524,
+   "seek": 8236,
+   "start": 82.36000061035156,
+   "temperature": 0.0,
+   "text": " Ödeme tekrarları için istek kimliği ile idam potenci kontrolü eklerim.",
+   "tokens": [
+    50364,
+    9158,
+    67,
+    5729,
+    45847,
+    10197,
+    8457,
+    1418,
+    916,
+    10776,
+    2081,
+    12498,
+    15465,
+    4496,
+    335,
+    1847,
+    30322,
+    14373,
+    6623,
+    774,
+    13359,
+    1918,
+    332,
+    13,
+    50564
+   ]
+  },
+  {
+   "id": 20,
+   "avg_logprob": -0.14229971170425415,
+   "compression_ratio": 1.4937759637832642,
+   "end": 91.0199966430664,
+   "no_speech_prob": 0.0007672631181776524,
+   "seek": 8236,
+   "start": 88.5199966430664,
+   "temperature": 0.0,
+   "text": " Paralel isteklerle entegrasyon testi yaparım.",
+   "tokens": [
+    50614,
+    3457,
+    304,
+    338,
+    1418,
+    916,
+    1918,
+    306,
+    948,
+    68,
+    861,
+    5871,
+    266,
+    1500,
+    72,
+    6143,
+    31260,
+    13,
+    50764
+   ]
+  },
+  {
+   "id": 21,
+   "avg_logprob": -0.14229971170425415,
+   "compression_ratio": 1.4937759637832642,
+   "end": 96.0,
+   "no_speech_prob": 0.0007672631181776524,
+   "seek": 8236,
+   "start": 93.30000305175781,
+   "temperature": 0.0,
+   "text": " Geliştirdiğim bir apo uç noktası aniden yavaşladı.",
+   "tokens": [
+    50864,
+    16142,
+    9496,
+    83,
+    36455,
+    9272,
+    1904,
+    1882,
+    78,
+    344,
+    1138,
+    33811,
+    83,
+    12700,
+    364,
+    4380,
+    288,
+    38733,
+    43041,
+    13,
+    51014
+   ]
+  },
+  {
+   "id": 22,
+   "avg_logprob": -0.14229971170425415,
+   "compression_ratio": 1.4937759637832642,
+   "end": 101.73999786376953,
+   "no_speech_prob": 0.0007672631181776524,
+   "seek": 8236,
+   "start": 97.5199966430664,
+   "temperature": 0.0,
+   "text": " Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?",
+   "tokens": [
+    51064,
+    21421,
+    11072,
+    16963,
+    15186,
+    1165,
+    20637,
+    3702,
+    1241,
+    1844,
+    26698,
+    8966,
+    3412,
+    3412,
+    8690,
+    68,
+    23793,
+    345,
+    33007,
+    16963,
+    14373,
+    6623,
+    1257,
+    433,
+    259,
+    30,
+    51314
+   ]
+  },
+  {
+   "id": 23,
+   "avg_logprob": -0.14229971170425415,
+   "compression_ratio": 1.4937759637832642,
+   "end": 108.13999938964844,
+   "no_speech_prob": 0.0007672631181776524,
+   "seek": 8236,
+   "start": 103.5199966430664,
+   "temperature": 0.0,
+   "text": " İlk önce sorunu aynı istekle tekrar üretirim, gecikme metriğini ve logları incelerim.",
+   "tokens": [
+    51364,
+    6601,
+    43308,
+    22353,
+    9359,
+    11072,
+    30281,
+    1418,
+    916,
+    306,
+    45847,
+    3304,
+    1505,
+    37465,
+    11,
+    1519,
+    537,
+    74,
+    1398,
+    1131,
+    470,
+    37312,
+    1241,
+    3565,
+    10197,
+    834,
+    6185,
+    332,
+    13,
+    51614
+   ]
+  },
+  {
+   "id": 24,
+   "avg_logprob": -0.12277833372354507,
+   "compression_ratio": 1.473867654800415,
+   "end": 113.83999633789062,
+   "no_speech_prob": 0.010326923802495003,
+   "seek": 10814,
+   "start": 109.18000030517578,
+   "temperature": 0.0,
+   "text": " Yavaşlığın veritabanında mı, dış serviste mi yoksa uygulama kodunda mı olduğunu ayırırım.",
+   "tokens": [
+    50364,
+    398,
+    38733,
+    75,
+    39710,
+    1306,
+    270,
+    18165,
+    8431,
+    9251,
+    11,
+    26602,
+    1658,
+    8375,
+    2752,
+    9229,
+    5790,
+    344,
+    18103,
+    425,
+    2404,
+    350,
+    378,
+    11946,
+    9251,
+    28619,
+    7494,
+    3702,
+    36053,
+    13,
+    50614
+   ]
+  },
+  {
+   "id": 25,
+   "avg_logprob": -0.12277833372354507,
+   "compression_ratio": 1.473867654800415,
+   "end": 120.45999908447266,
+   "no_speech_prob": 0.010326923802495003,
+   "seek": 10814,
+   "start": 115.23999786376953,
+   "temperature": 0.0,
+   "text": " Sorgu planına bakıp gereksiz sorguları, ne artı bir problemini ve eksik indeksleri kontrol ederim.",
+   "tokens": [
+    50664,
+    21421,
+    2794,
+    1393,
+    9236,
+    5657,
+    17091,
+    18635,
+    1694,
+    590,
+    262,
+    4646,
+    1040,
+    699,
+    11,
+    408,
+    1523,
+    699,
+    1904,
+    1154,
+    3812,
+    1241,
+    30724,
+    1035,
+    1016,
+    24785,
+    11478,
+    14373,
+    6623,
+    37749,
+    13,
+    50964
+   ]
+  },
+  {
+   "id": 26,
+   "avg_logprob": -0.12277833372354507,
+   "compression_ratio": 1.473867654800415,
+   "end": 127.13999938964844,
+   "no_speech_prob": 0.010326923802495003,
+   "seek": 10814,
+   "start": 121.80000305175781,
+   "temperature": 0.0,
+   "text": " Değişiklikten önce ve sonra aynı veri kümesiyle, yüzde doksan beşlik gecikmeyi ve hata oranını ölçerim.",
+   "tokens": [
+    51014,
+    1346,
+    1640,
+    9496,
+    1035,
+    13462,
+    1147,
+    22353,
+    1241,
+    13800,
+    30281,
+    1306,
+    72,
+    24572,
+    30314,
+    2072,
+    11,
+    16162,
+    1479,
+    360,
+    1694,
+    282,
+    39213,
+    13462,
+    1519,
+    537,
+    74,
+    1398,
+    8461,
+    1241,
+    2385,
+    64,
+    420,
+    282,
+    7760,
+    31854,
+    1138,
+    260,
+    332,
+    13,
+    51314
+   ]
+  },
+  {
+   "id": 27,
+   "avg_logprob": -0.12277833372354507,
+   "compression_ratio": 1.473867654800415,
+   "end": 135.17999267578125,
+   "no_speech_prob": 0.010326923802495003,
+   "seek": 10814,
+   "start": 129.8000030517578,
+   "temperature": 0.0,
+   "text": " Ekipte yeni bir özellik geliştirirken git, kod incelemesi ve otomatik testleri nasıl kullanırsın?",
+   "tokens": [
+    51414,
+    33089,
+    647,
+    975,
+    34320,
+    1904,
+    27010,
+    898,
+    1035,
+    4087,
+    9496,
+    24000,
+    347,
+    2653,
+    18331,
+    11,
+    350,
+    378,
+    294,
+    384,
+    306,
+    30314,
+    1241,
+    4337,
+    34295,
+    1035,
+    1500,
+    11478,
+    16963,
+    27443,
+    3702,
+    22133,
+    30,
+    51714
+   ]
+  },
+  {
+   "id": 28,
+   "avg_logprob": -0.17538891732692719,
+   "compression_ratio": 1.4725275039672852,
+   "end": 140.17999267578125,
+   "no_speech_prob": 0.004981658421456814,
+   "seek": 13518,
+   "start": 136.66000366210938,
+   "temperature": 0.0,
+   "text": " Küçük bir filtre branş açarım, işe anlamlı kommitlere bölerim.",
+   "tokens": [
+    50414,
+    30726,
+    1138,
+    8370,
+    1904,
+    283,
+    2352,
+    265,
+    12029,
+    1165,
+    12930,
+    31260,
+    11,
+    8690,
+    68,
+    28940,
+    9811,
+    5207,
+    3508,
+    29904,
+    41715,
+    1918,
+    332,
+    13,
+    50614
+   ]
+  },
+  {
+   "id": 29,
+   "avg_logprob": -0.17538891732692719,
+   "compression_ratio": 1.4725275039672852,
+   "end": 145.5399932861328,
+   "no_speech_prob": 0.004981658421456814,
+   "seek": 13518,
+   "start": 141.67999267578125,
+   "temperature": 0.0,
+   "text": " Birim ve entegrasyon testleri ekler, pull revue esti ile inceleme isterim.",
+   "tokens": [
+    50664,
+    7145,
+    332,
+    1241,
+    948,
+    68,
+    861,
+    5871,
+    266,
+    1500,
+    11478,
+    13359,
+    1918,
+    11,
+    2235,
+    3698,
+    622,
+    871,
+    72,
+    15465,
+    294,
+    384,
+    47240,
+    40366,
+    332,
+    13,
+    50864
+   ]
+  },
+  {
+   "id": 30,
+   "avg_logprob": -0.17538891732692719,
+   "compression_ratio": 1.4725275039672852,
+   "end": 150.4600067138672,
+   "no_speech_prob": 0.004981658421456814,
+   "seek": 13518,
+   "start": 146.75999450683594,
+   "temperature": 0.0,
+   "text": " CA üzerinde testler ve statik kontroller geçmeden birleştirmem.",
+   "tokens": [
+    50914,
+    22852,
+    25813,
+    8274,
+    1500,
+    1918,
+    1241,
+    2219,
+    1035,
+    14373,
+    22922,
+    13110,
+    43883,
+    1904,
+    33284,
+    83,
+    3692,
+    443,
+    13,
+    51114
+   ]
+  },
+  {
+   "id": 31,
+   "avg_logprob": -0.17538891732692719,
+   "compression_ratio": 1.4725275039672852,
+   "end": 157.60000610351562,
+   "no_speech_prob": 0.004981658421456814,
+   "seek": 13518,
+   "start": 151.82000732421875,
+   "temperature": 0.0,
+   "text": " Sorun çıkarsa hangi değişiklikte geldiğini bulmak için geçmişi inceler, gerekirse geri alma planına uygularım.",
+   "tokens": [
+    51164,
+    21421,
+    409,
+    12208,
+    29720,
+    3967,
+    72,
+    30435,
+    1035,
+    13462,
+    975,
+    22121,
+    37312,
+    6493,
+    8520,
+    8457,
+    13110,
+    10510,
+    72,
+    834,
+    6185,
+    11,
+    34736,
+    36097,
+    41018,
+    32634,
+    1393,
+    9236,
+    344,
+    18103,
+    1040,
+    2648,
+    13,
+    51464
+   ]
+  },
+  {
+   "id": 32,
+   "avg_logprob": -0.17538891732692719,
+   "compression_ratio": 1.4725275039672852,
+   "end": 161.17999267578125,
+   "no_speech_prob": 0.004981658421456814,
+   "seek": 13518,
+   "start": 160.1199951171875,
+   "temperature": 0.0,
+   "text": " Yanıtların için teşekkürler.",
+   "tokens": [
+    51564,
+    13633,
+    44610,
+    14716,
+    8457,
+    44002,
+    1918,
+    13,
+    51664
+   ]
+  },
+  {
+   "id": 33,
+   "avg_logprob": -0.17538891732692719,
+   "compression_ratio": 1.4725275039672852,
+   "end": 164.5,
+   "no_speech_prob": 0.004981658421456814,
+   "seek": 13518,
+   "start": 162.94000244140625,
+   "temperature": 0.0,
+   "text": " Görüşmemiz burada sona eriyor.",
+   "tokens": [
+    51714,
+    35493,
+    8743,
+    17886,
+    590,
+    19167,
+    1872,
+    64,
+    1189,
+    8436,
+    13,
+    51814
+   ]
+  },
+  {
+   "id": 34,
+   "avg_logprob": -0.11959190666675568,
+   "compression_ratio": 0.8139534592628479,
+   "end": 168.44000244140625,
+   "no_speech_prob": 0.003537142416462302,
+   "seek": 16518,
+   "start": 165.9199981689453,
+   "temperature": 0.0,
+   "text": " Ben teşekkür ederim, iyi günler.",
+   "tokens": [
+    50414,
+    3964,
+    44002,
+    37749,
+    11,
+    16173,
+    14472,
+    1918,
+    13,
+    50514
+   ]
+  }
+ ],
+ "words": [
+  {
+   "end": 1.3600000143051147,
+   "start": 1.0,
+   "word": "Merhaba"
+  },
+  {
+   "end": 1.7799999713897705,
+   "start": 1.3600000143051147,
+   "word": "Deniz"
+  },
+  {
+   "end": 2.5399999618530273,
+   "start": 2.200000047683716,
+   "word": "görüşmeye"
+  },
+  {
+   "end": 2.9000000953674316,
+   "start": 2.5399999618530273,
+   "word": "hoş"
+  },
+  {
+   "end": 3.299999952316284,
+   "start": 2.9000000953674316,
+   "word": "geldin"
+  },
+  {
+   "end": 4.940000057220459,
+   "start": 4.679999828338623,
+   "word": "CV"
+  },
+  {
+   "end": 5.260000228881836,
+   "start": 4.940000057220459,
+   "word": "indeki"
+  },
+  {
+   "end": 5.820000171661377,
+   "start": 5.260000228881836,
+   "word": "kütüphane"
+  },
+  {
+   "end": 6.239999771118164,
+   "start": 5.820000171661377,
+   "word": "apısı"
+  },
+  {
+   "end": 6.579999923706055,
+   "start": 6.239999771118164,
+   "word": "ve"
+  },
+  {
+   "end": 7.159999847412109,
+   "start": 6.579999923706055,
+   "word": "veritabanı"
+  },
+  {
+   "end": 7.980000019073486,
+   "start": 7.159999847412109,
+   "word": "iyileştirmesini"
+  },
+  {
+   "end": 8.34000015258789,
+   "start": 7.980000019073486,
+   "word": "gördüm"
+  },
+  {
+   "end": 10.199999809265137,
+   "start": 9.979999542236328,
+   "word": "Bugün"
+  },
+  {
+   "end": 10.5,
+   "start": 10.199999809265137,
+   "word": "sana"
+  },
+  {
+   "end": 10.779999732971191,
+   "start": 10.5,
+   "word": "dört"
+  },
+  {
+   "end": 11.180000305175781,
+   "start": 10.779999732971191,
+   "word": "teknik"
+  },
+  {
+   "end": 11.4399995803833,
+   "start": 11.180000305175781,
+   "word": "soru"
+  },
+  {
+   "end": 11.920000076293945,
+   "start": 11.4399995803833,
+   "word": "soracağım"
+  },
+  {
+   "end": 14.279999732971191,
+   "start": 14.079999923706055,
+   "word": "Merhaba"
+  },
+  {
+   "end": 14.9399995803833,
+   "start": 14.579999923706055,
+   "word": "teşekkür"
+  },
+  {
+   "end": 15.300000190734863,
+   "start": 14.9399995803833,
+   "word": "ederim"
+  },
+  {
+   "end": 16.920000076293945,
+   "start": 16.559999465942383,
+   "word": "Hazırım"
+  },
+  {
+   "end": 19.81999969482422,
+   "start": 19.420000076293945,
+   "word": "Elimizde"
+  },
+  {
+   "end": 20.040000915527344,
+   "start": 19.81999969482422,
+   "word": "on"
+  },
+  {
+   "end": 20.15999984741211,
+   "start": 20.040000915527344,
+   "word": "bin"
+  },
+  {
+   "end": 20.34000015258789,
+   "start": 20.15999984741211,
+   "word": "ürün"
+  },
+  {
+   "end": 20.719999313354492,
+   "start": 20.34000015258789,
+   "word": "kaydı"
+  },
+  {
+   "end": 20.959999084472656,
+   "start": 20.719999313354492,
+   "word": "var"
+  },
+  {
+   "end": 22.639999389648438,
+   "start": 22.520000457763672,
+   "word": "Ürün"
+  },
+  {
+   "end": 23.0,
+   "start": 22.639999389648438,
+   "word": "koduna"
+  },
+  {
+   "end": 23.239999771118164,
+   "start": 23.0,
+   "word": "göre"
+  },
+  {
+   "end": 23.6200008392334,
+   "start": 23.239999771118164,
+   "word": "çok"
+  },
+  {
+   "end": 23.739999771118164,
+   "start": 23.6200008392334,
+   "word": "sık"
+  },
+  {
+   "end": 24.040000915527344,
+   "start": 23.739999771118164,
+   "word": "arama"
+  },
+  {
+   "end": 24.559999465942383,
+   "start": 24.040000915527344,
+   "word": "yapacağız"
+  },
+  {
+   "end": 26.34000015258789,
+   "start": 26.18000030517578,
+   "word": "Hangi"
+  },
+  {
+   "end": 26.559999465942383,
+   "start": 26.34000015258789,
+   "word": "veri"
+  },
+  {
+   "end": 27.0,
+   "start": 26.559999465942383,
+   "word": "yapısını"
+  },
+  {
+   "end": 27.559999465942383,
+   "start": 27.0,
+   "word": "seçersin"
+  },
+  {
+   "end": 27.84000015258789,
+   "start": 27.559999465942383,
+   "word": "ve"
+  },
+  {
+   "end": 28.079999923706055,
+   "start": 27.84000015258789,
+   "word": "neden"
+  },
+  {
+   "end": 30.299999237060547,
+   "start": 30.0,
+   "word": "Ürün"
+  },
+  {
+   "end": 30.479999542236328,
+   "start": 30.299999237060547,
+   "word": "kodu"
+  },
+  {
+   "end": 31.280000686645508,
+   "start": 30.479999542236328,
+   "word": "benzersizse"
+  },
+  {
+   "end": 31.739999771118164,
+   "start": 31.280000686645508,
+   "word": "bellekte"
+  },
+  {
+   "end": 31.959999084472656,
+   "start": 31.739999771118164,
+   "word": "bir"
+  },
+  {
+   "end": 32.15999984741211,
+   "start": 31.959999084472656,
+   "word": "hash"
+  },
+  {
+   "end": 32.279998779296875,
+   "start": 32.15999984741211,
+   "word": "map"
+  },
+  {
+   "end": 32.779998779296875,
+   "start": 32.279998779296875,
+   "word": "kullanırım"
+  },
+  {
+   "end": 34.400001525878906,
+   "start": 34.13999938964844,
+   "word": "Ortalama"
+  },
+  {
+   "end": 34.79999923706055,
+   "start": 34.400001525878906,
+   "word": "erişim"
+  },
+  {
+   "end": 35.31999969482422,
+   "start": 34.79999923706055,
+   "word": "maliyeti"
+  },
+  {
+   "end": 35.65999984741211,
+   "start": 35.31999969482422,
+   "word": "sabit"
+  },
+  {
+   "end": 36.13999938964844,
+   "start": 35.65999984741211,
+   "word": "zamandır"
+  },
+  {
+   "end": 36.720001220703125,
+   "start": 36.5,
+   "word": "yani"
+  },
+  {
+   "end": 37.15999984741211,
+   "start": 36.720001220703125,
+   "word": "O1"
+  },
+  {
+   "end": 38.720001220703125,
+   "start": 38.5,
+   "word": "Listeyi"
+  },
+  {
+   "end": 39.119998931884766,
+   "start": 38.720001220703125,
+   "word": "baştan"
+  },
+  {
+   "end": 39.560001373291016,
+   "start": 39.119998931884766,
+   "word": "aramak"
+  },
+  {
+   "end": 39.7599983215332,
+   "start": 39.560001373291016,
+   "word": "ise"
+  },
+  {
+   "end": 40.040000915527344,
+   "start": 39.7599983215332,
+   "word": "kayıt"
+  },
+  {
+   "end": 40.459999084472656,
+   "start": 40.040000915527344,
+   "word": "sayısı"
+  },
+  {
+   "end": 41.02000045776367,
+   "start": 40.459999084472656,
+   "word": "arttıkça"
+  },
+  {
+   "end": 41.560001373291016,
+   "start": 41.02000045776367,
+   "word": "doğrusal"
+  },
+  {
+   "end": 41.79999923706055,
+   "start": 41.560001373291016,
+   "word": "gider"
+  },
+  {
+   "end": 43.619998931884766,
+   "start": 43.18000030517578,
+   "word": "Çakışmalar"
+  },
+  {
+   "end": 43.84000015258789,
+   "start": 43.619998931884766,
+   "word": "ve"
+  },
+  {
+   "end": 44.15999984741211,
+   "start": 43.84000015258789,
+   "word": "bellek"
+  },
+  {
+   "end": 44.63999938964844,
+   "start": 44.15999984741211,
+   "word": "kullanımı"
+  },
+  {
+   "end": 44.86000061035156,
+   "start": 44.63999938964844,
+   "word": "gibi"
+  },
+  {
+   "end": 45.58000183105469,
+   "start": 44.86000061035156,
+   "word": "istisnalar"
+  },
+  {
+   "end": 45.79999923706055,
+   "start": 45.58000183105469,
+   "word": "var"
+  },
+  {
+   "end": 47.439998626708984,
+   "start": 47.099998474121094,
+   "word": "Kayıtlar"
+  },
+  {
+   "end": 48.040000915527344,
+   "start": 47.439998626708984,
+   "word": "postresiste"
+  },
+  {
+   "end": 48.41999816894531,
+   "start": 48.040000915527344,
+   "word": "ise"
+  },
+  {
+   "end": 49.0,
+   "start": 48.41999816894531,
+   "word": "ayrıca"
+  },
+  {
+   "end": 49.220001220703125,
+   "start": 49.0,
+   "word": "ürün"
+  },
+  {
+   "end": 49.540000915527344,
+   "start": 49.220001220703125,
+   "word": "koduna"
+  },
+  {
+   "end": 49.900001525878906,
+   "start": 49.540000915527344,
+   "word": "uygun"
+  },
+  {
+   "end": 50.220001220703125,
+   "start": 49.900001525878906,
+   "word": "bir"
+  },
+  {
+   "end": 50.41999816894531,
+   "start": 50.220001220703125,
+   "word": "indeks"
+  },
+  {
+   "end": 50.900001525878906,
+   "start": 50.41999816894531,
+   "word": "kullanırım"
+  },
+  {
+   "end": 51.86000061035156,
+   "start": 51.34000015258789,
+   "word": "Uygulamadaki"
+  },
+  {
+   "end": 52.15999984741211,
+   "start": 51.86000061035156,
+   "word": "hash"
+  },
+  {
+   "end": 52.29999923706055,
+   "start": 52.15999984741211,
+   "word": "map"
+  },
+  {
+   "end": 52.5,
+   "start": 52.29999923706055,
+   "word": "ile"
+  },
+  {
+   "end": 53.08000183105469,
+   "start": 52.5,
+   "word": "veritabanı"
+  },
+  {
+   "end": 53.560001373291016,
+   "start": 53.08000183105469,
+   "word": "indeksine"
+  },
+  {
+   "end": 53.84000015258789,
+   "start": 53.560001373291016,
+   "word": "aynı"
+  },
+  {
+   "end": 54.060001373291016,
+   "start": 53.84000015258789,
+   "word": "şey"
+  },
+  {
+   "end": 54.439998626708984,
+   "start": 54.060001373291016,
+   "word": "sanmam"
+  },
+  {
+   "end": 57.380001068115234,
+   "start": 56.540000915527344,
+   "word": "Bire"
+  },
+  {
+   "end": 57.91999816894531,
+   "start": 57.380001068115234,
+   "word": "ticaret"
+  },
+  {
+   "end": 58.540000915527344,
+   "start": 57.91999816894531,
+   "word": "sisteminde"
+  },
+  {
+   "end": 58.81999969482422,
+   "start": 58.540000915527344,
+   "word": "son"
+  },
+  {
+   "end": 59.08000183105469,
+   "start": 58.81999969482422,
+   "word": "bir"
+  },
+  {
+   "end": 59.279998779296875,
+   "start": 59.08000183105469,
+   "word": "stok"
+  },
+  {
+   "end": 59.52000045776367,
+   "start": 59.279998779296875,
+   "word": "ürünü"
+  },
+  {
+   "end": 59.86000061035156,
+   "start": 59.52000045776367,
+   "word": "iki"
+  },
+  {
+   "end": 60.400001525878906,
+   "start": 59.86000061035156,
+   "word": "kullanıcı"
+  },
+  {
+   "end": 60.7599983215332,
+   "start": 60.400001525878906,
+   "word": "aynı"
+  },
+  {
+   "end": 61.02000045776367,
+   "start": 60.7599983215332,
+   "word": "anda"
+  },
+  {
+   "end": 61.380001068115234,
+   "start": 61.02000045776367,
+   "word": "satın"
+  },
+  {
+   "end": 61.720001220703125,
+   "start": 61.380001068115234,
+   "word": "almaya"
+  },
+  {
+   "end": 62.5,
+   "start": 61.720001220703125,
+   "word": "çalışıyor"
+  },
+  {
+   "end": 63.959999084472656,
+   "start": 63.720001220703125,
+   "word": "Stok"
+  },
+  {
+   "end": 64.55999755859375,
+   "start": 63.959999084472656,
+   "word": "hatasını"
+  },
+  {
+   "end": 64.9000015258789,
+   "start": 64.55999755859375,
+   "word": "nasıl"
+  },
+  {
+   "end": 65.5199966430664,
+   "start": 64.9000015258789,
+   "word": "önlersin"
+  },
+  {
+   "end": 67.72000122070312,
+   "start": 67.55999755859375,
+   "word": "Önce"
+  },
+  {
+   "end": 68.13999938964844,
+   "start": 67.72000122070312,
+   "word": "işlemi"
+  },
+  {
+   "end": 68.36000061035156,
+   "start": 68.13999938964844,
+   "word": "tek"
+  },
+  {
+   "end": 68.5199966430664,
+   "start": 68.36000061035156,
+   "word": "bir"
+  },
+  {
+   "end": 69.13999938964844,
+   "start": 68.5199966430664,
+   "word": "veritabanı"
+  },
+  {
+   "end": 69.62000274658203,
+   "start": 69.13999938964844,
+   "word": "transaction"
+  },
+  {
+   "end": 70.04000091552734,
+   "start": 69.62000274658203,
+   "word": "içinde"
+  },
+  {
+   "end": 70.5199966430664,
+   "start": 70.04000091552734,
+   "word": "yönetirim"
+  },
+  {
+   "end": 72.0,
+   "start": 71.94000244140625,
+   "word": "Stok"
+  },
+  {
+   "end": 72.44000244140625,
+   "start": 72.0,
+   "word": "satırını"
+  },
+  {
+   "end": 73.05999755859375,
+   "start": 72.44000244140625,
+   "word": "kilitleyerek"
+  },
+  {
+   "end": 73.26000213623047,
+   "start": 73.05999755859375,
+   "word": "ya"
+  },
+  {
+   "end": 73.45999908447266,
+   "start": 73.26000213623047,
+   "word": "da"
+  },
+  {
+   "end": 73.68000030517578,
+   "start": 73.45999908447266,
+   "word": "stok"
+  },
+  {
+   "end": 74.31999969482422,
+   "start": 73.68000030517578,
+   "word": "pozitifse"
+  },
+  {
+   "end": 74.9000015258789,
+   "start": 74.31999969482422,
+   "word": "azaltan"
+  },
+  {
+   "end": 75.31999969482422,
+   "start": 74.9000015258789,
+   "word": "koşullu"
+  },
+  {
+   "end": 75.54000091552734,
+   "start": 75.31999969482422,
+   "word": "bir"
+  },
+  {
+   "end": 75.94000244140625,
+   "start": 75.54000091552734,
+   "word": "güncelleme"
+  },
+  {
+   "end": 76.36000061035156,
+   "start": 75.94000244140625,
+   "word": "yaparak"
+  },
+  {
+   "end": 76.9000015258789,
+   "start": 76.36000061035156,
+   "word": "yalnızca"
+  },
+  {
+   "end": 77.0999984741211,
+   "start": 76.9000015258789,
+   "word": "bir"
+  },
+  {
+   "end": 77.37999725341797,
+   "start": 77.0999984741211,
+   "word": "isteğin"
+  },
+  {
+   "end": 77.77999877929688,
+   "start": 77.37999725341797,
+   "word": "başarılı"
+  },
+  {
+   "end": 78.23999786376953,
+   "start": 77.77999877929688,
+   "word": "olmasını"
+  },
+  {
+   "end": 78.80000305175781,
+   "start": 78.23999786376953,
+   "word": "sağlarım"
+  },
+  {
+   "end": 80.5199966430664,
+   "start": 80.05999755859375,
+   "word": "Başarısız"
+  },
+  {
+   "end": 80.80000305175781,
+   "start": 80.5199966430664,
+   "word": "olana"
+  },
+  {
+   "end": 81.13999938964844,
+   "start": 80.80000305175781,
+   "word": "stok"
+  },
+  {
+   "end": 81.4800033569336,
+   "start": 81.13999938964844,
+   "word": "tükendi"
+  },
+  {
+   "end": 82.04000091552734,
+   "start": 81.4800033569336,
+   "word": "cevabı"
+  },
+  {
+   "end": 82.36000061035156,
+   "start": 82.04000091552734,
+   "word": "dönerim"
+  },
+  {
+   "end": 83.83999633789062,
+   "start": 82.36000061035156,
+   "word": "Ödeme"
+  },
+  {
+   "end": 84.4800033569336,
+   "start": 83.83999633789062,
+   "word": "tekrarları"
+  },
+  {
+   "end": 84.76000213623047,
+   "start": 84.4800033569336,
+   "word": "için"
+  },
+  {
+   "end": 85.08000183105469,
+   "start": 84.76000213623047,
+   "word": "istek"
+  },
+  {
+   "end": 85.44000244140625,
+   "start": 85.08000183105469,
+   "word": "kimliği"
+  },
+  {
+   "end": 85.54000091552734,
+   "start": 85.44000244140625,
+   "word": "ile"
+  },
+  {
+   "end": 85.81999969482422,
+   "start": 85.54000091552734,
+   "word": "idam"
+  },
+  {
+   "end": 86.16000366210938,
+   "start": 85.81999969482422,
+   "word": "potenci"
+  },
+  {
+   "end": 86.80000305175781,
+   "start": 86.16000366210938,
+   "word": "kontrolü"
+  },
+  {
+   "end": 87.19999694824219,
+   "start": 86.80000305175781,
+   "word": "eklerim"
+  },
+  {
+   "end": 88.68000030517578,
+   "start": 88.5199966430664,
+   "word": "Paralel"
+  },
+  {
+   "end": 89.33999633789062,
+   "start": 88.68000030517578,
+   "word": "isteklerle"
+  },
+  {
+   "end": 90.0999984741211,
+   "start": 89.33999633789062,
+   "word": "entegrasyon"
+  },
+  {
+   "end": 90.5199966430664,
+   "start": 90.0999984741211,
+   "word": "testi"
+  },
+  {
+   "end": 91.0199966430664,
+   "start": 90.5199966430664,
+   "word": "yaparım"
+  },
+  {
+   "end": 93.9000015258789,
+   "start": 93.30000305175781,
+   "word": "Geliştirdiğim"
+  },
+  {
+   "end": 94.13999938964844,
+   "start": 93.9000015258789,
+   "word": "bir"
+  },
+  {
+   "end": 94.33999633789062,
+   "start": 94.13999938964844,
+   "word": "apo"
+  },
+  {
+   "end": 94.5199966430664,
+   "start": 94.33999633789062,
+   "word": "uç"
+  },
+  {
+   "end": 94.9800033569336,
+   "start": 94.5199966430664,
+   "word": "noktası"
+  },
+  {
+   "end": 95.4000015258789,
+   "start": 94.9800033569336,
+   "word": "aniden"
+  },
+  {
+   "end": 96.0,
+   "start": 95.4000015258789,
+   "word": "yavaşladı"
+  },
+  {
+   "end": 97.68000030517578,
+   "start": 97.5199966430664,
+   "word": "Sorunu"
+  },
+  {
+   "end": 98.05999755859375,
+   "start": 97.68000030517578,
+   "word": "nasıl"
+  },
+  {
+   "end": 98.66000366210938,
+   "start": 98.05999755859375,
+   "word": "araştırır"
+  },
+  {
+   "end": 98.87999725341797,
+   "start": 98.66000366210938,
+   "word": "ve"
+  },
+  {
+   "end": 99.55999755859375,
+   "start": 98.87999725341797,
+   "word": "çözümünün"
+  },
+  {
+   "end": 99.72000122070312,
+   "start": 99.55999755859375,
+   "word": "işe"
+  },
+  {
+   "end": 100.12000274658203,
+   "start": 99.72000122070312,
+   "word": "yaradığını"
+  },
+  {
+   "end": 100.5,
+   "start": 100.12000274658203,
+   "word": "nasıl"
+  },
+  {
+   "end": 100.95999908447266,
+   "start": 100.5,
+   "word": "kontrol"
+  },
+  {
+   "end": 101.73999786376953,
+   "start": 100.95999908447266,
+   "word": "edersin"
+  },
+  {
+   "end": 103.5999984741211,
+   "start": 103.5199966430664,
+   "word": "İlk"
+  },
+  {
+   "end": 103.86000061035156,
+   "start": 103.5999984741211,
+   "word": "önce"
+  },
+  {
+   "end": 104.22000122070312,
+   "start": 103.86000061035156,
+   "word": "sorunu"
+  },
+  {
+   "end": 104.58000183105469,
+   "start": 104.22000122070312,
+   "word": "aynı"
+  },
+  {
+   "end": 105.05999755859375,
+   "start": 104.58000183105469,
+   "word": "istekle"
+  },
+  {
+   "end": 105.4000015258789,
+   "start": 105.05999755859375,
+   "word": "tekrar"
+  },
+  {
+   "end": 105.86000061035156,
+   "start": 105.4000015258789,
+   "word": "üretirim"
+  },
+  {
+   "end": 106.63999938964844,
+   "start": 106.31999969482422,
+   "word": "gecikme"
+  },
+  {
+   "end": 107.05999755859375,
+   "start": 106.63999938964844,
+   "word": "metriğini"
+  },
+  {
+   "end": 107.27999877929688,
+   "start": 107.05999755859375,
+   "word": "ve"
+  },
+  {
+   "end": 107.63999938964844,
+   "start": 107.27999877929688,
+   "word": "logları"
+  },
+  {
+   "end": 108.13999938964844,
+   "start": 107.63999938964844,
+   "word": "incelerim"
+  },
+  {
+   "end": 109.86000061035156,
+   "start": 109.18000030517578,
+   "word": "Yavaşlığın"
+  },
+  {
+   "end": 110.5199966430664,
+   "start": 109.86000061035156,
+   "word": "veritabanında"
+  },
+  {
+   "end": 110.81999969482422,
+   "start": 110.5199966430664,
+   "word": "mı"
+  },
+  {
+   "end": 111.23999786376953,
+   "start": 111.0999984741211,
+   "word": "dış"
+  },
+  {
+   "end": 111.68000030517578,
+   "start": 111.23999786376953,
+   "word": "serviste"
+  },
+  {
+   "end": 111.9000015258789,
+   "start": 111.68000030517578,
+   "word": "mi"
+  },
+  {
+   "end": 112.18000030517578,
+   "start": 111.9000015258789,
+   "word": "yoksa"
+  },
+  {
+   "end": 112.58000183105469,
+   "start": 112.18000030517578,
+   "word": "uygulama"
+  },
+  {
+   "end": 112.9000015258789,
+   "start": 112.58000183105469,
+   "word": "kodunda"
+  },
+  {
+   "end": 113.16000366210938,
+   "start": 112.9000015258789,
+   "word": "mı"
+  },
+  {
+   "end": 113.45999908447266,
+   "start": 113.16000366210938,
+   "word": "olduğunu"
+  },
+  {
+   "end": 113.83999633789062,
+   "start": 113.45999908447266,
+   "word": "ayırırım"
+  },
+  {
+   "end": 115.4000015258789,
+   "start": 115.23999786376953,
+   "word": "Sorgu"
+  },
+  {
+   "end": 115.81999969482422,
+   "start": 115.4000015258789,
+   "word": "planına"
+  },
+  {
+   "end": 116.16000366210938,
+   "start": 115.81999969482422,
+   "word": "bakıp"
+  },
+  {
+   "end": 116.5999984741211,
+   "start": 116.16000366210938,
+   "word": "gereksiz"
+  },
+  {
+   "end": 117.36000061035156,
+   "start": 116.5999984741211,
+   "word": "sorguları"
+  },
+  {
+   "end": 117.69999694824219,
+   "start": 117.5199966430664,
+   "word": "ne"
+  },
+  {
+   "end": 117.94000244140625,
+   "start": 117.69999694824219,
+   "word": "artı"
+  },
+  {
+   "end": 118.08000183105469,
+   "start": 117.94000244140625,
+   "word": "bir"
+  },
+  {
+   "end": 118.5999984741211,
+   "start": 118.08000183105469,
+   "word": "problemini"
+  },
+  {
+   "end": 118.86000061035156,
+   "start": 118.5999984741211,
+   "word": "ve"
+  },
+  {
+   "end": 119.13999938964844,
+   "start": 118.86000061035156,
+   "word": "eksik"
+  },
+  {
+   "end": 119.68000030517578,
+   "start": 119.13999938964844,
+   "word": "indeksleri"
+  },
+  {
+   "end": 120.13999938964844,
+   "start": 119.68000030517578,
+   "word": "kontrol"
+  },
+  {
+   "end": 120.45999908447266,
+   "start": 120.13999938964844,
+   "word": "ederim"
+  },
+  {
+   "end": 122.4000015258789,
+   "start": 121.80000305175781,
+   "word": "Değişiklikten"
+  },
+  {
+   "end": 122.62000274658203,
+   "start": 122.4000015258789,
+   "word": "önce"
+  },
+  {
+   "end": 122.95999908447266,
+   "start": 122.62000274658203,
+   "word": "ve"
+  },
+  {
+   "end": 123.16000366210938,
+   "start": 122.95999908447266,
+   "word": "sonra"
+  },
+  {
+   "end": 123.5199966430664,
+   "start": 123.16000366210938,
+   "word": "aynı"
+  },
+  {
+   "end": 123.77999877929688,
+   "start": 123.5199966430664,
+   "word": "veri"
+  },
+  {
+   "end": 124.54000091552734,
+   "start": 123.77999877929688,
+   "word": "kümesiyle"
+  },
+  {
+   "end": 124.9000015258789,
+   "start": 124.69999694824219,
+   "word": "yüzde"
+  },
+  {
+   "end": 125.33999633789062,
+   "start": 124.9000015258789,
+   "word": "doksan"
+  },
+  {
+   "end": 125.76000213623047,
+   "start": 125.33999633789062,
+   "word": "beşlik"
+  },
+  {
+   "end": 126.22000122070312,
+   "start": 125.76000213623047,
+   "word": "gecikmeyi"
+  },
+  {
+   "end": 126.45999908447266,
+   "start": 126.22000122070312,
+   "word": "ve"
+  },
+  {
+   "end": 126.72000122070312,
+   "start": 126.45999908447266,
+   "word": "hata"
+  },
+  {
+   "end": 127.05999755859375,
+   "start": 126.72000122070312,
+   "word": "oranını"
+  },
+  {
+   "end": 127.4000015258789,
+   "start": 127.05999755859375,
+   "word": "ölçerim"
+  },
+  {
+   "end": 130.1999969482422,
+   "start": 129.8000030517578,
+   "word": "Ekipte"
+  },
+  {
+   "end": 130.4199981689453,
+   "start": 130.1999969482422,
+   "word": "yeni"
+  },
+  {
+   "end": 130.6199951171875,
+   "start": 130.4199981689453,
+   "word": "bir"
+  },
+  {
+   "end": 131.02000427246094,
+   "start": 130.6199951171875,
+   "word": "özellik"
+  },
+  {
+   "end": 131.77999877929688,
+   "start": 131.02000427246094,
+   "word": "geliştirirken"
+  },
+  {
+   "end": 132.1999969482422,
+   "start": 131.77999877929688,
+   "word": "git"
+  },
+  {
+   "end": 132.4600067138672,
+   "start": 132.36000061035156,
+   "word": "kod"
+  },
+  {
+   "end": 133.02000427246094,
+   "start": 132.4600067138672,
+   "word": "incelemesi"
+  },
+  {
+   "end": 133.3000030517578,
+   "start": 133.02000427246094,
+   "word": "ve"
+  },
+  {
+   "end": 133.82000732421875,
+   "start": 133.3000030517578,
+   "word": "otomatik"
+  },
+  {
+   "end": 134.24000549316406,
+   "start": 133.82000732421875,
+   "word": "testleri"
+  },
+  {
+   "end": 134.5800018310547,
+   "start": 134.24000549316406,
+   "word": "nasıl"
+  },
+  {
+   "end": 135.17999267578125,
+   "start": 134.5800018310547,
+   "word": "kullanırsın"
+  },
+  {
+   "end": 137.4199981689453,
+   "start": 136.66000366210938,
+   "word": "Küçük"
+  },
+  {
+   "end": 137.60000610351562,
+   "start": 137.4199981689453,
+   "word": "bir"
+  },
+  {
+   "end": 137.89999389648438,
+   "start": 137.60000610351562,
+   "word": "filtre"
+  },
+  {
+   "end": 138.3000030517578,
+   "start": 137.89999389648438,
+   "word": "branş"
+  },
+  {
+   "end": 138.60000610351562,
+   "start": 138.3000030517578,
+   "word": "açarım"
+  },
+  {
+   "end": 139.1999969482422,
+   "start": 138.94000244140625,
+   "word": "işe"
+  },
+  {
+   "end": 139.52000427246094,
+   "start": 139.1999969482422,
+   "word": "anlamlı"
+  },
+  {
+   "end": 140.05999755859375,
+   "start": 139.52000427246094,
+   "word": "kommitlere"
+  },
+  {
+   "end": 140.44000244140625,
+   "start": 140.05999755859375,
+   "word": "bölerim"
+  },
+  {
+   "end": 141.82000732421875,
+   "start": 141.67999267578125,
+   "word": "Birim"
+  },
+  {
+   "end": 141.97999572753906,
+   "start": 141.82000732421875,
+   "word": "ve"
+  },
+  {
+   "end": 142.72000122070312,
+   "start": 141.97999572753906,
+   "word": "entegrasyon"
+  },
+  {
+   "end": 143.13999938964844,
+   "start": 142.72000122070312,
+   "word": "testleri"
+  },
+  {
+   "end": 143.55999755859375,
+   "start": 143.13999938964844,
+   "word": "ekler"
+  },
+  {
+   "end": 144.0800018310547,
+   "start": 143.89999389648438,
+   "word": "pull"
+  },
+  {
+   "end": 144.27999877929688,
+   "start": 144.0800018310547,
+   "word": "revue"
+  },
+  {
+   "end": 144.5800018310547,
+   "start": 144.27999877929688,
+   "word": "esti"
+  },
+  {
+   "end": 144.67999267578125,
+   "start": 144.5800018310547,
+   "word": "ile"
+  },
+  {
+   "end": 145.05999755859375,
+   "start": 144.67999267578125,
+   "word": "inceleme"
+  },
+  {
+   "end": 145.5399932861328,
+   "start": 145.05999755859375,
+   "word": "isterim"
+  },
+  {
+   "end": 146.94000244140625,
+   "start": 146.75999450683594,
+   "word": "CA"
+  },
+  {
+   "end": 147.4600067138672,
+   "start": 146.94000244140625,
+   "word": "üzerinde"
+  },
+  {
+   "end": 147.94000244140625,
+   "start": 147.4600067138672,
+   "word": "testler"
+  },
+  {
+   "end": 148.24000549316406,
+   "start": 147.94000244140625,
+   "word": "ve"
+  },
+  {
+   "end": 148.5800018310547,
+   "start": 148.24000549316406,
+   "word": "statik"
+  },
+  {
+   "end": 149.0399932861328,
+   "start": 148.5800018310547,
+   "word": "kontroller"
+  },
+  {
+   "end": 149.72000122070312,
+   "start": 149.0399932861328,
+   "word": "geçmeden"
+  },
+  {
+   "end": 150.4600067138672,
+   "start": 149.72000122070312,
+   "word": "birleştirmem"
+  },
+  {
+   "end": 151.94000244140625,
+   "start": 151.82000732421875,
+   "word": "Sorun"
+  },
+  {
+   "end": 152.39999389648438,
+   "start": 151.94000244140625,
+   "word": "çıkarsa"
+  },
+  {
+   "end": 152.83999633789062,
+   "start": 152.39999389648438,
+   "word": "hangi"
+  },
+  {
+   "end": 153.5399932861328,
+   "start": 152.83999633789062,
+   "word": "değişiklikte"
+  },
+  {
+   "end": 153.89999389648438,
+   "start": 153.5399932861328,
+   "word": "geldiğini"
+  },
+  {
+   "end": 154.25999450683594,
+   "start": 153.89999389648438,
+   "word": "bulmak"
+  },
+  {
+   "end": 154.4600067138672,
+   "start": 154.25999450683594,
+   "word": "için"
+  },
+  {
+   "end": 155.0399932861328,
+   "start": 154.4600067138672,
+   "word": "geçmişi"
+  },
+  {
+   "end": 155.3800048828125,
+   "start": 155.0399932861328,
+   "word": "inceler"
+  },
+  {
+   "end": 156.1999969482422,
+   "start": 155.75999450683594,
+   "word": "gerekirse"
+  },
+  {
+   "end": 156.4600067138672,
+   "start": 156.1999969482422,
+   "word": "geri"
+  },
+  {
+   "end": 156.6999969482422,
+   "start": 156.4600067138672,
+   "word": "alma"
+  },
+  {
+   "end": 157.1199951171875,
+   "start": 156.6999969482422,
+   "word": "planına"
+  },
+  {
+   "end": 157.60000610351562,
+   "start": 157.1199951171875,
+   "word": "uygularım"
+  },
+  {
+   "end": 160.5,
+   "start": 160.1199951171875,
+   "word": "Yanıtların"
+  },
+  {
+   "end": 160.74000549316406,
+   "start": 160.5,
+   "word": "için"
+  },
+  {
+   "end": 161.17999267578125,
+   "start": 160.74000549316406,
+   "word": "teşekkürler"
+  },
+  {
+   "end": 163.5800018310547,
+   "start": 162.94000244140625,
+   "word": "Görüşmemiz"
+  },
+  {
+   "end": 163.94000244140625,
+   "start": 163.5800018310547,
+   "word": "burada"
+  },
+  {
+   "end": 164.32000732421875,
+   "start": 163.94000244140625,
+   "word": "sona"
+  },
+  {
+   "end": 164.5,
+   "start": 164.32000732421875,
+   "word": "eriyor"
+  },
+  {
+   "end": 166.75999450683594,
+   "start": 165.9199981689453,
+   "word": "Ben"
+  },
+  {
+   "end": 167.17999267578125,
+   "start": 166.75999450683594,
+   "word": "teşekkür"
+  },
+  {
+   "end": 167.55999755859375,
+   "start": 167.17999267578125,
+   "word": "ederim"
+  },
+  {
+   "end": 168.02000427246094,
+   "start": 167.8800048828125,
+   "word": "iyi"
+  },
+  {
+   "end": 168.44000244140625,
+   "start": 168.02000427246094,
+   "word": "günler"
+  }
+ ],
+ "task": "transcribe",
+ "model": "whisper-1",
+ "prompt": "Yazılım geliştirici teknik mülakatı. Terimler: API, REST, HTTP, SQL, PostgreSQL, veritabanı, transaction, index, cache, hash map, Git, branch, pull request, CI, unit test, Python, Java, JavaScript, React, Docker, endpoint, JSON, log, debug, O(1)."
+}

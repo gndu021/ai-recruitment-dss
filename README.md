@@ -94,6 +94,14 @@ Measures section/field status accuracy, skill evidence recall, unsupported skill
 cd backend && python -m evaluation.stt_baseline                # offline, uses cached Whisper responses
 cd backend && python -m evaluation.stt_baseline --transcribe   # re-run ffmpeg + Whisper (needs OPENAI_API_KEY)
 ```
+Compares Whisper + speaker-turn detection on the 12 v2 recordings with the exact ground-truth timing: word error rate, speaker attribution, speaker-change precision/recall and turn start error. Report: `evaluation/reports/stt_baseline_whisper-1.md`.
+
+```bash
+cd backend && python -m evaluation.voice_swap                  # voice counterfactual (offline, cached)
+cd backend && python -m evaluation.voice_swap --transcribe     # re-send swapped + original recordings to Whisper
+```
+Same 12 interviews with the interviewer and candidate voices swapped (`interviews/voice_swap/`). Compares per-speaker word error rate, speaker attribution, review flags and rubric keyword evidence; the original recordings are transcribed twice as a noise control. Report: `evaluation/reports/voice_swap_whisper-1.md`.
+
 ```bash
 cd backend && python -m evaluation.cv_compare                  # rule-based vs LLM on both datasets (offline, cached)
 cd backend && python -m evaluation.cv_compare --call-api       # fill LLM cache misses (needs OPENAI_API_KEY)
@@ -105,8 +113,6 @@ cd backend && python -m evaluation.sensitivity_oat               # OAT ±10/±20
 cd backend && python -m evaluation.sensitivity_oat --source db   # same on reviewer-confirmed scores in the database
 ```
 Rank stability (Kendall τ, Spearman ρ, pairs whose order flips, largest score change) for every component and criterion weight (project_guide.md 3.4). Report: `evaluation/reports/sensitivity_oat_<source>.md`.
-
-Compares Whisper + speaker-turn detection on the 12 v2 recordings with the exact ground-truth timing: word error rate, speaker attribution, speaker-change precision/recall and turn start error. Report: `evaluation/reports/stt_baseline_whisper-1.md`.
 
 ## For Industrial Engineers
 The scoring model is two-stage: **final = CV 40% + technical interview 60%** (see `project_guide.md` 3.1-3.2).

@@ -1,0 +1,107 @@
+{
+  "interview_id": "INT-CV-011",
+  "candidate": "CV-011",
+  "language": "tr",
+  "audio": "audio/CV-011.mp3",
+  "duration_sec": 143.816,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 11.732,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Ahmet, görüşmeye hoş geldin. CV’nde çok sayıda programlama dili ve teknoloji listelenmiş. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 12.332,
+      "end_sec": 17.108,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 18.008,
+      "end_sec": 27.8,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 28.4,
+      "end_sec": 44.96,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Python sözlüğü gibi bir yapı seçilebilir diye düşünüyorum. Çünkü arama hızlı olur. Ama O bir ile O log n arasındaki ayrımı tam açıklayamıyorum. Büyük listelerde tek tek aramanın daha yavaş olacağını biliyorum."
+    },
+    {
+      "start_sec": 45.86,
+      "end_sec": 55.124,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 55.724,
+      "end_sec": 72.956,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Önce stok var mı diye kontrol eder, sonra satın alma kaydı oluştururum. Aynı anda iki kişi gelirse ikisi de stoğu görmüş olabilir. Transaction kullanmak gerektiğini duydum ama hangi sorgunun kilitlenmesi gerektiğinden emin değilim."
+    },
+    {
+      "start_sec": 73.856,
+      "end_sec": 77.168,
+      "speaker": "interviewer",
+      "question_id": "q2_followup",
+      "text": "Tam olarak hangi noktada emin değilsin?"
+    },
+    {
+      "start_sec": 77.768,
+      "end_sec": 85.064,
+      "speaker": "candidate",
+      "question_id": "q2_followup",
+      "text": "Eşzamanlı işlemlerin veritabanı seviyesinde nasıl güvenli tutulacağını uygulamalı göstermem gerekir."
+    },
+    {
+      "start_sec": 85.964,
+      "end_sec": 95.228,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 95.828,
+      "end_sec": 111.044,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "İlk olarak kodu yeniden çalıştırırım ve loglara bakarım. Veritabanı da yavaşlatıyor olabilir. Ama hangi metriği kaydedeceğim ve çözüm öncesi-sonrası nasıl ölçeceğim konusunda henüz pratik yapmadım."
+    },
+    {
+      "start_sec": 111.944,
+      "end_sec": 118.424,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 119.024,
+      "end_sec": 132.344,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Git ile commit ve push yapabiliyorum. Ekip arkadaşımın koduna bakarım. Otomatik testleri henüz düzenli kullanmadım; pull request açma mantığını genel olarak biliyorum."
+    },
+    {
+      "start_sec": 133.244,
+      "end_sec": 138.884,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 139.484,
+      "end_sec": 142.916,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

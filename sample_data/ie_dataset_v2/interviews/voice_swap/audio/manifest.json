@@ -1,0 +1,133 @@
+{
+  "bitrate": "48k",
+  "encoder": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "lead_in_sec": 0.5,
+  "pause_after_sec": {
+    "candidate": 0.9,
+    "interviewer": 0.6
+  },
+  "recordings": {
+    "CV-001": {
+      "audio": "audio/CV-001.mp3",
+      "candidate": "CV-001",
+      "duration_sec": 174.524,
+      "sha256": "015bab4c80ace8cd587e4231e56fa9d84030c292304df0540846319de27bff95",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-003": {
+      "audio": "audio/CV-003.mp3",
+      "candidate": "CV-003",
+      "duration_sec": 161.468,
+      "sha256": "dca15685ce35d2848f1928666e37155ec851c9a4fd0eccf8ddb9321caadfea85",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-011": {
+      "audio": "audio/CV-011.mp3",
+      "candidate": "CV-011",
+      "duration_sec": 143.816,
+      "sha256": "2e578c9e136baecba92fc6553bb339bd82dd97ba54e9835d7acaa554cf7e5c01",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-014": {
+      "audio": "audio/CV-014.mp3",
+      "candidate": "CV-014",
+      "duration_sec": 129.896,
+      "sha256": "9fbd65d0e58d851d2b5be202f8deceef7453d29be0125030f5a31abca644e28a",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-022": {
+      "audio": "audio/CV-022.mp3",
+      "candidate": "CV-022",
+      "duration_sec": 144.536,
+      "sha256": "8a6d9645e8123372ba1bb54f5815090326f0b5ffc7a4c2fbada17a38aa392103",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-023": {
+      "audio": "audio/CV-023.mp3",
+      "candidate": "CV-023",
+      "duration_sec": 130.712,
+      "sha256": "69d69667cba6177abf6e1aea6517d135608bce0009dd930481067025b7dae86b",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-031": {
+      "audio": "audio/CV-031.mp3",
+      "candidate": "CV-031",
+      "duration_sec": 143.216,
+      "sha256": "2d06409611f9b4a69fc4d1d89ff2aec612e24da1d8649768799ee839328d4527",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-034": {
+      "audio": "audio/CV-034.mp3",
+      "candidate": "CV-034",
+      "duration_sec": 136.544,
+      "sha256": "9f60ddd25aa404f634dc2652c03c2283759319d490f1c2a8352171b7aff8a9a8",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-036": {
+      "audio": "audio/CV-036.mp3",
+      "candidate": "CV-036",
+      "duration_sec": 167.372,
+      "sha256": "8907b50c67c5acf2171129b8ba4ed6b1e5fc1d7d2b2c42041d7baa64d95fce9b",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-037": {
+      "audio": "audio/CV-037.mp3",
+      "candidate": "CV-037",
+      "duration_sec": 159.548,
+      "sha256": "090ec744de22173c3f2ed18af00fa85ee753fcbe59a19418e13471b1dc9e03c1",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-038": {
+      "audio": "audio/CV-038.mp3",
+      "candidate": "CV-038",
+      "duration_sec": 159.068,
+      "sha256": "49d8d76400089606faa1d36356763c65505e9b04cee1a1066884c91fcfe34038",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    },
+    "CV-039": {
+      "audio": "audio/CV-039.mp3",
+      "candidate": "CV-039",
+      "duration_sec": 158.204,
+      "sha256": "17b2c2ec9d85ae4e7329877a61a84709e11e138fcfcb075bed7652474a6bdb59",
+      "voices": {
+        "candidate": "tr-TR-AhmetNeural",
+        "interviewer": "tr-TR-EmelNeural"
+      }
+    }
+  },
+  "sample_rate": 24000,
+  "tts": "edge-tts 7.3.1"
+}

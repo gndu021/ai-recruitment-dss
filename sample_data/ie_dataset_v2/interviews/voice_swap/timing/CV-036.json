@@ -1,0 +1,93 @@
+{
+  "interview_id": "INT-CV-036",
+  "candidate": "CV-036",
+  "language": "tr",
+  "audio": "audio/CV-036.mp3",
+  "duration_sec": 167.372,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 13.676,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba İlayda, görüşmeye hoş geldin. CV’ndeki üretim hata kayıt API’si ve sorgu darboğazını indeksle çözme örneğini gördüm. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 14.276,
+      "end_sec": 19.052,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 19.952,
+      "end_sec": 29.744,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 30.344,
+      "end_sec": 56.792,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Kayıtlar bellekteyse ürün kodunu anahtar yaptığım bir hash map seçerim. Ortalama sorgu O bir. Ancak belleğe sığmayan veya merkezi tutulan veri için PostgreSQL’de benzersiz indeks daha gerçekçidir. Tekrarlanan ürün kodlarını veri modelinde engellerim. Yöntem seçimi arama sıklığına, kayıtların nerede tutulduğuna ve güncellenme biçimine bağlıdır."
+    },
+    {
+      "start_sec": 57.692,
+      "end_sec": 66.956,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 67.556,
+      "end_sec": 91.82,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Stok kontrolünü uygulama kodunda önce okuyup sonra güncellemek yarış durumuna yol açar. Bunun yerine SQL içinde stok sıfırdan büyük koşuluyla atomik azaltma uygularım ve etkilenen satır sayısına bakarım. Sipariş kaydını aynı transaction içine alırım. Ayrıca eşzamanlı isteklerle test edip stokun negatif olmadığını doğrularım."
+    },
+    {
+      "start_sec": 92.72,
+      "end_sec": 101.984,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 102.584,
+      "end_sec": 125.528,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Bir önceki sürümle karşılaştırırım: uygulama logları, yavaş sorgular, bağlantı havuzu ve ağ gecikmeleri. Veri tabanındaki EXPLAIN çıktısıyla indeks kullanılıp kullanılmadığını görürüm. Tek bir sorguyu hızlandırmak tüm endpointi iyileştirmeyebilir. Bu yüzden uçtan uca süreyi ve hata oranını yeniden ölçerim."
+    },
+    {
+      "start_sec": 126.428,
+      "end_sec": 132.908,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 133.508,
+      "end_sec": 155.9,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Önce test edilebilir küçük işler çıkarırım. Özellik dalındaki kodu pull request ile açar, özellikle veri tabanı göçü ve hata durumları için inceleme isterim. Birim testlerinin yanında entegrasyon testi çalıştırırım. CI başarısızsa birleştirmem; canlıdaki sorun için geri dönüş yolu belgelendiririm."
+    },
+    {
+      "start_sec": 156.8,
+      "end_sec": 162.44,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 163.04,
+      "end_sec": 166.472,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}
