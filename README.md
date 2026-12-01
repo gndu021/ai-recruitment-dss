@@ -114,6 +114,12 @@ cd backend && python -m evaluation.sensitivity_oat --source db   # same on revie
 ```
 Rank stability (Kendall τ, Spearman ρ, pairs whose order flips, largest score change) for every component and criterion weight (project_guide.md 3.4). Report: `evaluation/reports/sensitivity_oat_<source>.md`.
 
+```bash
+cd backend && python -m evaluation.explainability_report               # evidence linking + reliability (offline)
+cd backend && python -m evaluation.explainability_report --source db   # adds reviewer overrides from the database
+```
+project_guide.md 7.2 items 4 and 6. Checks that every CV item, warning, interview observation and score row links to its source (CV quote at its exact position, interview quote verbatim at a timestamp that lands on the quoted turn), and counts not-verified flags, uncertainty flags and override rates. Report: `evaluation/reports/explainability_reliability_<source>.md`. Re-run after changing an extractor, the analyzer or STT.
+
 ## For Industrial Engineers
 The scoring model is two-stage: **final = CV 40% + technical interview 60%** (see `project_guide.md` 3.1-3.2).
 - `rubrics/scoring_model.json`: component weights, excluded attributes, governance.

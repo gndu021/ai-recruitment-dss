@@ -1,0 +1,313 @@
+{
+  "source": "reference",
+  "model_version": "2.1.0",
+  "cv": {
+    "ie_dataset_v1": {
+      "rule_based_v2": {
+        "cvs": 41,
+        "source_refs": 1132,
+        "source_refs_grounded": 1132,
+        "grounded_share": 1.0,
+        "grounding_failures": [],
+        "items": {
+          "skills": 384,
+          "projects": 67,
+          "education": 61,
+          "experience": 32,
+          "certificates": 0
+        },
+        "items_not_verified": {
+          "skills": 0,
+          "projects": 0,
+          "education": 0,
+          "experience": 0,
+          "certificates": 0
+        },
+        "claim_warnings": 10,
+        "claim_warnings_with_evidence": 10,
+        "claim_warning_evidence_share": 1.0,
+        "gap_notes": {
+          "not_verified": 12,
+          "needs_clarification": 7
+        },
+        "warnings_by_code": {
+          "not_verified": 12,
+          "unsupported_skills": 7,
+          "needs_clarification": 7,
+          "excluded_personal_data_present": 1,
+          "nonstandard_headers": 1,
+          "prompt_injection": 1
+        },
+        "sections_not_verified_share": {
+          "skills": 0.0488,
+          "projects": 0.0976,
+          "education": 0.0488,
+          "experience": 0.2195,
+          "certificates": 1.0
+        },
+        "project_fields_not_verified_share": {
+          "tech_stack": 0.1343,
+          "role": 0.1194,
+          "summary": 0.0597
+        }
+      },
+      "llm_v1:gpt-4o-mini": {
+        "cvs": 41,
+        "source_refs": 1124,
+        "source_refs_grounded": 1124,
+        "grounded_share": 1.0,
+        "grounding_failures": [],
+        "items": {
+          "skills": 389,
+          "projects": 68,
+          "education": 41,
+          "experience": 33,
+          "certificates": 0
+        },
+        "items_not_verified": {
+          "skills": 0,
+          "projects": 0,
+          "education": 0,
+          "experience": 0,
+          "certificates": 0
+        },
+        "claim_warnings": 10,
+        "claim_warnings_with_evidence": 10,
+        "claim_warning_evidence_share": 1.0,
+        "gap_notes": {
+          "not_verified": 12,
+          "needs_clarification": 6
+        },
+        "warnings_by_code": {
+          "not_verified": 12,
+          "unsupported_skills": 7,
+          "needs_clarification": 6,
+          "excluded_personal_data_present": 1,
+          "nonstandard_headers": 1,
+          "prompt_injection": 1
+        },
+        "sections_not_verified_share": {
+          "skills": 0.0244,
+          "projects": 0.0976,
+          "education": 0.0244,
+          "experience": 0.1951,
+          "certificates": 1.0
+        },
+        "project_fields_not_verified_share": {
+          "tech_stack": 0.1176,
+          "role": 0.1029,
+          "summary": 0.0882
+        }
+      }
+    },
+    "ie_dataset_v2": {
+      "rule_based_v2": {
+        "cvs": 42,
+        "source_refs": 1146,
+        "source_refs_grounded": 1146,
+        "grounded_share": 1.0,
+        "grounding_failures": [],
+        "items": {
+          "skills": 383,
+          "projects": 71,
+          "education": 42,
+          "experience": 26,
+          "certificates": 39
+        },
+        "items_not_verified": {
+          "skills": 0,
+          "projects": 0,
+          "education": 0,
+          "experience": 0,
+          "certificates": 0
+        },
+        "claim_warnings": 10,
+        "claim_warnings_with_evidence": 10,
+        "claim_warning_evidence_share": 1.0,
+        "gap_notes": {
+          "not_verified": 24,
+          "needs_clarification": 24
+        },
+        "warnings_by_code": {
+          "not_verified": 24,
+          "needs_clarification": 24,
+          "unsupported_skills": 10
+        },
+        "sections_not_verified_share": {
+          "skills": 0.0,
+          "projects": 0.0,
+          "education": 0.0,
+          "experience": 0.381,
+          "certificates": 0.2143
+        },
+        "project_fields_not_verified_share": {
+          "tech_stack": 0.5211,
+          "role": 0.0845,
+          "summary": 0.0
+        }
+      },
+      "llm_v1:gpt-4o-mini": {
+        "cvs": 42,
+        "source_refs": 1142,
+        "source_refs_grounded": 1142,
+        "grounded_share": 1.0,
+        "grounding_failures": [],
+        "items": {
+          "skills": 383,
+          "projects": 69,
+          "education": 41,
+          "experience": 26,
+          "certificates": 38
+        },
+        "items_not_verified": {
+          "skills": 0,
+          "projects": 0,
+          "education": 0,
+          "experience": 0,
+          "certificates": 0
+        },
+        "claim_warnings": 10,
+        "claim_warnings_with_evidence": 10,
+        "claim_warning_evidence_share": 1.0,
+        "gap_notes": {
+          "not_verified": 26,
+          "needs_clarification": 25
+        },
+        "warnings_by_code": {
+          "not_verified": 26,
+          "needs_clarification": 25,
+          "unsupported_skills": 10
+        },
+        "sections_not_verified_share": {
+          "skills": 0.0,
+          "projects": 0.0,
+          "education": 0.0238,
+          "experience": 0.381,
+          "certificates": 0.2381
+        },
+        "project_fields_not_verified_share": {
+          "tech_stack": 0.5217,
+          "role": 0.1884,
+          "summary": 0.1014
+        }
+      }
+    }
+  },
+  "llm_rejections": {
+    "ie_dataset_v1": {
+      "cvs": 41,
+      "rejected_quotes": 0,
+      "by_section": {}
+    },
+    "ie_dataset_v2": {
+      "cvs": 42,
+      "rejected_quotes": 5,
+      "by_section": {
+        "education": 1,
+        "projects.role": 2,
+        "certificates": 1,
+        "projects": 1
+      }
+    }
+  },
+  "interview": {
+    "text_transcript": {
+      "answers": 54,
+      "answers_covered": 54,
+      "answers_covered_share": 1.0,
+      "answers_missed": [],
+      "observations": 99,
+      "linked": 99,
+      "linked_share": 1.0,
+      "seek_ok_share": 1.0,
+      "quote_fidelity_mean": 1.0,
+      "from_interviewer_speech": 0,
+      "with_interviewer_words": 0,
+      "with_interviewer_words_flagged": 0,
+      "uncertain_share": 0.798,
+      "no_keyword_match": 34,
+      "observation_reasons": {
+        "single_keyword_match": 44,
+        "no_rubric_keyword_match": 34,
+        "short_answer": 24,
+        "hedged_language": 8
+      },
+      "segments": 156,
+      "segments_low_asr_confidence": 0,
+      "segments_speaker_review": 0
+    },
+    "recording_whisper-1": {
+      "answers": 54,
+      "answers_covered": 51,
+      "answers_covered_share": 0.9444,
+      "answers_missed": [
+        {
+          "candidate": "CV-031",
+          "question_id": "q1",
+          "start_sec": 30.848,
+          "text": "Hash table doğru seçenek olur. Ortalama O bir arama sağlar; sıralı dizide ikili ",
+          "flagged_in_transcript": true
+        },
+        {
+          "candidate": "CV-036",
+          "question_id": "q1",
+          "start_sec": 31.304,
+          "text": "Kayıtlar bellekteyse ürün kodunu anahtar yaptığım bir hash map seçerim. Ortalama",
+          "flagged_in_transcript": true
+        },
+        {
+          "candidate": "CV-038",
+          "question_id": "q2",
+          "start_sec": 62.492,
+          "text": "Stokun son kararını telefon uygulamasına bırakmam. Sunucuda transaction kullanıl",
+          "flagged_in_transcript": true
+        }
+      ],
+      "observations": 83,
+      "linked": 83,
+      "linked_share": 1.0,
+      "seek_ok_share": 1.0,
+      "quote_fidelity_mean": 0.9421,
+      "from_interviewer_speech": 0,
+      "with_interviewer_words": 0,
+      "with_interviewer_words_flagged": 0,
+      "uncertain_share": 0.8313,
+      "no_keyword_match": 29,
+      "observation_reasons": {
+        "single_keyword_match": 40,
+        "no_rubric_keyword_match": 29,
+        "short_answer": 12,
+        "speaker_inferred_by_alternation": 11,
+        "hedged_language": 8,
+        "turn_split_at_longest_pause": 5
+      },
+      "segments": 149,
+      "segments_low_asr_confidence": 0,
+      "segments_speaker_review": 33
+    }
+  },
+  "scores": {
+    "A": {
+      "candidates": 12,
+      "final_scores": 7,
+      "criterion_rows": 120,
+      "explained_rows": 120,
+      "explained_share": 1.0,
+      "statuses": {
+        "scored": 115,
+        "not_verified": 5
+      }
+    },
+    "B": {
+      "candidates": 12,
+      "final_scores": 12,
+      "criterion_rows": 120,
+      "explained_rows": 120,
+      "explained_share": 1.0,
+      "statuses": {
+        "scored": 115,
+        "confirmed_absent": 5
+      }
+    }
+  }
+}
