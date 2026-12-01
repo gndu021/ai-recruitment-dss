@@ -72,3 +72,20 @@ def commit_upload(tmp: Path, stem: str) -> Path:
     final = tmp.with_name(tmp.name.removesuffix(".part"))
     shutil.move(tmp, final)
     return final
+
+
+def candidate_dir(candidate_id) -> Path:
+    return config.STORAGE_PATH / "candidates" / str(candidate_id)
+
+
+def erase_candidate_files(candidate_id) -> int:
+    """Delete every stored file of a candidate (CV, recording, unfinished uploads). Returns the count.
+    Raises OSError if anything is left behind, so the caller never reports a partial erasure as done."""
+    root = candidate_dir(candidate_id)
+    if not root.exists():
+        return 0
+    count = sum(1 for f in root.rglob("*") if f.is_file())
+    shutil.rmtree(root)
+    if root.exists():
+        raise OSError(f"Candidate files could not be fully deleted: {root}")
+    return count

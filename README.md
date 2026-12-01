@@ -74,6 +74,7 @@ Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Aut
 | GET | `/candidates/{id}/interview-media` | ✅ stored recording for playback (supports range requests) |
 | POST | `/candidates/{id}/score` | ✅ 👤 persists breakdown + audit log. A rating may be `"confirmed_absent"` where the rubric has an `absence_policy` (reviewer checked the CV: section not there; scored with the rubric's `absent_score`, audit action `absence_confirmed`) |
 | PATCH | `/candidates/{id}/override` | ✅ 👤 change one criterion score (or set it to not verified, or `"confirmed_absent"` where allowed) with a reason; scores recomputed, previous value + reviewer stored |
+| DELETE | `/candidates/{id}` | ✅ 👤 KVKK erasure (irreversible). Body `{anonymized_code, reason}` (code typed again to confirm, reason ≥ 15 chars). Deletes stored files, CV text, profile, interview analysis and evaluations; the candidate stays as a read-only tombstone (`status: erased`) so the code is never reused and the audit log stays linked. Later writes return 410 |
 | POST | `/scoring/simulate` | ✅ stateless what-if for weight sliders |
 | POST | `/scoring/sensitivity` | ✅ 🛠 re-run stored evaluations of the active model with candidate weights (old/new final and rank); nothing stored |
 

@@ -7,13 +7,14 @@ export const readerName = (extractor, t) =>
 
 export const AUDIT_ACTIONS = [
   "login", "login_failed", "candidate_created", "cv_parsed", "interview_analyzed", "score_computed",
-  "score_overridden", "absence_confirmed", "rubric_weights_updated", "rubric_activated_from_file", "user_created",
+  "score_overridden", "absence_confirmed", "candidate_erased", "rubric_weights_updated", "rubric_activated_from_file", "user_created",
   "password_changed", "user_deactivated",
 ];
 
 export const ACTION_TONE = {
   score_overridden: "bg-brand-50 text-brand-dark",
   absence_confirmed: "bg-brand-50 text-brand-dark",
+  candidate_erased: "bg-warn-bg text-warn",
   score_computed: "bg-info-bg text-info",
   cv_parsed: "bg-teal-bg text-teal",
   interview_analyzed: "bg-teal-bg text-teal",
@@ -65,6 +66,10 @@ export function auditDetail(r, { t, lang, locale, rubric }) {
       return t(a.source === "recording" ? "hist.ivRecording" : "hist.ivText", { n: a.segments, flagged: a.segments_flagged });
     case "candidate_created":
       return t("hist.created");
+    case "candidate_erased": {
+      const rm = a.removed || {};
+      return t("hist.erased", { files: rm.files ?? 0, evaluations: rm.evaluations ?? 0 });
+    }
     case "rubric_weights_updated":
       return `${t("audit.newVersion", { version: a.version })}: ${weightChanges(r.before, a, rubric, t, lang, locale)}`;
     case "rubric_activated_from_file":

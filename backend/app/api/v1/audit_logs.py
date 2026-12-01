@@ -28,6 +28,11 @@ def _candidate_codes(db: Session, rows: list[AuditLog]) -> dict[str, str]:
         if ids:
             for obj in db.scalars(select(model).where(model.id.in_(_uuids(ids)))):
                 codes[str(obj.id)] = obj.candidate.anonymized_code
+    # Records deleted by a candidate erasure: the erasure row lists their ids.
+    if any(r.entity_id not in codes for r in rows if r.entity_type in CANDIDATE_ENTITIES):
+        for row in db.scalars(select(AuditLog).where(AuditLog.action == "candidate_erased")):
+            for eid in (row.after or {}).get("erased_entity_ids", []):
+                codes.setdefault(eid, (row.after or {}).get("anonymized_code"))
     return codes
 
 
