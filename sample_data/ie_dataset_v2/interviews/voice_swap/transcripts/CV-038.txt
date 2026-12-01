@@ -1,0 +1,13 @@
+# Synthetic technical interview INT-CV-038 (candidate CV-038)
+[00:00:00] Interviewer: Merhaba Gizem, görüşmeye hoş geldin. CV’ndeki çevrimdışı kayıt ve kullanıcı testleriyle ilgili mobil projelerini gördüm. Bugün sana dört teknik soru soracağım.
+[00:00:13] Candidate: Merhaba, teşekkür ederim. Hazırım.
+[00:00:19] Interviewer: Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?
+[00:00:29] Candidate: Ürün koduyla hızlı erişim için Kotlin tarafında bir map kullanabilirim. Hash tabanlıysa ortalama O bir erişim beklerim. Eğer kayıtlar cihazdaki Room veritabanındaysa doğrudan belleğe almak yerine ürün kodu alanına indeks eklemeyi seçebilirim. Bellek ve güncel veri gereksinimine göre karar veririm.
+[00:00:52] Interviewer: Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?
+[00:01:01] Candidate: Stokun son kararını telefon uygulamasına bırakmam. Sunucuda transaction kullanılması ve stokun sıfırın altına düşmemesi gerekir. Mobil istemci yalnızca sunucudan gelen başarı ya da stok bitti sonucunu gösterir. İstek iki kez giderse siparişin yinelenmemesi için sunucu tarafında istek kimliği kullanılabilir.
+[00:01:26] Interviewer: Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?
+[00:01:35] Candidate: Android’de önce sorunun cihazdan mı API’den mi geldiğini ayırırım. Ağ isteğinin süresini ölçer, sunucu ekibinden endpoint metriklerini isterim. Büyük JSON, gereksiz tekrar istekleri ya da arayüzde bloke olan işlemleri incelerim. Önce ve sonra aynı koşullarda karşılaştırma testi yaparım.
+[00:01:58] Interviewer: Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?
+[00:02:05] Candidate: Bir dal açıp değişiklikleri küçük commitlerle gönderirim. Kritik mobil akışlara test eklerim, kod incelemesi isterim. Git çakışmalarını dosyanın amacını anlayarak çözerim; onay ve testlerden sonra birleştiririm. CI kuralları ekipte yoksa en azından otomatik test çalıştırmayı öneririm.
+[00:02:28] Interviewer: Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.
+[00:02:34] Candidate: Ben teşekkür ederim, iyi günler.

@@ -1,0 +1,13 @@
+# Synthetic technical interview INT-CV-001 (candidate CV-001)
+[00:00:00] Interviewer: Merhaba Deniz, görüşmeye hoş geldin. CV’ndeki kütüphane API’si ve veritabanı iyileştirmesini gördüm. Bugün sana dört teknik soru soracağım.
+[00:00:12] Candidate: Merhaba, teşekkür ederim. Hazırım.
+[00:00:18] Interviewer: Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?
+[00:00:28] Candidate: Ürün kodu benzersizse bellekte bir hash map kullanırım. Ortalama erişim maliyeti sabit zamandır, yani O bir. Listeyi baştan aramak ise kayıt sayısı arttıkça doğrusal gider. Çakışmalar ve bellek kullanımı gibi istisnalar var. Kayıtlar PostgreSQL’deyse ayrıca ürün koduna uygun bir indeks kullanırım; uygulamadaki hash map ile veritabanı indeksini aynı şey sanmam.
+[00:00:57] Interviewer: Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?
+[00:01:07] Candidate: Önce işlemi tek bir veritabanı transaction içinde yönetirim. Stok satırını kilitleyerek ya da stok pozitifse azaltan koşullu bir güncelleme yaparak yalnızca bir isteğin başarılı olmasını sağlarım. Başarısız olana stok tükendi cevabı dönerim. Ödeme tekrarları için istek kimliğiyle idempotency kontrolü eklerim. Paralel isteklerle entegrasyon testi yaparım.
+[00:01:34] Interviewer: Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?
+[00:01:44] Candidate: İlk önce sorunu aynı istekle tekrar üretirim, gecikme metriğini ve logları incelerim. Yavaşlığın veritabanında mı, dış serviste mi yoksa uygulama kodunda mı olduğunu ayırırım. Sorgu planına bakıp gereksiz sorguları, N artı bir problemini ve eksik indeksleri kontrol ederim. Değişiklikten önce ve sonra aynı veri kümesiyle yüzde doksan beşlik gecikmeyi ve hata oranını ölçerim.
+[00:02:12] Interviewer: Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?
+[00:02:19] Candidate: Küçük bir feature branch açarım, işi anlamlı commitlere bölerim. Birim ve entegrasyon testleri ekler, pull request ile inceleme isterim. CI üzerinde testler ve statik kontroller geçmeden birleştirmem. Sorun çıkarsa hangi değişiklikle geldiğini bulmak için geçmişi inceler, gerekirse geri alma planını uygularım.
+[00:02:43] Interviewer: Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.
+[00:02:50] Candidate: Ben teşekkür ederim, iyi günler.

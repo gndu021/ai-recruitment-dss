@@ -1,0 +1,107 @@
+{
+  "interview_id": "INT-CV-031",
+  "candidate": "CV-031",
+  "language": "tr",
+  "audio": "audio/CV-031.mp3",
+  "duration_sec": 143.216,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 13.004,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Kerem, görüşmeye hoş geldin. CV’ndeki ders takip sistemi ve algoritma eğitiminle ilgili birkaç soru soracağım. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 13.604,
+      "end_sec": 18.38,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 19.28,
+      "end_sec": 29.072,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 29.672,
+      "end_sec": 44.576,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Hash table doğru seçenek olur. Ortalama O bir arama sağlar; sıralı dizide ikili arama O log n olabilir. Fakat çakışma durumlarında en kötü zamanın nasıl değiştiğini şu an tam hatırlamıyorum."
+    },
+    {
+      "start_sec": 45.476,
+      "end_sec": 54.74,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 55.34,
+      "end_sec": 70.556,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Burada eşzamanlılık problemi var. Bir transaction gerekli olduğunu biliyorum ve stok değişirken kilit kullanmak gerekebilir. Tam SQL komutunu çıkaramam, yanlış bir örnek vermek istemem."
+    },
+    {
+      "start_sec": 71.456,
+      "end_sec": 74.768,
+      "speaker": "interviewer",
+      "question_id": "q2_followup",
+      "text": "Tam olarak hangi noktada emin değilsin?"
+    },
+    {
+      "start_sec": 75.368,
+      "end_sec": 82.664,
+      "speaker": "candidate",
+      "question_id": "q2_followup",
+      "text": "Eşzamanlı işlemlerin veritabanı seviyesinde nasıl güvenli tutulacağını uygulamalı göstermem gerekir."
+    },
+    {
+      "start_sec": 83.564,
+      "end_sec": 92.828,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 93.428,
+      "end_sec": 108.716,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Sorunu önce tekrar üretir, logları incelerim. Kodun hangi bölümünün yavaş olduğunu zaman ölçerek bulmaya çalışırım. İndeks ya da gereksiz döngü gibi olasılıklar var ama sorgu planı okuma tecrübem az."
+    },
+    {
+      "start_sec": 109.616,
+      "end_sec": 116.096,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 116.696,
+      "end_sec": 131.744,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Git’te branch açıp pull request göndermeyi biliyorum. Kod incelemesinden sonra testler geçerse birleştiririm. Ancak test stratejisinin nasıl kurulacağı konusunda biraz daha pratiğe ihtiyacım var."
+    },
+    {
+      "start_sec": 132.644,
+      "end_sec": 138.284,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 138.884,
+      "end_sec": 142.316,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

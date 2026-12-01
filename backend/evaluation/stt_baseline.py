@@ -167,9 +167,15 @@ def to_markdown(r: dict) -> str:
     return "\n".join(lines)
 
 
-def load_cases(model: str, transcribe: bool = False) -> list[tuple[dict, dict]]:
-    manifest = json.loads((INTERVIEWS / "audio" / "manifest.json").read_text(encoding="utf-8"))
-    cache = INTERVIEWS / "asr" / model
+def load_cases(model: str, transcribe: bool = False, root: Path = INTERVIEWS,
+               cache: Path | None = None) -> list[tuple[dict, dict]]:
+    """(raw Whisper response, ground-truth timing) per recording listed in root/audio/manifest.json.
+
+    `cache` defaults to root/asr/<model>; with transcribe=True the recordings are re-sent to
+    Whisper and the cache is overwritten.
+    """
+    manifest = json.loads((root / "audio" / "manifest.json").read_text(encoding="utf-8"))
+    cache = cache or root / "asr" / model
     cases = []
     with tempfile.TemporaryDirectory() as tmp:
         for cid in manifest["recordings"]:
@@ -177,13 +183,13 @@ def load_cases(model: str, transcribe: bool = False) -> list[tuple[dict, dict]]:
             if transcribe:
                 from app.modules.interview_analyzer.audio import prepare_audio
                 from app.modules.interview_analyzer.stt import transcribe_file
-                audio = prepare_audio(INTERVIEWS / "audio" / f"{cid}.mp3", Path(tmp) / f"{cid}.mp3")
+                audio = prepare_audio(root / "audio" / f"{cid}.mp3", Path(tmp) / f"{cid}.mp3")
                 raw = transcribe_file(audio, api_key=config.OPENAI_API_KEY, model=model,
                                       language=config.STT_LANGUAGE, prompt=config.STT_VOCABULARY_PROMPT)
                 cache.mkdir(parents=True, exist_ok=True)
                 path.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             raw = json.loads(path.read_text(encoding="utf-8"))
-            truth = json.loads((INTERVIEWS / "timing" / f"{cid}.json").read_text(encoding="utf-8"))
+            truth = json.loads((root / "timing" / f"{cid}.json").read_text(encoding="utf-8"))
             cases.append((raw, truth))
     return cases
 

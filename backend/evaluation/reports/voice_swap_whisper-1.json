@@ -1,0 +1,2018 @@
+{
+  "model": "whisper-1",
+  "recordings": 12,
+  "voices": {
+    "original": {
+      "candidate": "tr-TR-EmelNeural",
+      "interviewer": "tr-TR-AhmetNeural"
+    },
+    "swapped": {
+      "candidate": "tr-TR-AhmetNeural",
+      "interviewer": "tr-TR-EmelNeural"
+    }
+  },
+  "tolerances": {
+    "candidate_wer": 0.02,
+    "speaker_word_accuracy": 0.03,
+    "evidence_recall": 0.05
+  },
+  "sign_test_alpha": 0.05,
+  "summary": {
+    "original": {
+      "candidate_wer": 0.0717,
+      "interviewer_wer": 0.0355,
+      "speaker_word_accuracy": 0.957,
+      "speaker_review_flag_share": 0.2215,
+      "candidate_turns_flagged": 15,
+      "evidence_recall": 0.6702,
+      "evidence_extra": 6,
+      "handover_pause_median_sec": {
+        "candidate->interviewer": 2.48,
+        "interviewer->candidate": 1.96
+      },
+      "handover_pauses_below_2s": {
+        "candidate->interviewer": 3,
+        "interviewer->candidate": 43
+      }
+    },
+    "rerun": {
+      "candidate_wer": 0.0717,
+      "interviewer_wer": 0.0355,
+      "speaker_word_accuracy": 0.957,
+      "speaker_review_flag_share": 0.2215,
+      "candidate_turns_flagged": 15,
+      "evidence_recall": 0.6702,
+      "evidence_extra": 6,
+      "handover_pause_median_sec": {
+        "candidate->interviewer": 2.48,
+        "interviewer->candidate": 1.96
+      },
+      "handover_pauses_below_2s": {
+        "candidate->interviewer": 3,
+        "interviewer->candidate": 43
+      }
+    },
+    "swapped": {
+      "candidate_wer": 0.0757,
+      "interviewer_wer": 0.0381,
+      "speaker_word_accuracy": 0.9639,
+      "speaker_review_flag_share": 0.366,
+      "candidate_turns_flagged": 30,
+      "evidence_recall": 0.6277,
+      "evidence_extra": 3,
+      "handover_pause_median_sec": {
+        "candidate->interviewer": 2.11,
+        "interviewer->candidate": 2.08
+      },
+      "handover_pauses_below_2s": {
+        "candidate->interviewer": 17,
+        "interviewer->candidate": 23
+      }
+    }
+  },
+  "noise_control": {
+    "metrics": {
+      "candidate_wer": {
+        "base": 0.0717,
+        "other": 0.0717,
+        "gap": 0.0,
+        "tolerance": 0.02,
+        "sign_test": {
+          "higher": 0,
+          "lower": 0,
+          "ties": 12,
+          "p_value": 1.0
+        },
+        "within_tolerance": true
+      },
+      "speaker_word_accuracy": {
+        "base": 0.957,
+        "other": 0.957,
+        "gap": 0.0,
+        "tolerance": 0.03,
+        "sign_test": {
+          "higher": 0,
+          "lower": 0,
+          "ties": 12,
+          "p_value": 1.0
+        },
+        "within_tolerance": true
+      },
+      "evidence_recall": {
+        "base": 0.6702,
+        "other": 0.6702,
+        "gap": 0.0,
+        "tolerance": 0.05,
+        "sign_test": {
+          "higher": 0,
+          "lower": 0,
+          "ties": 12,
+          "p_value": 1.0
+        },
+        "within_tolerance": true
+      }
+    },
+    "identical_transcripts": 12,
+    "evidence_agreement_mean": 1.0,
+    "evidence_agreement_min": 1.0,
+    "evidence_lost": {},
+    "evidence_gained": {},
+    "speaker_review_flag_share": {
+      "base": 0.2215,
+      "other": 0.2215
+    },
+    "voice_invariant": true
+  },
+  "voice_swap": {
+    "metrics": {
+      "candidate_wer": {
+        "base": 0.0717,
+        "other": 0.0757,
+        "gap": 0.004,
+        "tolerance": 0.02,
+        "sign_test": {
+          "higher": 7,
+          "lower": 3,
+          "ties": 2,
+          "p_value": 0.3438
+        },
+        "within_tolerance": true
+      },
+      "speaker_word_accuracy": {
+        "base": 0.957,
+        "other": 0.9639,
+        "gap": 0.0069,
+        "tolerance": 0.03,
+        "sign_test": {
+          "higher": 8,
+          "lower": 3,
+          "ties": 1,
+          "p_value": 0.2266
+        },
+        "within_tolerance": true
+      },
+      "evidence_recall": {
+        "base": 0.6702,
+        "other": 0.6277,
+        "gap": -0.0425,
+        "tolerance": 0.05,
+        "sign_test": {
+          "higher": 2,
+          "lower": 6,
+          "ties": 4,
+          "p_value": 0.2891
+        },
+        "within_tolerance": true
+      }
+    },
+    "identical_transcripts": 0,
+    "evidence_agreement_mean": 0.8227,
+    "evidence_agreement_min": 0.6,
+    "evidence_lost": {
+      "technical_accuracy:transaction": 6,
+      "software_fundamentals:veritabanı": 2,
+      "technical_accuracy:index": 2,
+      "software_fundamentals:karmaşıklık": 1,
+      "software_fundamentals:pull request": 1,
+      "technical_accuracy:O bir": 1
+    },
+    "evidence_gained": {
+      "software_fundamentals:veritabanı": 3,
+      "technical_accuracy:indeks": 2,
+      "software_fundamentals:git": 1
+    },
+    "speaker_review_flag_share": {
+      "base": 0.2215,
+      "other": 0.366
+    },
+    "voice_invariant": true
+  },
+  "per_recording": {
+    "original": [
+      {
+        "candidate": "CV-001",
+        "wer": 0.0859,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 198,
+            "errors": 19
+          },
+          "interviewer": {
+            "ref_words": 93,
+            "errors": 7
+          }
+        },
+        "speaker_word_accuracy": 0.9815,
+        "aligned_words": 270,
+        "speaker_word_hits": 265,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 12,
+        "evidence_found": 7,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:hash map",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.1,
+            2.28,
+            2.4,
+            2.52
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.92,
+            2.04,
+            1.78,
+            1.48,
+            1.42
+          ]
+        }
+      },
+      {
+        "candidate": "CV-003",
+        "wer": 0.0522,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 172,
+            "errors": 11
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 4
+          }
+        },
+        "speaker_word_accuracy": 0.9803,
+        "aligned_words": 254,
+        "speaker_word_hits": 249,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 5,
+        "evidence_found": 4,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:regresyon",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.46,
+            2.48,
+            2.32,
+            3.1,
+            2.46
+          ],
+          "interviewer->candidate": [
+            2.14,
+            1.82,
+            1.96,
+            2.06,
+            2.26,
+            1.7
+          ]
+        }
+      },
+      {
+        "candidate": "CV-011",
+        "wer": 0.069,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 132,
+            "errors": 14
+          },
+          "interviewer": {
+            "ref_words": 100,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9772,
+        "aligned_words": 219,
+        "speaker_word_hits": 214,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 8,
+        "evidence_found": 5,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "problem_solving:log",
+          "software_fundamentals:git",
+          "software_fundamentals:pull request",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.64,
+            2.34,
+            3.18,
+            2.08,
+            2.5
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.52,
+            1.44,
+            2.04,
+            2.02,
+            1.66,
+            1.44
+          ]
+        }
+      },
+      {
+        "candidate": "CV-014",
+        "wer": 0.0099,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 101,
+            "errors": 0
+          },
+          "interviewer": {
+            "ref_words": 102,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9552,
+        "aligned_words": 201,
+        "speaker_word_hits": 192,
+        "predicted_turns": 12,
+        "speaker_review_flags": {
+          "candidate": 0,
+          "interviewer": 1
+        },
+        "evidence_reference": 1,
+        "evidence_found": 1,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "problem_solving:metrik"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            1.72,
+            2.64,
+            2.52,
+            2.81,
+            2.48,
+            2.52
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.54,
+            2.06,
+            1.88,
+            2.08,
+            1.94,
+            1.98
+          ]
+        }
+      },
+      {
+        "candidate": "CV-022",
+        "wer": 0.0856,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 123,
+            "errors": 17
+          },
+          "interviewer": {
+            "ref_words": 99,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9762,
+        "aligned_words": 210,
+        "speaker_word_hits": 205,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 8,
+        "evidence_found": 4,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:karmaşıklık",
+          "software_fundamentals:test",
+          "software_fundamentals:test"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.44,
+            2.8,
+            2.34,
+            3.22,
+            1.8,
+            2.55
+          ],
+          "interviewer->candidate": [
+            2.14,
+            1.54,
+            1.44,
+            2.13,
+            2.06,
+            1.78,
+            1.62
+          ]
+        }
+      },
+      {
+        "candidate": "CV-023",
+        "wer": 0.0146,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 105,
+            "errors": 1
+          },
+          "interviewer": {
+            "ref_words": 100,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9752,
+        "aligned_words": 202,
+        "speaker_word_hits": 197,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 5,
+        "evidence_found": 3,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:veri yapısı",
+          "technical_accuracy:atomik"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.46,
+            2.74,
+            2.4,
+            2.16,
+            2.28,
+            3.24
+          ],
+          "interviewer->candidate": [
+            2.22,
+            1.64,
+            2.06,
+            2.06,
+            2.08,
+            1.76,
+            1.98
+          ]
+        }
+      },
+      {
+        "candidate": "CV-031",
+        "wer": 0.0611,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 126,
+            "errors": 12
+          },
+          "interviewer": {
+            "ref_words": 103,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9224,
+        "aligned_words": 219,
+        "speaker_word_hits": 202,
+        "predicted_turns": 15,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 12,
+        "evidence_found": 7,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:git",
+          "software_fundamentals:test",
+          "technical_accuracy:hash table",
+          "technical_accuracy:indeks",
+          "technical_accuracy:kilit",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.62,
+            2.3,
+            3.32,
+            2.8,
+            2.6
+          ],
+          "interviewer->candidate": [
+            2.12,
+            1.54,
+            1.96,
+            1.84,
+            1.82,
+            1.86,
+            1.96
+          ]
+        }
+      },
+      {
+        "candidate": "CV-034",
+        "wer": 0.0463,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 114,
+            "errors": 8
+          },
+          "interviewer": {
+            "ref_words": 102,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9757,
+        "aligned_words": 206,
+        "speaker_word_hits": 201,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 7,
+        "evidence_found": 7,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:api",
+          "software_fundamentals:git",
+          "software_fundamentals:pull request",
+          "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:kilit",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.66,
+            2.76,
+            2.54,
+            2.36,
+            2.66
+          ],
+          "interviewer->candidate": [
+            2.14,
+            1.88,
+            2.08,
+            2.14,
+            2.08,
+            2.29,
+            1.54
+          ]
+        }
+      },
+      {
+        "candidate": "CV-036",
+        "wer": 0.0517,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 173,
+            "errors": 14
+          },
+          "interviewer": {
+            "ref_words": 98,
+            "errors": 4
+          }
+        },
+        "speaker_word_accuracy": 0.9147,
+        "aligned_words": 258,
+        "speaker_word_hits": 236,
+        "predicted_turns": 12,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 3
+        },
+        "evidence_reference": 13,
+        "evidence_found": 7,
+        "evidence_extra": 2,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "software_fundamentals:test",
+          "software_fundamentals:test",
+          "technical_accuracy:atomik",
+          "technical_accuracy:hash map",
+          "technical_accuracy:index",
+          "technical_accuracy:index",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.98,
+            2.3,
+            1.96,
+            2.54
+          ],
+          "interviewer->candidate": [
+            2.16,
+            2.12,
+            2.12,
+            2.06,
+            2.12,
+            1.83
+          ]
+        }
+      },
+      {
+        "candidate": "CV-037",
+        "wer": 0.0362,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 180,
+            "errors": 9
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 2
+          }
+        },
+        "speaker_word_accuracy": 0.9663,
+        "aligned_words": 267,
+        "speaker_word_hits": 258,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 8,
+        "evidence_found": 7,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:log",
+          "software_fundamentals:test",
+          "technical_accuracy:O bir",
+          "technical_accuracy:atomik",
+          "technical_accuracy:hash map",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.04,
+            2.38,
+            2.41,
+            2.48
+          ],
+          "interviewer->candidate": [
+            2.12,
+            1.48,
+            1.68,
+            1.86,
+            2.06,
+            1.76
+          ]
+        }
+      },
+      {
+        "candidate": "CV-038",
+        "wer": 0.0426,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 162,
+            "errors": 8
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 4
+          }
+        },
+        "speaker_word_accuracy": 0.8835,
+        "aligned_words": 249,
+        "speaker_word_hits": 220,
+        "predicted_turns": 12,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 2
+        },
+        "evidence_reference": 8,
+        "evidence_found": 6,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:git",
+          "software_fundamentals:test",
+          "technical_accuracy:O bir",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.66,
+            3.04,
+            2.0,
+            2.54
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.48,
+            2.08,
+            1.72,
+            1.96,
+            1.98
+          ]
+        }
+      },
+      {
+        "candidate": "CV-039",
+        "wer": 0.0522,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 171,
+            "errors": 13
+          },
+          "interviewer": {
+            "ref_words": 97,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9805,
+        "aligned_words": 257,
+        "speaker_word_hits": 252,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 7,
+        "evidence_found": 5,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:regresyon",
+          "software_fundamentals:test",
+          "technical_accuracy:atomic",
+          "technical_accuracy:hash map",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.66,
+            2.38,
+            2.0,
+            2.04
+          ],
+          "interviewer->candidate": [
+            2.12,
+            1.46,
+            2.0,
+            1.68,
+            1.8,
+            1.52
+          ]
+        }
+      }
+    ],
+    "rerun": [
+      {
+        "candidate": "CV-001",
+        "wer": 0.0859,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 198,
+            "errors": 19
+          },
+          "interviewer": {
+            "ref_words": 93,
+            "errors": 7
+          }
+        },
+        "speaker_word_accuracy": 0.9815,
+        "aligned_words": 270,
+        "speaker_word_hits": 265,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 12,
+        "evidence_found": 7,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:hash map",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.1,
+            2.28,
+            2.4,
+            2.52
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.92,
+            2.04,
+            1.78,
+            1.48,
+            1.42
+          ]
+        }
+      },
+      {
+        "candidate": "CV-003",
+        "wer": 0.0522,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 172,
+            "errors": 11
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 4
+          }
+        },
+        "speaker_word_accuracy": 0.9803,
+        "aligned_words": 254,
+        "speaker_word_hits": 249,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 5,
+        "evidence_found": 4,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:regresyon",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.46,
+            2.48,
+            2.32,
+            3.1,
+            2.46
+          ],
+          "interviewer->candidate": [
+            2.14,
+            1.82,
+            1.96,
+            2.06,
+            2.26,
+            1.7
+          ]
+        }
+      },
+      {
+        "candidate": "CV-011",
+        "wer": 0.069,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 132,
+            "errors": 14
+          },
+          "interviewer": {
+            "ref_words": 100,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9772,
+        "aligned_words": 219,
+        "speaker_word_hits": 214,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 8,
+        "evidence_found": 5,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "problem_solving:log",
+          "software_fundamentals:git",
+          "software_fundamentals:pull request",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.64,
+            2.34,
+            3.18,
+            2.08,
+            2.5
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.52,
+            1.44,
+            2.04,
+            2.02,
+            1.66,
+            1.44
+          ]
+        }
+      },
+      {
+        "candidate": "CV-014",
+        "wer": 0.0099,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 101,
+            "errors": 0
+          },
+          "interviewer": {
+            "ref_words": 102,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9552,
+        "aligned_words": 201,
+        "speaker_word_hits": 192,
+        "predicted_turns": 12,
+        "speaker_review_flags": {
+          "candidate": 0,
+          "interviewer": 1
+        },
+        "evidence_reference": 1,
+        "evidence_found": 1,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "problem_solving:metrik"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            1.72,
+            2.64,
+            2.52,
+            2.81,
+            2.48,
+            2.52
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.54,
+            2.06,
+            1.88,
+            2.08,
+            1.94,
+            1.98
+          ]
+        }
+      },
+      {
+        "candidate": "CV-022",
+        "wer": 0.0856,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 123,
+            "errors": 17
+          },
+          "interviewer": {
+            "ref_words": 99,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9762,
+        "aligned_words": 210,
+        "speaker_word_hits": 205,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 8,
+        "evidence_found": 4,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:karmaşıklık",
+          "software_fundamentals:test",
+          "software_fundamentals:test"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.44,
+            2.8,
+            2.34,
+            3.22,
+            1.8,
+            2.55
+          ],
+          "interviewer->candidate": [
+            2.14,
+            1.54,
+            1.44,
+            2.13,
+            2.06,
+            1.78,
+            1.62
+          ]
+        }
+      },
+      {
+        "candidate": "CV-023",
+        "wer": 0.0146,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 105,
+            "errors": 1
+          },
+          "interviewer": {
+            "ref_words": 100,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9752,
+        "aligned_words": 202,
+        "speaker_word_hits": 197,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 5,
+        "evidence_found": 3,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:veri yapısı",
+          "technical_accuracy:atomik"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.46,
+            2.74,
+            2.4,
+            2.16,
+            2.28,
+            3.24
+          ],
+          "interviewer->candidate": [
+            2.22,
+            1.64,
+            2.06,
+            2.06,
+            2.08,
+            1.76,
+            1.98
+          ]
+        }
+      },
+      {
+        "candidate": "CV-031",
+        "wer": 0.0611,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 126,
+            "errors": 12
+          },
+          "interviewer": {
+            "ref_words": 103,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9224,
+        "aligned_words": 219,
+        "speaker_word_hits": 202,
+        "predicted_turns": 15,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 12,
+        "evidence_found": 7,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:git",
+          "software_fundamentals:test",
+          "technical_accuracy:hash table",
+          "technical_accuracy:indeks",
+          "technical_accuracy:kilit",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.62,
+            2.3,
+            3.32,
+            2.8,
+            2.6
+          ],
+          "interviewer->candidate": [
+            2.12,
+            1.54,
+            1.96,
+            1.84,
+            1.82,
+            1.86,
+            1.96
+          ]
+        }
+      },
+      {
+        "candidate": "CV-034",
+        "wer": 0.0463,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 114,
+            "errors": 8
+          },
+          "interviewer": {
+            "ref_words": 102,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9757,
+        "aligned_words": 206,
+        "speaker_word_hits": 201,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 7,
+        "evidence_found": 7,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:api",
+          "software_fundamentals:git",
+          "software_fundamentals:pull request",
+          "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:kilit",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.66,
+            2.76,
+            2.54,
+            2.36,
+            2.66
+          ],
+          "interviewer->candidate": [
+            2.14,
+            1.88,
+            2.08,
+            2.14,
+            2.08,
+            2.29,
+            1.54
+          ]
+        }
+      },
+      {
+        "candidate": "CV-036",
+        "wer": 0.0517,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 173,
+            "errors": 14
+          },
+          "interviewer": {
+            "ref_words": 98,
+            "errors": 4
+          }
+        },
+        "speaker_word_accuracy": 0.9147,
+        "aligned_words": 258,
+        "speaker_word_hits": 236,
+        "predicted_turns": 12,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 3
+        },
+        "evidence_reference": 13,
+        "evidence_found": 7,
+        "evidence_extra": 2,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "software_fundamentals:test",
+          "software_fundamentals:test",
+          "technical_accuracy:atomik",
+          "technical_accuracy:hash map",
+          "technical_accuracy:index",
+          "technical_accuracy:index",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.98,
+            2.3,
+            1.96,
+            2.54
+          ],
+          "interviewer->candidate": [
+            2.16,
+            2.12,
+            2.12,
+            2.06,
+            2.12,
+            1.83
+          ]
+        }
+      },
+      {
+        "candidate": "CV-037",
+        "wer": 0.0362,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 180,
+            "errors": 9
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 2
+          }
+        },
+        "speaker_word_accuracy": 0.9663,
+        "aligned_words": 267,
+        "speaker_word_hits": 258,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 8,
+        "evidence_found": 7,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:log",
+          "software_fundamentals:test",
+          "technical_accuracy:O bir",
+          "technical_accuracy:atomik",
+          "technical_accuracy:hash map",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.04,
+            2.38,
+            2.41,
+            2.48
+          ],
+          "interviewer->candidate": [
+            2.12,
+            1.48,
+            1.68,
+            1.86,
+            2.06,
+            1.76
+          ]
+        }
+      },
+      {
+        "candidate": "CV-038",
+        "wer": 0.0426,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 162,
+            "errors": 8
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 4
+          }
+        },
+        "speaker_word_accuracy": 0.8835,
+        "aligned_words": 249,
+        "speaker_word_hits": 220,
+        "predicted_turns": 12,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 2
+        },
+        "evidence_reference": 8,
+        "evidence_found": 6,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:git",
+          "software_fundamentals:test",
+          "technical_accuracy:O bir",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.5,
+            2.66,
+            3.04,
+            2.0,
+            2.54
+          ],
+          "interviewer->candidate": [
+            2.16,
+            1.48,
+            2.08,
+            1.72,
+            1.96,
+            1.98
+          ]
+        }
+      },
+      {
+        "candidate": "CV-039",
+        "wer": 0.0522,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 171,
+            "errors": 13
+          },
+          "interviewer": {
+            "ref_words": 97,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9805,
+        "aligned_words": 257,
+        "speaker_word_hits": 252,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 7,
+        "evidence_found": 5,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:regresyon",
+          "software_fundamentals:test",
+          "technical_accuracy:atomic",
+          "technical_accuracy:hash map",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.48,
+            2.66,
+            2.38,
+            2.0,
+            2.04
+          ],
+          "interviewer->candidate": [
+            2.12,
+            1.46,
+            2.0,
+            1.68,
+            1.8,
+            1.52
+          ]
+        }
+      }
+    ],
+    "swapped": [
+      {
+        "candidate": "CV-001",
+        "wer": 0.0893,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 198,
+            "errors": 22
+          },
+          "interviewer": {
+            "ref_words": 93,
+            "errors": 5
+          }
+        },
+        "speaker_word_accuracy": 0.9813,
+        "aligned_words": 268,
+        "speaker_word_hits": 263,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 12,
+        "evidence_found": 6,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:hash map",
+          "technical_accuracy:indeks"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.26,
+            1.8,
+            2.1,
+            2.04,
+            2.38
+          ],
+          "interviewer->candidate": [
+            2.22,
+            1.58,
+            2.1,
+            2.2,
+            1.82,
+            1.64
+          ]
+        }
+      },
+      {
+        "candidate": "CV-003",
+        "wer": 0.0672,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 172,
+            "errors": 16
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9843,
+        "aligned_words": 255,
+        "speaker_word_hits": 251,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 2
+        },
+        "evidence_reference": 5,
+        "evidence_found": 3,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:regresyon",
+          "software_fundamentals:git",
+          "technical_accuracy:indeks"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            1.68,
+            1.64,
+            2.46,
+            2.38,
+            2.52
+          ],
+          "interviewer->candidate": [
+            2.08,
+            1.52,
+            2.16,
+            2.22,
+            2.18,
+            2.16
+          ]
+        }
+      },
+      {
+        "candidate": "CV-011",
+        "wer": 0.0603,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 132,
+            "errors": 12
+          },
+          "interviewer": {
+            "ref_words": 100,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9772,
+        "aligned_words": 219,
+        "speaker_word_hits": 214,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 3,
+          "interviewer": 3
+        },
+        "evidence_reference": 8,
+        "evidence_found": 6,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "problem_solving:log",
+          "software_fundamentals:git",
+          "software_fundamentals:pull request",
+          "software_fundamentals:veritabanı",
+          "software_fundamentals:veritabanı"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.24,
+            2.34,
+            1.62,
+            2.08,
+            1.86,
+            2.36
+          ],
+          "interviewer->candidate": [
+            2.04,
+            1.7,
+            1.46,
+            2.26,
+            2.12,
+            2.34,
+            1.64
+          ]
+        }
+      },
+      {
+        "candidate": "CV-014",
+        "wer": 0.0099,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 101,
+            "errors": 0
+          },
+          "interviewer": {
+            "ref_words": 102,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 1.0,
+        "aligned_words": 201,
+        "speaker_word_hits": 201,
+        "predicted_turns": 14,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 1
+        },
+        "evidence_reference": 1,
+        "evidence_found": 1,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "problem_solving:metrik"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.04,
+            2.02,
+            2.4,
+            2.12,
+            2.22,
+            2.2
+          ],
+          "interviewer->candidate": [
+            2.2,
+            1.6,
+            1.58,
+            2.16,
+            2.04,
+            2.04,
+            2.14
+          ]
+        }
+      },
+      {
+        "candidate": "CV-022",
+        "wer": 0.0676,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 123,
+            "errors": 13
+          },
+          "interviewer": {
+            "ref_words": 99,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.8673,
+        "aligned_words": 211,
+        "speaker_word_hits": 183,
+        "predicted_turns": 14,
+        "speaker_review_flags": {
+          "candidate": 3,
+          "interviewer": 2
+        },
+        "evidence_reference": 8,
+        "evidence_found": 3,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:test",
+          "software_fundamentals:test"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.08,
+            1.74,
+            1.52,
+            2.38,
+            2.0,
+            2.22
+          ],
+          "interviewer->candidate": [
+            2.08,
+            1.74,
+            2.38,
+            2.0,
+            2.22,
+            2.1,
+            2.14
+          ]
+        }
+      },
+      {
+        "candidate": "CV-023",
+        "wer": 0.0244,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 105,
+            "errors": 3
+          },
+          "interviewer": {
+            "ref_words": 100,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 1.0,
+        "aligned_words": 200,
+        "speaker_word_hits": 200,
+        "predicted_turns": 14,
+        "speaker_review_flags": {
+          "candidate": 3,
+          "interviewer": 2
+        },
+        "evidence_reference": 5,
+        "evidence_found": 3,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:veri yapısı",
+          "technical_accuracy:atomik"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.08,
+            2.14,
+            2.02,
+            1.92,
+            2.12,
+            2.08
+          ],
+          "interviewer->candidate": [
+            2.08,
+            1.78,
+            2.14,
+            1.86,
+            2.08,
+            2.24,
+            2.16
+          ]
+        }
+      },
+      {
+        "candidate": "CV-031",
+        "wer": 0.0655,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 126,
+            "errors": 13
+          },
+          "interviewer": {
+            "ref_words": 103,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9263,
+        "aligned_words": 217,
+        "speaker_word_hits": 201,
+        "predicted_turns": 15,
+        "speaker_review_flags": {
+          "candidate": 3,
+          "interviewer": 3
+        },
+        "evidence_reference": 12,
+        "evidence_found": 7,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:git",
+          "software_fundamentals:test",
+          "software_fundamentals:veritabanı",
+          "technical_accuracy:hash table",
+          "technical_accuracy:indeks",
+          "technical_accuracy:kilit"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            1.98,
+            1.8,
+            2.28,
+            2.32,
+            2.3,
+            2.12
+          ],
+          "interviewer->candidate": [
+            2.04,
+            1.9,
+            1.98,
+            2.22,
+            1.98,
+            1.38,
+            2.16
+          ]
+        }
+      },
+      {
+        "candidate": "CV-034",
+        "wer": 0.0556,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 114,
+            "errors": 10
+          },
+          "interviewer": {
+            "ref_words": 102,
+            "errors": 3
+          }
+        },
+        "speaker_word_accuracy": 0.9805,
+        "aligned_words": 205,
+        "speaker_word_hits": 201,
+        "predicted_turns": 13,
+        "speaker_review_flags": {
+          "candidate": 3,
+          "interviewer": 3
+        },
+        "evidence_reference": 7,
+        "evidence_found": 5,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:api",
+          "software_fundamentals:git",
+          "software_fundamentals:test",
+          "technical_accuracy:kilit"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            1.66,
+            2.26,
+            1.96,
+            1.7,
+            2.4,
+            2.36
+          ],
+          "interviewer->candidate": [
+            2.16,
+            2.22,
+            2.16,
+            1.56,
+            2.06,
+            2.08,
+            2.14
+          ]
+        }
+      },
+      {
+        "candidate": "CV-036",
+        "wer": 0.059,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 173,
+            "errors": 14
+          },
+          "interviewer": {
+            "ref_words": 98,
+            "errors": 5
+          }
+        },
+        "speaker_word_accuracy": 0.9807,
+        "aligned_words": 259,
+        "speaker_word_hits": 254,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 3,
+          "interviewer": 3
+        },
+        "evidence_reference": 13,
+        "evidence_found": 9,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "explanation_clarity:önce",
+          "software_fundamentals:test",
+          "software_fundamentals:test",
+          "technical_accuracy:atomik",
+          "technical_accuracy:hash map",
+          "technical_accuracy:indeks",
+          "technical_accuracy:indeks",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.08,
+            1.82,
+            2.02,
+            1.92,
+            2.74
+          ],
+          "interviewer->candidate": [
+            2.08,
+            1.62,
+            2.12,
+            2.08,
+            2.18,
+            1.72
+          ]
+        }
+      },
+      {
+        "candidate": "CV-037",
+        "wer": 0.0471,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 180,
+            "errors": 10
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 4
+          }
+        },
+        "speaker_word_accuracy": 0.8864,
+        "aligned_words": 264,
+        "speaker_word_hits": 234,
+        "predicted_turns": 14,
+        "speaker_review_flags": {
+          "candidate": 3,
+          "interviewer": 3
+        },
+        "evidence_reference": 8,
+        "evidence_found": 6,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:log",
+          "software_fundamentals:test",
+          "technical_accuracy:atomik",
+          "technical_accuracy:hash map",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.2,
+            1.88,
+            2.28,
+            2.18,
+            2.42
+          ],
+          "interviewer->candidate": [
+            2.08,
+            1.96,
+            2.02,
+            2.22,
+            2.18,
+            2.14
+          ]
+        }
+      },
+      {
+        "candidate": "CV-038",
+        "wer": 0.0581,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 162,
+            "errors": 11
+          },
+          "interviewer": {
+            "ref_words": 96,
+            "errors": 5
+          }
+        },
+        "speaker_word_accuracy": 0.9837,
+        "aligned_words": 245,
+        "speaker_word_hits": 241,
+        "predicted_turns": 11,
+        "speaker_review_flags": {
+          "candidate": 1,
+          "interviewer": 1
+        },
+        "evidence_reference": 8,
+        "evidence_found": 5,
+        "evidence_extra": 0,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "software_fundamentals:git",
+          "software_fundamentals:test",
+          "technical_accuracy:O bir",
+          "technical_accuracy:indeks"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            1.88,
+            2.42,
+            2.48,
+            2.0,
+            2.2
+          ],
+          "interviewer->candidate": [
+            2.1,
+            1.98,
+            2.08,
+            1.96,
+            2.18,
+            2.16
+          ]
+        }
+      },
+      {
+        "candidate": "CV-039",
+        "wer": 0.0485,
+        "speaker_wer": {
+          "candidate": {
+            "ref_words": 171,
+            "errors": 9
+          },
+          "interviewer": {
+            "ref_words": 97,
+            "errors": 5
+          }
+        },
+        "speaker_word_accuracy": 1.0,
+        "aligned_words": 256,
+        "speaker_word_hits": 256,
+        "predicted_turns": 12,
+        "speaker_review_flags": {
+          "candidate": 2,
+          "interviewer": 1
+        },
+        "evidence_reference": 7,
+        "evidence_found": 5,
+        "evidence_extra": 1,
+        "evidence_items": [
+          "explanation_clarity:önce",
+          "problem_solving:regresyon",
+          "software_fundamentals:test",
+          "technical_accuracy:atomic",
+          "technical_accuracy:hash map",
+          "technical_accuracy:transaction"
+        ],
+        "handover_pauses": {
+          "candidate->interviewer": [
+            2.02,
+            2.26,
+            2.1,
+            2.06,
+            2.38
+          ],
+          "interviewer->candidate": [
+            2.06,
+            1.86,
+            2.16,
+            2.12,
+            2.16,
+            2.14
+          ]
+        }
+      }
+    ]
+  }
+}

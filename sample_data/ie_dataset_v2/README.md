@@ -19,6 +19,7 @@ This is the **end-to-end dataset**: CVs, interviews, recordings and the IE scori
 | `interviews/timing/CV-NNN.json` | Ground-truth start/end seconds per turn (exact, from sample counts) for evaluating speech-to-text and timestamp alignment |
 | `interviews/transcripts/CV-NNN.txt` | `[HH:MM:SS] Speaker: text`, the format read by `interview_analyzer` |
 | `interviews/asr/whisper-1/CV-NNN.json` | Cached raw Whisper `verbose_json` responses (word timestamps, request `prompt` included) so `python -m evaluation.stt_baseline` runs without an API key |
+| `interviews/voice_swap/` | Voice counterfactual: the same 12 scripts with the voices swapped (interviewer `tr-TR-EmelNeural`, candidate `tr-TR-AhmetNeural`), with its own `audio/`, `timing/`, `transcripts/`, Whisper cache `asr/whisper-1/` and `asr_original_rerun/whisper-1/` (original recordings transcribed a second time, the noise control). Used by `python -m evaluation.voice_swap` |
 | `interviews/answer_key.json` | The 4 fixed questions, expected concepts, interview scoring model, final score model and target ranges for the 12 interviews |
 | `generator/` | `extract_sources.py` (builds `cv_pdf`, `cv_txt`, `interviews/scripts`, `answer_key.json`) and `synthesize_interviews.py` (builds audio, timing, transcripts) |
 
@@ -26,6 +27,7 @@ Regenerate (from the repository root):
 ```bash
 backend/.venv/bin/python sample_data/ie_dataset_v2/generator/extract_sources.py
 backend/.venv/bin/python sample_data/ie_dataset_v2/generator/synthesize_interviews.py   # needs internet + ffmpeg
+backend/.venv/bin/python sample_data/ie_dataset_v2/generator/synthesize_interviews.py --swap-voices --out-dir sample_data/ie_dataset_v2/interviews/voice_swap
 ```
 `synthesize_interviews.py` uses edge-tts (free, unofficial Microsoft Edge TTS). Voices can change over time, so the MP3s are committed; re-encoding from the same TTS output is bit-identical. Only synthetic text is sent to the service.
 

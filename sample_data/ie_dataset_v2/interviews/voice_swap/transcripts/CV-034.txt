@@ -1,0 +1,15 @@
+# Synthetic technical interview INT-CV-034 (candidate CV-034)
+[00:00:00] Interviewer: Merhaba Asya, görüşmeye hoş geldin. CV’ndeki not hesaplayıcı projesi ve Java derslerinden bahsetmek istiyorum. Bugün sana dört teknik soru soracağım.
+[00:00:13] Candidate: Merhaba, teşekkür ederim. Hazırım.
+[00:00:18] Interviewer: Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?
+[00:00:29] Candidate: Java ile bir dizi kurup ürün kodlarını saklayabilirim. Arama için her kaydı karşılaştırabilirim. Bu O n olur; daha hızlı bir alternatif biliyorum ama şu anda doğru adını çıkaramıyorum.
+[00:00:44] Interviewer: Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?
+[00:00:54] Candidate: Önce iki kişinin de isteğini alır, sonra stoktan düşerim. İşlemleri sıraya koymak mümkün olabilir. Veritabanında transaction ve kilit mekanizmasını somut olarak anlatamıyorum.
+[00:01:09] Interviewer: Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?
+[00:01:19] Candidate: Derste kodun bazı kısımlarına süre yazdırmıştım. Burada da benzer şekilde bakardım. Ama API, veri tabanı veya ağ kaynaklı gecikmeleri nasıl ayıracağım konusunda eksiklerim var.
+[00:01:34] Interviewer: Ölçmeden bir değişiklik yapmanın riski ne olur?
+[00:01:38] Candidate: Sorunu çözmemiş olabilirim; hangi adımın işe yaradığını da bilemem.
+[00:01:44] Interviewer: Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?
+[00:01:51] Candidate: Git komutlarını sınıfta kullandım. Projenin teslim tarihi geldiğinde kodu ana dala gönderirdik. Otomatik test ve pull request üzerinden düzenli inceleme pratiğim olmadı.
+[00:02:05] Interviewer: Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor.
+[00:02:12] Candidate: Ben teşekkür ederim, iyi günler.

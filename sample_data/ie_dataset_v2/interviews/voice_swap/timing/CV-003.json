@@ -1,0 +1,93 @@
+{
+  "interview_id": "INT-CV-003",
+  "candidate": "CV-003",
+  "language": "tr",
+  "audio": "audio/CV-003.mp3",
+  "duration_sec": 161.468,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 12.692,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Mert, görüşmeye hoş geldin. CV’ndeki depo sipariş simülatörü ve otomatik test çalışmaların dikkatimi çekti. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 13.292,
+      "end_sec": 18.068,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 18.968,
+      "end_sec": 28.76,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 29.36,
+      "end_sec": 52.16,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Ürün kodu için Python sözlüğü uygun olur; hash tabanlı olduğu için ortalama arama O bir. Kodların eşsiz olduğundan emin olurum. Kayıtlar kalıcı olarak veri tabanındaysa kod sütununa indeks açıp sorgunun planını da kontrol ederim. Çok sık değişen veri için önbellek kullanacaksam güncellik sorununu ayrıca düşünürüm."
+    },
+    {
+      "start_sec": 53.06,
+      "end_sec": 62.324,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 62.924,
+      "end_sec": 86.3,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "İki talebin stok sıfırın altına indirmemesi için koşullu bir SQL güncellemesi yaparım: miktar sıfırdan büyükse bir azaltılır. Etkilenen satır sayısı sıfırsa satış yapılmaz. Bu işlemi sipariş kaydıyla beraber transaction içinde tutarım. Aynı ödeme isteğinin tekrarı için benzersiz işlem numarası kullanırım."
+    },
+    {
+      "start_sec": 87.2,
+      "end_sec": 96.464,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 97.064,
+      "end_sec": 120.368,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Önce metriklerde ne zaman bozulduğunu incelerim. İlgili endpoint için ölçüm, uygulama logu ve veri tabanı sorgu sürelerini karşılaştırırım. Sorun çözülünce aynı yük senaryosunda önceki sonuçla kıyaslarım. Ayrıca bu hatayı yakalayacak bir regresyon testi eklerim; tek sefer hızlı çalışması yeterli bir kanıt değildir."
+    },
+    {
+      "start_sec": 121.268,
+      "end_sec": 127.748,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 128.348,
+      "end_sec": 149.996,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Özellik dalı açıp küçük bir değişiklik yaparım. Pytest ile sınır durumlarını yazarım, GitHub Actions üzerinde testleri koştururum. Kod incelemesinden gelen yorumları düzeltip ancak kontrollerden sonra ana dala birleştiririm. Çakışma olursa değişen satırların anlamına bakarak çözmeye çalışırım."
+    },
+    {
+      "start_sec": 150.896,
+      "end_sec": 156.536,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 157.136,
+      "end_sec": 160.568,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}

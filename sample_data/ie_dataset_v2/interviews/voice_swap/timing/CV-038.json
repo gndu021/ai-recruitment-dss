@@ -1,0 +1,93 @@
+{
+  "interview_id": "INT-CV-038",
+  "candidate": "CV-038",
+  "language": "tr",
+  "audio": "audio/CV-038.mp3",
+  "duration_sec": 159.068,
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 12.932,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Merhaba Gizem, görüşmeye hoş geldin. CV’ndeki çevrimdışı kayıt ve kullanıcı testleriyle ilgili mobil projelerini gördüm. Bugün sana dört teknik soru soracağım."
+    },
+    {
+      "start_sec": 13.532,
+      "end_sec": 18.308,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Merhaba, teşekkür ederim. Hazırım."
+    },
+    {
+      "start_sec": 19.208,
+      "end_sec": 29.0,
+      "speaker": "interviewer",
+      "question_id": "q1",
+      "text": "Elimizde on bin ürün kaydı var. Ürün koduna göre çok sık arama yapacağız. Hangi veri yapısını seçersin ve neden?"
+    },
+    {
+      "start_sec": 29.6,
+      "end_sec": 51.152,
+      "speaker": "candidate",
+      "question_id": "q1",
+      "text": "Ürün koduyla hızlı erişim için Kotlin tarafında bir map kullanabilirim. Hash tabanlıysa ortalama O bir erişim beklerim. Eğer kayıtlar cihazdaki Room veritabanındaysa doğrudan belleğe almak yerine ürün kodu alanına indeks eklemeyi seçebilirim. Bellek ve güncel veri gereksinimine göre karar veririm."
+    },
+    {
+      "start_sec": 52.052,
+      "end_sec": 61.316,
+      "speaker": "interviewer",
+      "question_id": "q2",
+      "text": "Bir e-ticaret sisteminde son bir stok ürünü iki kullanıcı aynı anda satın almaya çalışıyor. Stok hatasını nasıl önlersin?"
+    },
+    {
+      "start_sec": 61.916,
+      "end_sec": 85.124,
+      "speaker": "candidate",
+      "question_id": "q2",
+      "text": "Stokun son kararını telefon uygulamasına bırakmam. Sunucuda transaction kullanılması ve stokun sıfırın altına düşmemesi gerekir. Mobil istemci yalnızca sunucudan gelen başarı ya da stok bitti sonucunu gösterir. İstek iki kez giderse siparişin yinelenmemesi için sunucu tarafında istek kimliği kullanılabilir."
+    },
+    {
+      "start_sec": 86.024,
+      "end_sec": 95.288,
+      "speaker": "interviewer",
+      "question_id": "q3",
+      "text": "Geliştirdiğin bir API uç noktası aniden yavaşladı. Sorunu nasıl araştırır ve çözümünün işe yaradığını nasıl kontrol edersin?"
+    },
+    {
+      "start_sec": 95.888,
+      "end_sec": 117.704,
+      "speaker": "candidate",
+      "question_id": "q3",
+      "text": "Android’de önce sorunun cihazdan mı API’den mi geldiğini ayırırım. Ağ isteğinin süresini ölçer, sunucu ekibinden endpoint metriklerini isterim. Büyük JSON, gereksiz tekrar istekleri ya da arayüzde bloke olan işlemleri incelerim. Önce ve sonra aynı koşullarda karşılaştırma testi yaparım."
+    },
+    {
+      "start_sec": 118.604,
+      "end_sec": 125.084,
+      "speaker": "interviewer",
+      "question_id": "q4",
+      "text": "Ekipte yeni bir özellik geliştirirken Git, kod incelemesi ve otomatik testleri nasıl kullanırsın?"
+    },
+    {
+      "start_sec": 125.684,
+      "end_sec": 147.596,
+      "speaker": "candidate",
+      "question_id": "q4",
+      "text": "Bir dal açıp değişiklikleri küçük commitlerle gönderirim. Kritik mobil akışlara test eklerim, kod incelemesi isterim. Git çakışmalarını dosyanın amacını anlayarak çözerim; onay ve testlerden sonra birleştiririm. CI kuralları ekipte yoksa en azından otomatik test çalıştırmayı öneririm."
+    },
+    {
+      "start_sec": 148.496,
+      "end_sec": 154.136,
+      "speaker": "interviewer",
+      "question_id": null,
+      "text": "Yanıtların için teşekkürler. Görüşmemiz burada sona eriyor."
+    },
+    {
+      "start_sec": 154.736,
+      "end_sec": 158.168,
+      "speaker": "candidate",
+      "question_id": null,
+      "text": "Ben teşekkür ederim, iyi günler."
+    }
+  ]
+}
