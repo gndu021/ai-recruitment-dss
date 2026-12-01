@@ -37,6 +37,7 @@ recordings/
 candidate_uploads/
 # Exception: synthetic interview recordings of IE dataset v2 (committed for reproducible evaluation)
 !sample_data/ie_dataset_v2/interviews/audio/*.mp3
+!sample_data/ie_dataset_v2/interviews/voice_swap/audio/*.mp3
 
 # OS / IDE
 .DS_Store
