@@ -1,6 +1,6 @@
 """Absence confirmation rule: a reviewer may confirm that a CV section is absent (rubric absence_policy).
 
-The rule is pending IE approval. Missing data is still never zero by itself: only an explicit
+The rule was approved by the project team on 2026-12-02 (formal IE sign-off pending). Missing data is still never zero by itself: only an explicit
 reviewer confirmation on a criterion the IE team marked moves it to the rubric's absent_score.
 """
 import copy
@@ -37,7 +37,7 @@ def test_rubric_marks_only_experience_and_certificates():
     policies = {c["id"]: c["absence_policy"] for c in flatten_criteria(MODEL) if c.get("absence_policy")}
     assert set(policies) == {"experience", "certificates"}
     for p in policies.values():
-        assert p["absent_score"] == 0 and p["status"] == "pending_ie_approval"
+        assert p["absent_score"] == 0 and p["status"] == "team_approved"
 
 
 def _cv_rubric():
@@ -68,7 +68,7 @@ def test_engine_uses_rubric_absent_score():
     cv = next(c for c in r["components"] if c["component_id"] == "cv")
     item = next(b for b in cv["breakdown"] if b["criterion_id"] == "experience")
     assert item["status"] == "confirmed_absent" and item["score"] == 0 and item["weighted_contribution"] == 0
-    assert item["absence_rule_status"] == "pending_ie_approval"
+    assert item["absence_rule_status"] == "team_approved"
     assert cv["status"] == "complete" and r["complete"] is True
     # Same as an explicit 0, so the interview score and the formula are unaffected.
     explicit = score_model(MODEL, {"cv": {**CV, "experience": 0}, "interview": INTERVIEW})
@@ -106,13 +106,13 @@ def test_score_with_confirmed_absence(client):
     assert body["complete"] is True and body["total_indicative_score"] is not None
     exp = _criterion(body, "cv", "experience")
     assert exp["status"] == "confirmed_absent" and exp["human_final_score"] == 0
-    assert exp["absence_rule_status"] == "pending_ie_approval"
+    assert exp["absence_rule_status"] == "team_approved"
     assert _criterion(body, "cv", "projects")["absence_rule_status"] is None
 
     ev_id = _evaluation_id(cid)
     rows = _audit(ev_id, "absence_confirmed")
     assert sorted(a.after["criterion"] for a in rows) == ["cv.certificates", "cv.experience"]
-    assert all(a.actor == "reviewer" and a.after["rule_status"] == "pending_ie_approval" for a in rows)
+    assert all(a.actor == "reviewer" and a.after["rule_status"] == "team_approved" for a in rows)
     scored = _audit(ev_id, "score_computed")[-1]
     assert scored.after["confirmed_absent"] == ["cv.experience", "cv.certificates"]
 

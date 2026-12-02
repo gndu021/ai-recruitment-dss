@@ -56,7 +56,8 @@ class AbsencePolicy(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     absent_score: float = Field(ge=LOWEST_BAND[0], le=LOWEST_BAND[1])
-    status: Literal["pending_ie_approval", "ie_approved"]
+    # team_approved: approved by the project team; ie_approved: formally signed off by the IE team.
+    status: Literal["pending_ie_approval", "team_approved", "ie_approved"]
     note: str | None = None
 
 

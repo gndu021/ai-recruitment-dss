@@ -1,6 +1,6 @@
 {
   "rubric_id": "junior_developer_cv",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "component": "cv",
   "owner": "Industrial Engineering team",
   "description": "CV evaluation (stage 1). Source: IE 'CV Değerlendirme Rehberi'. S_cv = sum_j(w_j * r_j), r_j in 0-100, sum(w_j) = 1. A technology name, certificate count, school label or flashy CV design alone never justifies a high score.",
@@ -96,8 +96,8 @@
       "missing_data_policy": "Absence of experience is common for juniors: mark not_verified and let the reviewer decide; never infer from missing data.",
       "absence_policy": {
         "absent_score": 0,
-        "status": "pending_ie_approval",
-        "note": "The reviewer may confirm that the CV has no experience section (internship, work, volunteer or open-source). The criterion is then rated absent_score (lowest band: no relevant experience) instead of staying not_verified. Never applied automatically; logged in the audit log. Proposed rule, pending IE approval."
+        "status": "team_approved",
+        "note": "The reviewer may confirm that the CV has no experience section (internship, work, volunteer or open-source). The criterion is then rated absent_score (lowest band: no relevant experience) instead of staying not_verified. Never applied automatically; logged in the audit log. Approved by the project team on 2026-12-02 (formal IE sign-off pending)."
       }
     },
     {
@@ -160,8 +160,8 @@
       ],
       "absence_policy": {
         "absent_score": 0,
-        "status": "pending_ie_approval",
-        "note": "The reviewer may confirm that the CV lists no certificates or courses. The criterion is then rated absent_score (lowest band: none) instead of staying not_verified. Never applied automatically; logged in the audit log. Proposed rule, pending IE approval."
+        "status": "team_approved",
+        "note": "The reviewer may confirm that the CV lists no certificates or courses. The criterion is then rated absent_score (lowest band: none) instead of staying not_verified. Never applied automatically; logged in the audit log. Approved by the project team on 2026-12-02 (formal IE sign-off pending)."
       },
       "note": "Weight under IE review: attendance certificates carry little evidence; monitor in sensitivity analysis."
     },
