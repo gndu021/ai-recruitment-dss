@@ -33,7 +33,7 @@ class CriterionScore(BaseModel):
     human_final_score: Rating | None = None
     weighted_contribution: float | None = None
     status: Literal["scored", "not_verified", "confirmed_absent"]
-    absence_rule_status: Literal["pending_ie_approval", "ie_approved"] | None = None
+    absence_rule_status: Literal["pending_ie_approval", "team_approved", "ie_approved"] | None = None
     evidence: list[dict] = []
     override: OverrideInfo | None = None
 

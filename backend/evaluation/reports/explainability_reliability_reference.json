@@ -1,6 +1,6 @@
 {
   "source": "reference",
-  "model_version": "2.2.0",
+  "model_version": "2.2.1",
   "cv": {
     "ie_dataset_v1": {
       "rule_based_v2": {
