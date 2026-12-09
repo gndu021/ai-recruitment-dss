@@ -174,3 +174,13 @@ def test_interruptions_are_subtracted(tmp_path):
                                      "duration_sec": 600, "ratings": None}], f)
     assert sessions[0]["duration_sec"] == 480 and sessions[0]["interruption_min"] == 2
     assert run(sessions)["interruptions_subtracted"] == [{"participant": "p1", "candidate": "A", "minutes": 2.0}]
+
+
+def test_loader_audit_rows_describe_what_was_loaded(study):
+    from app.models import AuditLog
+    with SessionLocal() as db:
+        c = db.scalar(select(Candidate).where(Candidate.anonymized_code == CODES[1]))
+        cv = db.query(AuditLog).filter_by(entity_id=str(c.extracted_profile.id), action="cv_parsed").one()
+        iv = db.query(AuditLog).filter_by(entity_id=str(c.interview_analysis.id), action="interview_analyzed").one()
+    assert cv.after["warnings"] == [w["code"] for w in c.extracted_profile.warnings]
+    assert iv.after["source"] == "recording" and iv.after["stt_cache"] is True and "segments_flagged" in iv.after
