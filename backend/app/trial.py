@@ -101,11 +101,15 @@ def load_candidates(db, ids: list[str] | None = None) -> list[str]:
                             "source": f"synthetic IE dataset v2 {dataset_id} (reviewer study)"})
         audit.record(db, entity_type="extracted_profile", entity_id=candidate.extracted_profile.id,
                      action="cv_parsed", **ACTOR, after={"source": "dataset", "extractor": profile["extractor"],
-                                                         "section_status": profile["section_status"]})
+                                                         "section_status": profile["section_status"],
+                                                         "warnings": [w["code"] for w in profile["warnings"]],
+                                                         "characters": len(text)})
         audit.record(db, entity_type="interview_analysis", entity_id=candidate.interview_analysis.id,
                      action="interview_analyzed", **ACTOR,
-                     after={"source": "recording (cached Whisper response)", "stt_model": raw.get("model"),
+                     after={"source": "recording", "stt_cache": True, "stt_model": raw.get("model"),
                             "segments": len(analysis["transcript_segments"]),
+                            "segments_flagged": sum(bool(s.get("uncertainty_reasons"))
+                                                    for s in analysis["transcript_segments"]),
                             "observations": len(analysis["rubric_observations"]), "model_version": rubric.version})
         created.append(code)
         print(f"{code} <- {dataset_id}")
