@@ -4,7 +4,7 @@ import { storage } from "./storage.js";
 // UI strings in Turkish and English. Keys are grouped by screen; `{name}` placeholders are filled by t().
 const DICT = {
   tr: {
-    "app.name": "[Uygulama adı]",
+    "app.name": "Şeffaf İK",
     "app.advisory": "Bu sistem karar desteğidir, son karar insanındır.",
     "nav.main": "Ana menü",
     "nav.candidates": "Adaylar",
@@ -404,7 +404,7 @@ const DICT = {
     "err.whisper": "Ses tanıma servisine ulaşılamadı; biraz sonra yeniden deneyin.",
   },
   en: {
-    "app.name": "[App name]",
+    "app.name": "Şeffaf İK",
     "app.advisory": "This system supports decisions; the final decision is made by a person.",
     "nav.main": "Main menu",
     "nav.candidates": "Candidates",
