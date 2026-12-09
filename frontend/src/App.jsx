@@ -8,6 +8,8 @@ import AuditLog from "./pages/AuditLog.jsx";
 import IePanel from "./pages/IePanel.jsx";
 import Login from "./pages/Login.jsx";
 import NewCandidate from "./pages/NewCandidate.jsx";
+import Trial from "./pages/Trial.jsx";
+import TrialSession from "./pages/TrialSession.jsx";
 
 export default function App() {
   return (
@@ -21,6 +23,8 @@ export default function App() {
               <Route path="candidates/:id" element={<CandidateDetail />} />
               <Route path="new" element={<RequireAuth roles={["hr_reviewer"]}><NewCandidate /></RequireAuth>} />
               <Route path="ie" element={<RequireAuth roles={["ie_admin"]}><IePanel /></RequireAuth>} />
+              <Route path="trial" element={<RequireAuth roles={["hr_reviewer"]}><Trial /></RequireAuth>} />
+              <Route path="trial/:id" element={<RequireAuth roles={["hr_reviewer"]}><TrialSession /></RequireAuth>} />
               <Route path="audit" element={<AuditLog />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

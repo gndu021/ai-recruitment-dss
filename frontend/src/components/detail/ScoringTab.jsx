@@ -21,7 +21,7 @@ function compScore(comp, t, locale) {
   return formatScore(comp.score, locale);
 }
 
-function BandText({ criterion, componentId, score }) {
+export function BandText({ criterion, componentId, score }) {
   const { t, lang, locale } = useI18n();
   if (score === ABSENT) return <AbsenceHint policy={criterion.absence_policy} t={t} locale={locale} />;
   if (score === null) return <span className="text-[13px] text-ink-700">{t("score.nvHint")}</span>;

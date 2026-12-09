@@ -81,6 +81,12 @@ export async function getInterviewMediaUrl(id) {
   return { url: URL.createObjectURL(blob), type: blob.type };
 }
 
+// Reviewer study (participants are hr_reviewer accounts; plan with `python -m app.trial plan`)
+export const getTrialSessions = () => request("/trial/sessions");
+export const getTrialSession = (id) => request(`/trial/sessions/${id}`);
+export const startTrialSession = (id) => request(`/trial/sessions/${id}/start`, { method: "POST" });
+export const submitTrialSession = (id, ratings) => request(`/trial/sessions/${id}/submit`, json("POST", { ratings }));
+
 export const getRubricHistory = () => request("/rubrics");
 export const updateWeights = (body) => request("/rubrics/active", json("PUT", body));
 export const sensitivity = (body) => request("/scoring/sensitivity", json("POST", body));

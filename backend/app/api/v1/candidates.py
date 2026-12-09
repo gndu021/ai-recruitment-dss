@@ -10,6 +10,7 @@ from ... import audit, config, storage
 from ...auth import reader, reviewer
 from ...database import get_db
 from ...models import (AuditLog, Candidate, CandidateStatus, EvaluationScore, ExtractedProfile, InterviewAnalysis, RubricConfig,
+                       TrialSession,
                        User, utcnow)
 from ...modules.cv_parser import LlmExtractionError, extract_cv_llm, extract_pdf_text, parse_cv, verify_snippets
 from ...modules.interview_analyzer import (AudioError, SttError, analyze_interview, analyze_segments,
@@ -177,8 +178,10 @@ def erase_candidate(body: CandidateErase, candidate: Candidate = Depends(get_can
     if body.anonymized_code != candidate.anonymized_code:
         raise HTTPException(422, "anonymized_code does not match this candidate; erasure not confirmed")
 
-    entity_ids = sorted(_entity_ids(db, candidate) - {str(candidate.id)})
+    trials = db.scalars(select(TrialSession).where(TrialSession.candidate_id == candidate.id)).all()
+    entity_ids = sorted((_entity_ids(db, candidate) - {str(candidate.id)}) | {str(t.id) for t in trials})
     removed = {
+        "trial_sessions": len(trials),
         "cv_text_characters": len(candidate.cv_text or ""),
         "extracted_profiles": int(candidate.extracted_profile is not None),
         "interview_analyses": int(candidate.interview_analysis is not None),
@@ -194,6 +197,8 @@ def erase_candidate(body: CandidateErase, candidate: Candidate = Depends(get_can
     candidate.extracted_profile = None
     candidate.interview_analysis = None
     candidate.evaluations.clear()
+    for t in trials:
+        db.delete(t)
     candidate.cv_text = None
     candidate.cv_file_path = None
     candidate.interview_media_path = None

@@ -7,7 +7,8 @@ export const readerName = (extractor, t) =>
 
 export const AUDIT_ACTIONS = [
   "login", "login_failed", "candidate_created", "cv_parsed", "interview_analyzed", "score_computed",
-  "score_overridden", "absence_confirmed", "candidate_erased", "rubric_weights_updated", "rubric_activated_from_file", "user_created",
+  "score_overridden", "absence_confirmed", "candidate_erased", "rubric_weights_updated", "rubric_activated_from_file", "trial_planned", "trial_started", "trial_submitted",
+  "trial_reset", "user_created",
   "password_changed", "user_deactivated",
 ];
 

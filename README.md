@@ -75,6 +75,7 @@ Log in with `POST /api/v1/auth/login` (`{"username", "password"}`) and send `Aut
 | POST | `/candidates/{id}/score` | ✅ 👤 persists breakdown + audit log. A rating may be `"confirmed_absent"` where the rubric has an `absence_policy` (reviewer checked the CV: section not there; scored with the rubric's `absent_score`, audit action `absence_confirmed`) |
 | PATCH | `/candidates/{id}/override` | ✅ 👤 change one criterion score (or set it to not verified, or `"confirmed_absent"` where allowed) with a reason; scores recomputed, previous value + reviewer stored |
 | DELETE | `/candidates/{id}` | ✅ 👤 KVKK erasure (irreversible). Body `{anonymized_code, reason}` (code typed again to confirm, reason ≥ 15 chars). Deletes stored files, CV text, profile, interview analysis and evaluations; the candidate stays as a read-only tombstone (`status: erased`) so the code is never reused and the audit log stays linked. Later writes return 410 |
+| GET / POST | `/trial/sessions`, `/trial/sessions/{id}`, `…/start`, `…/submit` | ✅ 👤 reviewer study: own sessions only; unassisted view without extracted evidence; timing start → submit |
 | POST | `/scoring/simulate` | ✅ stateless what-if for weight sliders |
 | POST | `/scoring/sensitivity` | ✅ 🛠 re-run stored evaluations of the active model with candidate weights (old/new final and rank); nothing stored |
 
@@ -114,6 +115,16 @@ cd backend && python -m evaluation.sensitivity_oat               # OAT ±10/±20
 cd backend && python -m evaluation.sensitivity_oat --source db   # same on reviewer-confirmed scores in the database
 ```
 Rank stability (Kendall τ, Spearman ρ, pairs whose order flips, largest score change) for every component and criterion weight (project_guide.md 3.4). Report: `evaluation/reports/sensitivity_oat_<source>.md`.
+
+### Reviewer study (R9 review time, R10 agreement)
+Protocol, consent form and questionnaires: [`docs/trial/`](docs/trial/protocol.md). Participants are `hr_reviewer` accounts named by code (`p01` …); they work in the **Study** screen, where the unassisted condition receives only the raw CV text and the recording from the server. Trial ratings are stored in `trial_sessions` and never change a candidate's real evaluation.
+```bash
+cd backend
+python -m app.trial load-candidates --ids CV-001 CV-011 CV-031 CV-036   # synthetic IE v2 candidates, cached Whisper, no API cost
+python -m app.trial plan --participants p01 p02 p03 p04 --candidates CAND-9001 CAND-9011 CAND-9031 CAND-9036
+python -m app.trial status
+python -m evaluation.trial_analysis --questionnaire ../docs/trial/questionnaire.csv   # after the study
+```
 
 ```bash
 cd backend && python -m evaluation.explainability_report               # evidence linking + reliability (offline)

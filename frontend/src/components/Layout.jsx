@@ -6,7 +6,7 @@ import LangSwitch from "./LangSwitch.jsx";
 
 // Separation of duties: HR reviewers handle candidates; IE/Admin manages the scoring model.
 const MENU = {
-  hr_reviewer: [["/", "nav.candidates"], ["/new", "nav.new"], ["/audit", "nav.audit"]],
+  hr_reviewer: [["/", "nav.candidates"], ["/new", "nav.new"], ["/trial", "nav.trial"], ["/audit", "nav.audit"]],
   ie_admin: [["/", "nav.candidates"], ["/ie", "nav.ie"], ["/audit", "nav.audit"]],
 };
 
