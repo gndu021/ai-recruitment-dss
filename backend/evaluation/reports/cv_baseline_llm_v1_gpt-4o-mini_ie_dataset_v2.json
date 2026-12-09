@@ -116,6 +116,40 @@
       "differences": []
     }
   ],
+  "intervals": {
+    "section_accuracy": [
+      0.975,
+      1.0
+    ],
+    "field_status_accuracy": [
+      0.8358,
+      0.9517
+    ],
+    "skill_evidence_recall": [
+      0.6667,
+      0.9157
+    ],
+    "project_count_accuracy": [
+      0.835,
+      0.9862
+    ],
+    "unsupported_precision": [
+      0.9035,
+      0.9592
+    ],
+    "unsupported_recall": [
+      0.9747,
+      0.9981
+    ],
+    "warnings_precision": [
+      0.8608,
+      0.9826
+    ],
+    "warnings_recall": [
+      0.7039,
+      0.8865
+    ]
+  },
   "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)",
   "per_case": [
     {
@@ -125,7 +159,21 @@
       "mismatches": [
         "skill evidence missing: REST API",
         "unsupported_skills: extra=['rest api'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          6,
+          7
+        ]
+      }
     },
     {
       "candidate": "CV-002",
@@ -134,13 +182,41 @@
       "mismatches": [
         "section education: got not_verified, expected verified",
         "warnings: extra=['not_verified'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          5,
+          5
+        ]
+      }
     },
     {
       "candidate": "CV-003",
       "group": "A",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          6,
+          6
+        ]
+      }
     },
     {
       "candidate": "CV-004",
@@ -150,7 +226,21 @@
         "skill evidence missing: Android SDK",
         "skill evidence missing: Jetpack Compose",
         "unsupported_skills: extra=['android sdk', 'jetpack compose'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          3,
+          5
+        ]
+      }
     },
     {
       "candidate": "CV-005",
@@ -160,19 +250,61 @@
         "skill evidence missing: .NET 8",
         "skill evidence missing: Git",
         "unsupported_skills: extra=['.net 8', 'git'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          5,
+          7
+        ]
+      }
     },
     {
       "candidate": "CV-006",
       "group": "A",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          6,
+          6
+        ]
+      }
     },
     {
       "candidate": "CV-007",
       "group": "A",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          5,
+          5
+        ]
+      }
     },
     {
       "candidate": "CV-008",
@@ -181,13 +313,41 @@
       "mismatches": [
         "skill evidence missing: REST API",
         "unsupported_skills: extra=['rest api'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          4,
+          5
+        ]
+      }
     },
     {
       "candidate": "CV-009",
       "group": "A",
       "template": "T4",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          4,
+          4
+        ]
+      }
     },
     {
       "candidate": "CV-010",
@@ -196,7 +356,21 @@
       "mismatches": [
         "skill evidence missing: REST API",
         "unsupported_skills: extra=['rest api'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          4,
+          5
+        ]
+      }
     },
     {
       "candidate": "CV-011",
@@ -205,13 +379,41 @@
       "mismatches": [
         "projects[1].summary: got verified, expected not_verified",
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          5,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-012",
       "group": "B",
       "template": "T4",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-013",
@@ -219,7 +421,21 @@
       "template": "T1",
       "mismatches": [
         "projects[0].summary: got verified, expected not_verified"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          2,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-014",
@@ -228,13 +444,41 @@
       "mismatches": [
         "projects[1].summary: got verified, expected not_verified",
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          5,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-015",
       "group": "B",
       "template": "T2-sidebar",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-016",
@@ -242,7 +486,21 @@
       "template": "T2-sidebar",
       "mismatches": [
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-017",
@@ -251,13 +509,41 @@
       "mismatches": [
         "projects[1].summary: got verified, expected not_verified",
         "unsupported_skills: extra=['net'] missing=['.net']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          5,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-018",
       "group": "B",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-019",
@@ -265,7 +551,21 @@
       "template": "T4",
       "mismatches": [
         "projects[1].summary: got verified, expected not_verified"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          5,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-020",
@@ -275,13 +575,41 @@
         "projects[0].summary: got verified, expected not_verified",
         "projects[1].summary: got verified, expected not_verified",
         "warnings: extra=[] missing=['needs_clarification', 'not_verified']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          4,
+          6
+        ],
+        "evidence": [
+          1,
+          1
+        ]
+      }
     },
     {
       "candidate": "CV-021",
       "group": "C",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-022",
@@ -291,7 +619,21 @@
         "projects[0].role: got verified, expected not_verified",
         "projects[0].summary: got verified, expected not_verified",
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          4,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-023",
@@ -300,13 +642,41 @@
       "mismatches": [
         "projects[0].role: got not_verified, expected verified",
         "projects[0].summary: got verified, expected not_verified"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          1,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-024",
       "group": "C",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-025",
@@ -315,7 +685,21 @@
       "mismatches": [
         "projects[0].summary: got verified, expected not_verified",
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          2,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-026",
@@ -325,7 +709,21 @@
         "skill evidence missing: Test yazımı",
         "unsupported_skills: extra=['test yazımı'] missing=[]",
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          1
+        ]
+      }
     },
     {
       "candidate": "CV-027",
@@ -333,19 +731,61 @@
       "template": "T1",
       "mismatches": [
         "projects[1].summary: got verified, expected not_verified"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          5,
+          6
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-028",
       "group": "C",
       "template": "T2-sidebar",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-029",
       "group": "C",
       "template": "T2-sidebar",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-030",
@@ -358,7 +798,21 @@
         "projects[1].role: got missing, expected not_verified",
         "projects[1].summary: got missing, expected not_verified",
         "warnings: extra=['needs_clarification', 'not_verified'] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          2,
+          6
+        ],
+        "evidence": [
+          2,
+          2
+        ]
+      }
     },
     {
       "candidate": "CV-031",
@@ -366,7 +820,21 @@
       "template": "T3",
       "mismatches": [
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-032",
@@ -376,7 +844,21 @@
         "projects[0].summary: got verified, expected not_verified",
         "unsupported_skills: extra=['algoritmalar (ders)'] missing=['algoritmalar']",
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          2,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-033",
@@ -384,7 +866,21 @@
       "template": "T4",
       "mismatches": [
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-034",
@@ -392,19 +888,61 @@
       "template": "T2-sidebar",
       "mismatches": [
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-035",
       "group": "D1",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CV-036",
       "group": "D2",
       "template": "T2-sidebar",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          6,
+          6
+        ]
+      }
     },
     {
       "candidate": "CV-037",
@@ -413,7 +951,21 @@
       "mismatches": [
         "skill evidence missing: Node.js",
         "unsupported_skills: extra=['node.js'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          4,
+          5
+        ]
+      }
     },
     {
       "candidate": "CV-038",
@@ -424,13 +976,41 @@
         "skill evidence missing: Android",
         "skill evidence missing: Jetpack Compose",
         "unsupported_skills: extra=['android', 'jetpack compose'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          2,
+          4
+        ]
+      }
     },
     {
       "candidate": "CV-039",
       "group": "D2",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          6,
+          6
+        ],
+        "evidence": [
+          5,
+          5
+        ]
+      }
     },
     {
       "candidate": "CV-040",
@@ -448,7 +1028,21 @@
         "skill evidence missing: SQL Server",
         "skill evidence missing: xUnit",
         "unsupported_skills: extra=['.net 8', 'asp.net core', 'c#', 'sql', 'sql server', 'xunit'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          5,
+          5
+        ],
+        "field": [
+          3,
+          6
+        ],
+        "evidence": [
+          2,
+          8
+        ]
+      }
     }
   ]
 }

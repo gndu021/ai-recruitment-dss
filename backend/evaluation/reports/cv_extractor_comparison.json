@@ -131,6 +131,37 @@
           "differences": []
         }
       ],
+      "intervals": {
+        "section_accuracy": [
+          0.925,
+          1.0
+        ],
+        "field_status_accuracy": [
+          0.8157,
+          1.0
+        ],
+        "skill_evidence_recall": [
+          0.8966,
+          1.0
+        ],
+        "project_count_accuracy": null,
+        "unsupported_precision": [
+          0.9834,
+          1.0
+        ],
+        "unsupported_recall": [
+          0.9834,
+          1.0
+        ],
+        "warnings_precision": [
+          0.6944,
+          0.945
+        ],
+        "warnings_recall": [
+          0.6644,
+          0.9266
+        ]
+      },
       "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
     },
     "llm": {
@@ -263,6 +294,37 @@
           "differences": []
         }
       ],
+      "intervals": {
+        "section_accuracy": [
+          0.9812,
+          1.0
+        ],
+        "field_status_accuracy": [
+          0.4444,
+          1.0
+        ],
+        "skill_evidence_recall": [
+          0.976,
+          1.0
+        ],
+        "project_count_accuracy": null,
+        "unsupported_precision": [
+          0.9834,
+          1.0
+        ],
+        "unsupported_recall": [
+          0.9834,
+          1.0
+        ],
+        "warnings_precision": [
+          0.6851,
+          0.943
+        ],
+        "warnings_recall": [
+          0.6269,
+          0.9049
+        ]
+      },
       "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
     }
   },
@@ -385,6 +447,40 @@
           "differences": []
         }
       ],
+      "intervals": {
+        "section_accuracy": [
+          0.9812,
+          1.0
+        ],
+        "field_status_accuracy": [
+          0.8122,
+          0.9154
+        ],
+        "skill_evidence_recall": [
+          0.7848,
+          0.9277
+        ],
+        "project_count_accuracy": [
+          0.9124,
+          1.0
+        ],
+        "unsupported_precision": [
+          0.89,
+          0.9504
+        ],
+        "unsupported_recall": [
+          0.9364,
+          0.9808
+        ],
+        "warnings_precision": [
+          0.9358,
+          1.0
+        ],
+        "warnings_recall": [
+          0.7039,
+          0.8865
+        ]
+      },
       "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
     },
     "llm": {
@@ -505,6 +601,40 @@
           "differences": []
         }
       ],
+      "intervals": {
+        "section_accuracy": [
+          0.975,
+          1.0
+        ],
+        "field_status_accuracy": [
+          0.8358,
+          0.9517
+        ],
+        "skill_evidence_recall": [
+          0.6667,
+          0.9157
+        ],
+        "project_count_accuracy": [
+          0.835,
+          0.9862
+        ],
+        "unsupported_precision": [
+          0.9035,
+          0.9592
+        ],
+        "unsupported_recall": [
+          0.9747,
+          0.9981
+        ],
+        "warnings_precision": [
+          0.8608,
+          0.9826
+        ],
+        "warnings_recall": [
+          0.7039,
+          0.8865
+        ]
+      },
       "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)"
     }
   },

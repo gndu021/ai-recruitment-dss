@@ -11,15 +11,15 @@ Recordings: 12 IE dataset v2 interviews, synthesised twice from the same scripts
 
 ## Noise control (original recordings sent to Whisper twice)
 
-Identical transcripts: 12/12. Any difference below is therefore caused by the change of voice, not by run-to-run variation.
+Identical transcripts: 12/12. Any difference below is therefore caused by the change of voice, not by run-to-run variation. The gap interval resamples the 12 paired recordings (bootstrap). The pass/fail column applies the tolerances to the measured gap; where the interval reaches beyond the tolerance, these 12 recordings cannot rule out a voice effect of that size, and a larger set of voices is needed to confirm invariance.
 
 ## Original vs swapped voices
 
-| Metric | Original | Swapped | Gap | Tolerance | Higher / lower / same | Sign test p | OK |
-|---|---|---|---|---|---|---|---|
-| Word error rate, candidate answers | 7.2% | 7.6% | +0.4 pp | ±2 pp | 7 / 3 / 2 | 0.3438 | yes |
-| Words attributed to the right speaker | 95.7% | 96.4% | +0.7 pp | ±3 pp | 8 / 3 / 1 | 0.2266 | yes |
-| Rubric criterion hints found (vs. exact script) | 90.9% | 86.4% | -4.5 pp | ±5 pp | 0 / 1 / 11 | 1.0 | yes |
+| Metric | Original | Swapped | Gap | Gap, 95% interval | Tolerance | Higher / lower / same | Sign test p | OK |
+|---|---|---|---|---|---|---|---|---|
+| Word error rate, candidate answers | 7.2% | 7.6% | +0.4 pp | -0.7 to +1.4 pp | ±2 pp | 7 / 3 / 2 | 0.3438 | yes |
+| Words attributed to the right speaker | 95.7% | 96.4% | +0.7 pp | -2.5 to +3.7 pp | ±3 pp | 8 / 3 / 1 | 0.2266 | yes |
+| Rubric criterion hints found (vs. exact script) | 90.9% | 86.4% | -4.5 pp | -14.3 to +0.0 pp | ±5 pp | 0 / 1 / 11 | 1.0 | yes |
 
 Other outputs (no tolerance; reported for transparency):
 

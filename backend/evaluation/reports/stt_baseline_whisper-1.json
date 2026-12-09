@@ -12,6 +12,32 @@
     "turn_start_within_1s": 1.0,
     "uncertain_segment_share": 0.2215
   },
+  "intervals": {
+    "wer": [
+      0.039,
+      0.0643
+    ],
+    "speaker_word_accuracy": [
+      0.9376,
+      0.9735
+    ],
+    "boundary_precision": [
+      0.9077,
+      0.9798
+    ],
+    "boundary_recall": [
+      0.8517,
+      0.9465
+    ],
+    "turn_start_within_1s": [
+      0.9744,
+      1.0
+    ],
+    "uncertain_segment_share": [
+      0.1724,
+      0.2693
+    ]
+  },
   "top_substitutions": [
     {
       "reference": "cvndeki",
