@@ -2,6 +2,8 @@
 
 Decision-support tool for screening **junior software developer** candidates. It extracts evidence from CVs and interviews, scores candidates with a transparent weighted-sum rubric, and links every claim to its source. **Humans make all hiring decisions.**
 
+**User manual (with screenshots):** [docs/user_manual.md](docs/user_manual.md)
+
 ## Structure
 | Path | Purpose |
 |---|---|
