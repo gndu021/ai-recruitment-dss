@@ -6,7 +6,7 @@ import enum
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import (JSON, Boolean, DateTime, Enum, Float, ForeignKey, String, Text,
+from sqlalchemy import (JSON, Boolean, DateTime, Enum, Float, ForeignKey, Integer, String, Text,
                         UniqueConstraint, Uuid)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -154,6 +154,31 @@ class EvaluationScore(Base):
 
     candidate: Mapped[Candidate] = relationship(back_populates="evaluations")
     rubric: Mapped[RubricConfig] = relationship()
+
+
+class TrialSession(Base):
+    """One participant reviewing one candidate in the reviewer study (R9 time, R10 agreement).
+
+    Trial ratings are kept here, never in evaluation_scores, so several participants can rate the
+    same candidate without overwriting each other or the candidate's real evaluation."""
+    __tablename__ = "trial_sessions"
+    __table_args__ = (UniqueConstraint("participant_id", "candidate_id"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    participant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    candidate_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("candidates.id"))
+    rubric_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("rubric_configs.id"))
+    condition: Mapped[str] = mapped_column(String(20))          # "assisted" | "unassisted"
+    position: Mapped[int] = mapped_column(Integer)              # order within the participant's plan
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_sec: Mapped[float | None] = mapped_column(Float)
+    ratings: Mapped[dict | None] = mapped_column(JSONType)       # component -> criterion -> rating input
+    result: Mapped[dict | None] = mapped_column(JSONType)        # engine output (scores, breakdown)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    participant: Mapped[User] = relationship()
+    candidate: Mapped[Candidate] = relationship()
 
 
 class AuditLog(Base):
