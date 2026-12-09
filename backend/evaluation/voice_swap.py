@@ -35,6 +35,7 @@ from app import config
 from app.modules.interview_analyzer import analyze_segments, whisper_to_segments
 from app.modules.scoring_engine import flatten_criteria, load_scoring_model
 
+from .stats import fmt_pp, paired_bootstrap_gap
 from .stt_baseline import INTERVIEWS, _segment_at, edit_distance, evaluate_recording, load_cases, normalise
 
 SWAP_ROOT = INTERVIEWS / "voice_swap"
@@ -163,6 +164,15 @@ def _per_recording_metric(p: dict, key: str) -> float:
     return p[key]
 
 
+def _cluster(p: dict, key: str) -> tuple[float, float]:
+    """(numerator, denominator) of a tolerance metric for one recording."""
+    if key == "candidate_wer":
+        return p["speaker_wer"]["candidate"]["errors"], p["speaker_wer"]["candidate"]["ref_words"]
+    if key == "speaker_word_accuracy":
+        return p["speaker_word_hits"], p["aligned_words"]
+    return p["evidence_found"], p["evidence_reference"]
+
+
 def compare(base: list[dict], other: list[dict]) -> dict:
     """Paired comparison other - base, per tolerance metric, plus evidence agreement."""
     by_id = {p["candidate"]: p for p in base}
@@ -172,7 +182,9 @@ def compare(base: list[dict], other: list[dict]) -> dict:
     for key, tol in TOLERANCES.items():
         gap = round(so[key] - sb[key], 4)
         test = sign_test([_per_recording_metric(o, key) - _per_recording_metric(b, key) for b, o in pairs])
-        metrics[key] = {"base": sb[key], "other": so[key], "gap": gap, "tolerance": tol, "sign_test": test,
+        gap_ci = paired_bootstrap_gap([_cluster(b, key) for b, _ in pairs], [_cluster(o, key) for _, o in pairs])
+        metrics[key] = {"base": sb[key], "other": so[key], "gap": gap, "gap_ci": gap_ci, "tolerance": tol,
+                        "sign_test": test,
                         "within_tolerance": abs(gap) <= tol and test["p_value"] >= SIGN_TEST_ALPHA}
     agree = [len(list((Counter(b["evidence_items"]) & Counter(o["evidence_items"])).elements()))
              / max(len(b["evidence_items"]), len(o["evidence_items"]), 1) for b, o in pairs]
@@ -245,10 +257,13 @@ def to_markdown(r: dict) -> str:
         "what the reviewer is shown.", "",
         "## Noise control (original recordings sent to Whisper twice)", "",
         f"Identical transcripts: {nc['identical_transcripts']}/{r['recordings']}. "
-        "Any difference below is therefore caused by the change of voice, not by run-to-run variation.", "",
+        "Any difference below is therefore caused by the change of voice, not by run-to-run variation. "
+        "The gap interval resamples the 12 paired recordings (bootstrap). The pass/fail column applies the "
+        "tolerances to the measured gap; where the interval reaches beyond the tolerance, these 12 recordings "
+        "cannot rule out a voice effect of that size, and a larger set of voices is needed to confirm invariance.", "",
         "## Original vs swapped voices", "",
-        "| Metric | Original | Swapped | Gap | Tolerance | Higher / lower / same | Sign test p | OK |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Metric | Original | Swapped | Gap | Gap, 95% interval | Tolerance | Higher / lower / same | Sign test p | OK |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     names = {"candidate_wer": "Word error rate, candidate answers",
              "speaker_word_accuracy": "Words attributed to the right speaker",
@@ -256,7 +271,7 @@ def to_markdown(r: dict) -> str:
     for key, m in vs["metrics"].items():
         t = m["sign_test"]
         lines.append(f"| {names[key]} | {_pct(m['base'])} | {_pct(m['other'])} | {_pp(m['gap'])} | "
-                     f"±{m['tolerance'] * 100:.0f} pp | {t['higher']} / {t['lower']} / {t['ties']} | "
+                     f"{fmt_pp(m.get('gap_ci'))} | ±{m['tolerance'] * 100:.0f} pp | {t['higher']} / {t['lower']} / {t['ties']} | "
                      f"{t['p_value']} | {'yes' if m['within_tolerance'] else 'NO'} |")
     lines += [
         "", "Other outputs (no tolerance; reported for transparency):", "",

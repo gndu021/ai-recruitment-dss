@@ -128,85 +128,298 @@
       "differences": []
     }
   ],
+  "intervals": {
+    "section_accuracy": [
+      0.9812,
+      1.0
+    ],
+    "field_status_accuracy": [
+      0.4444,
+      1.0
+    ],
+    "skill_evidence_recall": [
+      0.976,
+      1.0
+    ],
+    "project_count_accuracy": null,
+    "unsupported_precision": [
+      0.9834,
+      1.0
+    ],
+    "unsupported_recall": [
+      0.9834,
+      1.0
+    ],
+    "warnings_precision": [
+      0.6851,
+      0.943
+    ],
+    "warnings_recall": [
+      0.6269,
+      0.9049
+    ]
+  },
   "bands": "not evaluated: no CV-based rating producer exists yet (ratings are reviewer-entered)",
   "per_case": [
     {
       "candidate": "CAND-001",
       "group": "A",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          9,
+          9
+        ]
+      }
     },
     {
       "candidate": "CAND-002",
       "group": "A",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          8,
+          8
+        ]
+      }
     },
     {
       "candidate": "CAND-003",
       "group": "A",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          9,
+          9
+        ]
+      }
     },
     {
       "candidate": "CAND-004",
       "group": "A",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          8,
+          8
+        ]
+      }
     },
     {
       "candidate": "CAND-005",
       "group": "A",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          7,
+          7
+        ]
+      }
     },
     {
       "candidate": "CAND-006",
       "group": "A",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          7,
+          7
+        ]
+      }
     },
     {
       "candidate": "CAND-007",
       "group": "A",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          6,
+          6
+        ]
+      }
     },
     {
       "candidate": "CAND-008",
       "group": "A",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          6,
+          6
+        ]
+      }
     },
     {
       "candidate": "CAND-009",
       "group": "B",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          1,
+          1
+        ]
+      }
     },
     {
       "candidate": "CAND-010",
       "group": "B",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          3,
+          3
+        ]
+      }
     },
     {
       "candidate": "CAND-011",
       "group": "B",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          2,
+          2
+        ]
+      }
     },
     {
       "candidate": "CAND-012",
       "group": "B",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          2,
+          2
+        ]
+      }
     },
     {
       "candidate": "CAND-013",
       "group": "B",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          2,
+          2
+        ]
+      }
     },
     {
       "candidate": "CAND-014",
@@ -214,7 +427,21 @@
       "template": "T1",
       "mismatches": [
         "warnings: extra=['not_verified'] missing=['needs_clarification']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CAND-015",
@@ -222,13 +449,41 @@
       "template": "T3",
       "mismatches": [
         "warnings: extra=['not_verified'] missing=['needs_clarification']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          1,
+          1
+        ]
+      }
     },
     {
       "candidate": "CAND-016",
       "group": "C",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CAND-017",
@@ -236,79 +491,261 @@
       "template": "T1",
       "mismatches": [
         "projects[0].summary: got not_verified, expected verified"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          2,
+          3
+        ],
+        "evidence": [
+          2,
+          2
+        ]
+      }
     },
     {
       "candidate": "CAND-018",
       "group": "C",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          3,
+          3
+        ]
+      }
     },
     {
       "candidate": "CAND-019",
       "group": "C",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          3,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CAND-020",
       "group": "C",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          5,
+          5
+        ]
+      }
     },
     {
       "candidate": "CAND-021",
       "group": "C",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CAND-022",
       "group": "C",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CAND-023",
       "group": "D1",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          8,
+          8
+        ]
+      }
     },
     {
       "candidate": "CAND-024",
       "group": "D1",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          8,
+          8
+        ]
+      }
     },
     {
       "candidate": "CAND-025",
       "group": "D1",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          5,
+          5
+        ]
+      }
     },
     {
       "candidate": "CAND-026",
       "group": "D1",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          5,
+          5
+        ]
+      }
     },
     {
       "candidate": "CAND-027",
       "group": "D1",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          3,
+          3
+        ]
+      }
     },
     {
       "candidate": "CAND-028",
       "group": "D1",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          3,
+          3
+        ]
+      }
     },
     {
       "candidate": "CAND-029",
       "group": "D2",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          2,
+          2
+        ]
+      }
     },
     {
       "candidate": "CAND-030",
@@ -316,19 +753,61 @@
       "template": "T3",
       "mismatches": [
         "warnings: extra=['needs_clarification', 'not_verified'] missing=[]"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CAND-031",
       "group": "D3",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          8,
+          8
+        ]
+      }
     },
     {
       "candidate": "CAND-032",
       "group": "D3",
       "template": "T3",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          7,
+          7
+        ]
+      }
     },
     {
       "candidate": "CAND-033",
@@ -336,13 +815,41 @@
       "template": "T1",
       "mismatches": [
         "warnings: extra=[] missing=['title_task_mismatch']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          3,
+          3
+        ]
+      }
     },
     {
       "candidate": "CAND-034",
       "group": "E",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          2,
+          2
+        ],
+        "evidence": [
+          3,
+          3
+        ]
+      }
     },
     {
       "candidate": "CAND-035",
@@ -350,7 +857,21 @@
       "template": "T3",
       "mismatches": [
         "warnings: extra=[] missing=['tutorial_level_projects']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          2,
+          2
+        ]
+      }
     },
     {
       "candidate": "CAND-036",
@@ -358,7 +879,21 @@
       "template": "T1",
       "mismatches": [
         "warnings: extra=[] missing=['unverifiable_claim']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          4,
+          4
+        ]
+      }
     },
     {
       "candidate": "CAND-037",
@@ -370,25 +905,81 @@
         "projects[0].role: got missing, expected not_verified",
         "projects[0].summary: got missing, expected not_verified",
         "warnings: extra=[] missing=['needs_clarification']"
-      ]
+      ],
+      "counts": {
+        "section": [
+          3,
+          4
+        ],
+        "field": [
+          0,
+          3
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      }
     },
     {
       "candidate": "CAND-038",
       "group": "E",
       "template": "T2",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          6,
+          6
+        ]
+      }
     },
     {
       "candidate": "CAND-039",
       "group": "E",
       "template": "T1",
-      "mismatches": []
+      "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          5,
+          5
+        ]
+      }
     },
     {
       "candidate": "CAND-040",
       "group": "E",
       "template": "T3",
       "mismatches": [],
+      "counts": {
+        "section": [
+          4,
+          4
+        ],
+        "field": [
+          0,
+          0
+        ],
+        "evidence": [
+          3,
+          3
+        ]
+      },
       "injection_leaked_into_profile": false
     }
   ]

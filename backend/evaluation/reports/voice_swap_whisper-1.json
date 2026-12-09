@@ -79,6 +79,10 @@
         "base": 0.0717,
         "other": 0.0717,
         "gap": 0.0,
+        "gap_ci": [
+          0.0,
+          0.0
+        ],
         "tolerance": 0.02,
         "sign_test": {
           "higher": 0,
@@ -92,6 +96,10 @@
         "base": 0.957,
         "other": 0.957,
         "gap": 0.0,
+        "gap_ci": [
+          0.0,
+          0.0
+        ],
         "tolerance": 0.03,
         "sign_test": {
           "higher": 0,
@@ -105,6 +113,10 @@
         "base": 0.9091,
         "other": 0.9091,
         "gap": 0.0,
+        "gap_ci": [
+          0.0,
+          0.0
+        ],
         "tolerance": 0.05,
         "sign_test": {
           "higher": 0,
@@ -132,6 +144,10 @@
         "base": 0.0717,
         "other": 0.0757,
         "gap": 0.004,
+        "gap_ci": [
+          -0.0068,
+          0.0137
+        ],
         "tolerance": 0.02,
         "sign_test": {
           "higher": 7,
@@ -145,6 +161,10 @@
         "base": 0.957,
         "other": 0.9639,
         "gap": 0.0069,
+        "gap_ci": [
+          -0.0245,
+          0.0373
+        ],
         "tolerance": 0.03,
         "sign_test": {
           "higher": 8,
@@ -158,6 +178,10 @@
         "base": 0.9091,
         "other": 0.8636,
         "gap": -0.0455,
+        "gap_ci": [
+          -0.1429,
+          0.0
+        ],
         "tolerance": 0.05,
         "sign_test": {
           "higher": 0,
